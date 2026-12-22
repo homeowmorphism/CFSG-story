@@ -1,0 +1,75 @@
+"""Check excerpt order and wording at cited line spans. Uses local copies of the pinned public sources.
+python3 -B audit.py --download will retrieve them into a temporary directory.
+python3 -B audit.py --cache DIRECTORY uses already downloaded files with the stems below.
+This checks transcription and phrase counts. It cannot assess translations or check a Lean proof."""
+from pathlib import Path
+import argparse, json, re, tempfile, urllib.request
+from reading import data
+from lean_reader import source_slice
+from passages import paths
+from scope import scopes
+spans = {
+ 'statement': ('TauStatement',54,56), 'unbalanced':('ctu',2458,2467), 'cyclic':('CFSG_classification',4636,4638),
+ 'alternating':('CFSG_classification',4639,4641),'lie':('CFSG_classification',4642,4645),
+ 'sporadic':('CFSG_classification',4646,4647),'galois':('GaloisMinimalDegree',28,32),
+ 'odd':('OO_odd_order_solvable',11,13),'qt':('CLS_QTKE_classification',1874,1879),
+ 'hall':('HallPaige',69,71),'tutte':('VanDamHaemersGD12',55,58)}
+def norm(s):
+    return ' '.join(s.split())
+def audit(folder, fetch):
+    sources=json.loads(Path('dist/site.js').read_text().split('const sources=')[1].split(';\n',1)[0])
+    assert spans.keys()==data.keys()==scopes.keys()
+    pairs=0
+    for key,(stem,start,end) in spans.items():
+        ref,_,eng,snip,gloss=data[key]
+        filename=folder/(stem+'.lean')
+        url=sources[ref]['url'].split('#')[0].replace('github.com','raw.githubusercontent.com').replace('/blob/','/')
+        if fetch and not filename.exists():
+            with urllib.request.urlopen(url,timeout=40) as r:
+                filename.write_bytes(r.read())
+        source=norm(' '.join(filename.read_text().splitlines()[start-1:end]))
+        for phrase in snip.replace('{','').replace('}','').replace('&lcub;','{').replace('&rcub;','}').split('…'):
+            part=norm(phrase)
+            if not part:continue
+            assert part in source,(key,part,source)
+            source=source.split(part,1)[1]
+        marks=lambda t:len(re.findall(r'\{([^}]+)\}',t))
+        assert marks(eng)==marks(snip)==len(gloss)>0,key
+        pairs+=len(gloss)
+        print(key,stem+'.lean',start,end,'OK')
+    print(len(spans),'excerpts,',pairs,'phrase pairs. Source transcription checked.')
+
+    extracts=json.loads(Path('extracts.json').read_text())
+    files={}
+    for link,stored in extracts.items():
+        raw,fragment=link.split('#')
+        repo=raw.split('/')[4]
+        base=raw.split('/')[-1]
+        name={'Solution.lean':'proof.lean','CTU_KProper_simple_unbalanced_recognition.lean':'ctu.lean'}.get(base,base)
+        if base=='Classification.lean':name='TauStatement.lean' if repo=='TauCeti' else 'classification.lean'
+        if repo=='mathlib4':name=paths.get(raw,'MathSimple')+'.lean'
+        assert files.setdefault(name,raw)==raw
+        url=raw.replace('github.com','raw.githubusercontent.com').replace('/blob/','/')
+        filename=folder/name
+        if fetch and not filename.exists():
+            with urllib.request.urlopen(url,timeout=40) as r:filename.write_bytes(r.read())
+        assert stored==source_slice(filename.read_text(),link),link
+    print(len(extracts),'source ranges matched',len(files),'pinned files.')
+    import definitions
+    for stem,path in definitions.sources().items():
+        filename=folder/(stem+'.lean')
+        if fetch and not filename.exists():
+            url=path.replace('github.com','raw.githubusercontent.com').replace('/blob/','/')
+            with urllib.request.urlopen(url,timeout=40) as r:filename.write_bytes(r.read())
+    index=definitions.build(folder)
+    assert index==json.loads(Path('definitions.json').read_text())
+    print(len(index['symbols']),"source destinations checked against pinned files.")
+if __name__=='__main__':
+    opts=argparse.ArgumentParser()
+    opts.add_argument('--download',action='store_true')
+    opts.add_argument('--cache',type=Path)
+    args=opts.parse_args()
+    if not args.cache and not args.download:opts.error('Specify a source cache or request downloads')
+    if args.cache and args.download:args.cache.mkdir(exist_ok=True,parents=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        audit(args.cache or Path(tmp),args.download)

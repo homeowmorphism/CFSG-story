@@ -1,0 +1,131 @@
+"""Validate internal references and inline bibliographic notes on the built site."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+import json, re
+directory=Path('dist')
+sources=json.loads((directory/'site.js').read_text().split('const sources=')[1].split(';\n',1)[0])
+ids={}
+links=[]
+noted=set()
+claims=[]
+class Read(HTMLParser):
+    def handle_starttag(self,tag,attributes):
+        attrs=dict(attributes)
+        if 'id' in attrs:
+            assert attrs['id'] not in ids[file], (file,attrs)
+            ids[file].add(attrs['id'])
+        if 'data-lean' in attrs:
+            assert attrs['aria-controls']=='lean-margin' and attrs['tabindex']=='0'
+            claims.append(attrs['data-lean'])
+        if 'data-note' in attrs:
+            key=attrs['data-note']
+            assert key in sources
+            noted.add(key)
+        for a in ('href','src'):
+            if a in attrs:links.append((file,attrs[a]))
+for file in directory.glob('*.html'):
+    ids[file]=set()
+    content=file.read_text()
+    assert '[[' not in content and 'undefined' not in content, file
+    assert '{{' not in content and '}}' not in content
+    assert 'margin.js' in content
+    nav=content.split('<nav ')[1].split('</nav>')[0]
+    assert 'lean.html' not in nav and 'axiom.html' not in nav
+    assert 'id="navbtn"' in content and content.count('<h1>')==1,file
+    assert re.findall('href="([^"]+)"',nav)==['index.html','history.html','map.html','references.html']
+    assert nav.count('<a ')==4 and nav.count('aria-current="page"')==1
+    assert content.count('class="next-chapter"')==int(file.stem!='references')
+    anchors=re.findall(r'data-open-lean="([^"]+)"',content)
+    assert len(anchors)==dict(index=5,history=1,map=1,references=0)[file.stem],file
+    for anchor in anchors:assert f'data-lean="{anchor}"' in content
+    if file.stem=='index':
+        for k in ['cyclic','alternating','lie','sporadic']:
+            assert f'class="chapter {k}"' in content and f'id="{k}-simplicity"' in content
+        assert '<details' not in content
+    Read().feed(content)
+    assert {'lean-margin','live-lean','launch-lean'} <= ids[file]
+    assert 'alt="">homeowmorphism</a>' in content
+    assert 'wielding the old and the new.' in content
+    assert content.index('src="lean-live.js?v=') < content.index('src="margin.js?v=')
+assert {f.stem for f in ids}=={'index','history','map','references'}
+redirects=(directory/'_redirects').read_text().splitlines()
+assert len(redirects)==16
+for rule in redirects:
+    source,target,status=rule.split()
+    path,anchor=target.split('#')
+    new_page=directory/((path.lstrip('/') or 'index')+'.html')
+    assert anchor in ids[new_page] and status=='302'
+for file,target in links:
+    parts=urlsplit(target)
+    if parts.scheme:
+        assert parts.scheme=='https' and parts.netloc, target
+        continue
+    dest=file.parent/parts.path if parts.path else file
+    assert dest.is_file(),(file,target)
+    assert not parts.fragment or parts.fragment in ids[dest], (file,target)
+assert not set(sources)-noted, set(sources)-noted
+print(len(ids),'pages,',len(links),'link and asset references,',len(noted),'works cited. Local file and fragment checks passed.')
+
+
+# Verify every citation and every pinned extract is reachable from a page.
+from definitions import aliases
+from reading import data
+from scope import scopes
+assert data.keys()==scopes.keys()
+js=(directory/'margin.js').read_text()
+reader=json.loads(js.split('const folios=')[1].split(';\n',1)[0])
+code=json.loads(js.split('const extracts=')[1].split(';\n',1)[0])
+cache=json.loads(Path('extracts.json').read_text())
+assert code=={u:cache[u] for u in code}
+assert set(claims)==set(reader),set(claims)^set(reader)
+used=set()
+for k,entry in reader.items():
+    assert len(entry['sections'])>=1
+    for name,url in entry['sections']:
+        assert re.search(r'/blob/[0-9a-f]{40}/.+\.lean#L[0-9]+-L[0-9]+$',url),url
+        assert code[url].strip()
+        used.add(url)
+assert used==set(code)
+definitions=json.loads(Path('definitions.json').read_text())
+assert definitions['aliases']==aliases
+assert definitions==json.JSONDecoder().raw_decode(js.split('const declarations=')[1])[0]
+assert all(v in definitions['symbols'] for v in aliases.values())
+for key in ['ClassificationStatement','Group','Finite','CFSGIndex','CFSGIndex.Group','MulEquiv','IsSimpleGroup','Nonempty','classification']:
+    assert key in definitions['symbols']
+assert not any('Proof notes' in f.read_text() for f in ids)
+print(len(definitions['symbols']),'indexed declarations.')
+print(len(claims),'passages linked to Lean,',len(used),'line ranges.')
+files=Path('milestones.txt').read_text().splitlines()
+assert len(files)==len(set(files))==110
+assert all(('/CFSG/Milestones/'+f+'"') in Path('dist/references.html').read_text() for f in files)
+print(len(files),'top-level milestone files indexed.')
+
+
+cover=(directory/'index.html').read_text()
+names=['cyclic','alternating','lie','sporadic']
+assert re.findall(r'class="family \w+" href="#(\w+)"',cover)==names
+assert re.findall(r'<section class="chapter (\w+)"',cover)==names
+for name in names:
+    assert '<text' not in (directory/f'assets/{name}.svg').read_text()
+assert '<text' in (directory/'assets/lie-numbered.svg').read_text()
+assert cover.count('What makes a group simple?')==2
+assert 'class="calculation" id="cyclic-simplicity"' not in cover
+assert cover.count('class="calculation"')==3
+assert '.chapter{display:none}' not in (directory/'style.css').read_text()
+assert all((directory/f'assets/cube-{i}.svg').is_file() for i in range(1,6))
+for page in ids:
+    assert {'lean-details','lean-more','lean-back','lean-original','lean-guide'}<=ids[page]
+print('Four consecutive worked examples, five inscribed cubes and Lean controls checked.')
+
+from lean_reader import stylesheet
+assert (directory/'reader.css').read_text()==stylesheet()
+assert cover.index('src="permutations.js?v=') < cover.index('src="models.js?v=')
+assert all('href="reader.css?v=' in f.read_text() for f in ids)
+for index,tag in enumerate(['.cyclic','.alternating','.lie','.sporadic'],5):
+    token,meaning,section=reader['statement']['gloss'][index]
+    assert section==1 and token.startswith(tag+' ') and meaning
+    assert f'data-word="{index}"' in cover
+    assert token in code[reader['statement']['sections'][section][1]]
+assert 'data-lean-parallel' in (directory/'history.html').read_text()
+print('Shared reader, four class phrases and paired manuscript checked.')

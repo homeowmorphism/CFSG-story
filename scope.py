@@ -1,0 +1,15 @@
+"""Complete informal scope for the selected declarations, including hypotheses outside the excerpt."""
+scopes={
+'statement':'Every finite simple group G has at least one match on the list. Different entries can describe the same group. A separate result checks that the listed constructions give simple groups.',
+'cyclic':'For every natural number p, if p is prime, the additive group of residues modulo p, written multiplicatively in this development, is finite, nontrivial and simple. This is the cyclic clause of the realization theorem.',
+'alternating':'For each natural number n with n ≥ 5, the group of even permutations of Fin n is finite, nontrivial and simple. This clause alone makes no assertion about smaller n.',
+'lie':'For every specified Lie tag t and natural numbers n, p and f satisfying StatedLieAdmissible, there exists a group H that is finite, nontrivial, simple and satisfies LieModel H t n p f. The meaning of n depends on the tag. It is zero in the exceptional cases here. This is an existence claim, with no uniqueness claim.',
+'sporadic':'For every sporadic name s in the formal enumeration, nativeCarrier s is finite, nontrivial and simple. The eleven-point action illustrates the entry for M₁₁. The quantified statement covers all the names.',
+'galois':'Let F be a finite field of cardinality p, where p is a natural prime equal to 5, 7 or 11. Some proper subgroup of PSL₂(F) has index p, and every proper subgroup has index at least p. The prime-power equivalence is a separate theorem, at line 16.',
+'odd':'For every finite group G, if its cardinality is odd then G is solvable. This theorem assumes no simplicity or commutativity. The even-order conclusion for nonabelian finite simple groups is a consequence.',
+'qt':'Let G be finite, simple and nonabelian. Assume every nonabelian simple quotient of any proper subgroup belongs to Blueprint.Catalog. If G has characteristic 2-type and its evenRank is at most two, then G belongs to Blueprint.Catalog. The assumptions on characteristic 2-type and rank appear together on line 1877.',
+'hall':'Let G be any finite group. A complete mapping of G exists if and only if the Sylow 2-subgroups of G are trivial or noncyclic. Such a mapping is a bijection θ of G for which x ↦ xθ(x) is also a bijection. The statement includes groups of odd order.',
+'tutte':'Let G be a simple graph on a finite vertex type with decidable vertex equality and decidable adjacency. If its real adjacency matrix has the same characteristic polynomial as that of the specified cage, there exists a graph isomorphism from G to the cage. No connectedness or regularity assumption on G is required.'}
+
+
+scopes['unbalanced']='Let G be a finite, nonabelian simple group for which every nonabelian simple quotient of every proper subgroup belongs to Blueprint.Catalog. For any z in G of order two, if the largest normal subgroup of odd order of its centralizer is nontrivial, then either G is of Lie type in odd characteristic or there is a natural number n ≥ 7 with n ≡ 3 modulo 4 and an isomorphism from G to the alternating group on n letters. This reads the first declaration, lines 2458–2467.'
