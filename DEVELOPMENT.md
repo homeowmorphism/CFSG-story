@@ -5,7 +5,7 @@ Edition of 22 December 2026.
 
 ## Try the Lean reader
 
-[Open the cyclic example alongside Axiom’s proof](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic). Follow IsSimpleGroup and H.Normal, then use Back to return to the passage. Live example opens a separate, editable exercise. The [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit#readme) contains the reusable reader, live editor component and setup guide. A copy of each component ships here so that the site builds from one checkout.
+[Open the cyclic example alongside Axiom’s proof](https://homeowmorphism.com/CFSG-story/?lean=cyclic#cyclic). Follow IsSimpleGroup and H.Normal, then use Back to return to the passage. Live example opens a separate, editable exercise. The [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit#readme) contains the reusable reader, live editor component and setup guide. A copy of each component ships here so that the site builds from one checkout.
 
 ## Open the atlas
 Open dist/index.html in a modern browser. All drawings, fonts, portraits and reading notes are included. External articles, archive records and GitHub files require internet access.
@@ -13,6 +13,14 @@ Open dist/index.html in a modern browser. All drawings, fonts, portraits and rea
 The four chapters are [The Classification](dist/index.html), [History](dist/history.html), [The proof](dist/map.html) and [References](dist/references.html). The site menu links directly to them. See [the page index](Atlas-index.md) for the locations of material from the earlier edition. The static host rules in dist/_redirects point retired paths to the new chapter sections.
 
 The cover illustration can be dragged or rotated with the keyboard. Use Home to restore the original view. The four diagrams lead to interactive examples. A red numbered note opens its bibliographic record. Choose View in Lean or an underlined blue phrase marked with a code symbol to open the source alongside the text. On the cover, choose words in the theorem or phrases in the code to follow the correspondence. The panel links directly to the source. Source details give the exact revision, the enclosing folder and the searchable index. Escape closes it. In the Lean viewer, hover or focus an underlined name for a preview. Select it to visit its declaration, use Back to retrace your steps, or use the source link to open the exact lines. Command-click or Ctrl-click takes you directly to the linked file. Type, Prop and ∀ link to the Lean manual. The source reader uses the cited revisions. Select **Live example** to run an editable exercise on the [Live Lean](https://live.lean-lang.org/) server. Click a #print line and substitute another name to inspect a declaration. Choose Source to return to the text. The live project uses stable Mathlib. It does not contain the pinned CFSG or TauCeti projects. In the manuscript comparison, select a phrase in either the English or Lean text to reveal the matching phrase and explanation.
+
+## Publish to GitHub Pages
+
+[CFSG-story](https://homeowmorphism.com/CFSG-story/) is a static project site. The private source stays on `main`. GitHub serves the root of the `gh-pages` branch over HTTPS at the repository path. The account’s homepage is separate.
+
+After rebuilding and checking, commit the changes to `dist/` and push the source branch. From the project directory run `python3 -B pages.py --publish` to publish the committed files with a fast-forward push. The script exports only `HEAD:dist`, replaces the host-specific redirect rules with local HTML redirects, and adds `.nojekyll`. Running it again with identical files skips the push. No server process or database is required.
+
+For a portable copy without publishing, run `python3 -B pages.py --zip ../CFSG-story-website.zip`. Extract the archive and open `index.html`. The Lean readings and illustrations work locally. External sources and Live Lean require an internet connection.
 
 ## Edit and rebuild
 The dist folder is an ordinary static site. From the project directory run the following with Python 3.10+ and Node 18+. No dependencies need to be installed.

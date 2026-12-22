@@ -1,12 +1,12 @@
 # CFSG-story · Credit and accuracy review
 
-22 December 2026 · [CFSG-story](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) · Site source `1870be4` · [Private component](https://github.com/homeowmorphism/lean-reader-toolkit/tree/e566a2e)
+22 December 2026 · [CFSG-story](https://homeowmorphism.com/CFSG-story/#groups) · Site source `1870be4` · [Private component](https://github.com/homeowmorphism/lean-reader-toolkit/tree/e566a2e)
 
 ## What the audit found
 
 **The core contributor list was incomplete.** The previous history named the people responsible for maintenance. That left out Bhavik Mehta. [Axiom’s announcement](https://axiommath.ai/research/the-enormous-theorem-formalized/) and [project page](https://cfsg.axiommath.ai/) identify Dean Cureton, Vasily Ilin, Bhavik Mehta and Niels Voss as core contributors. Both Cureton and Mehta are credited for mathematics and engineering. Ilin and Voss are credited for engineering.
 
-The corrected [history](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/history.html#axiom) names all four. The [credit section](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html#contributors) gives all 31 authors by role, including Letong Hong as principal investigator and Ken Ono as a mathematical contributor and founding mathematician. It distinguishes the three maintainers and all six mathematical advisers in the [pinned record](https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/formalization.yaml). The announcement names three external advisers. The record acknowledges a wider set of six people for mathematical advice.
+The corrected [history](https://homeowmorphism.com/CFSG-story/history.html#axiom) names all four. The [credit section](https://homeowmorphism.com/CFSG-story/references.html#contributors) gives all 31 authors by role, including Letong Hong as principal investigator and Ken Ono as a mathematical contributor and founding mathematician. It distinguishes the three maintainers and all six mathematical advisers in the [pinned record](https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/formalization.yaml). The announcement names three external advisers. The record acknowledges a wider set of six people for mathematical advice.
 
 Other corrections and additions follow.
 
@@ -40,7 +40,7 @@ The reader now highlights one passage at a time. The full claim and revision his
 - Browser checks covered the four jumps, narrow and desktop layouts, example controls, changing the highlighted phrase, definitions, Back, source details, InfoView and returning to an edited exercise. The hosted Live Lean editor logged an “Outdated RPC session” message during the edit test. The edit survived a return to the source and the independent ZMod exercise printed a definition. The public editor depends on its server. Save any edits you want to keep.
 - The [private plugin guide](https://github.com/homeowmorphism/lean-reader-toolkit/tree/main/live) shows the distinction between the cited proof and the exercise. The reader indexes selected names. The live exercise uses the server’s Mathlib project. It does not run the CFSG corpus.
 
-The 31-author check covers this release of Axiom’s project. The history is selective and cannot be taken as a census of everyone who contributed to the classification. The review did not independently compile the entire Lean corpus or run the project comparator. The publication, review status and version distinctions are recorded in [Sources and editions](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html#versions).
+The 31-author check covers this release of Axiom’s project. The history is selective and cannot be taken as a census of everyone who contributed to the classification. The review did not independently compile the entire Lean corpus or run the project comparator. The publication, review status and version distinctions are recorded in [Sources and editions](https://homeowmorphism.com/CFSG-story/references.html#versions).
 
 The downloadable archive includes the test scripts and repeatable commands in its README.
 
@@ -52,7 +52,7 @@ The release checks again matched all 120 source ranges against 50 cached files, 
 
 ## Public edition 13
 
-The [direct Lean link](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic) opens a local source passage on the existing public website. Only **Live example** starts a remote editor. The [reusable toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) includes the component history. Both active GitHub repositories are private.
+The [direct Lean link](https://homeowmorphism.com/CFSG-story/?lean=cyclic#cyclic) opens a local source passage on the existing public website. Only **Live example** starts a remote editor. The [reusable toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) includes the component history. Both active GitHub repositories are private.
 
 - Source revision `d7e6824` passed the checks for 120 source ranges and 160 declarations. The review compared 31 author roles, six advisers, three maintainers and 30 source notices. The four pages have 75 cited works.
 - The graph tests decode all 60 displayed permutations independently, check both right products at every vertex, check spacing and count 20 three-cycles, 24 five-cycles, 15 double transpositions and one identity. The Fano plane displays vectors over 𝔽₂. The shear sends the three midpoints to the line with first and third coordinates equal.

@@ -2,13 +2,16 @@
 
 ## Most recent first
 
-- [x] **Use the story as the demo.** [Open prime order in Lean](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic) and [open the five-letter threshold](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=alternating#alternating). Both links keep the original website address and start with the relevant source visible.
+- [x] **Host the story on GitHub Pages.** Publish the finished website at [homeowmorphism.com/CFSG-story/](https://homeowmorphism.com/CFSG-story/) over HTTPS. Keep the source and toolkit repositories private. Only the static site and local redirect pages belong on the publishing branch.
+- [x] **Check storage.** The website is 3,508,512 bytes including redirects. The five historical images account for 2,705,126 bytes. Live Lean runs remotely on demand.
+
+- [x] **Use the story as the demo.** [Open prime order in Lean](https://homeowmorphism.com/CFSG-story/?lean=cyclic#cyclic) and [open the five-letter threshold](https://homeowmorphism.com/CFSG-story/?lean=alternating#alternating). Both links start with the relevant source visible.
 - [x] **Consolidate the tooling.** One private [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit#readme) contains the offline reader, source index, paired readings, embedded editor and group calculations. The component history is preserved. Its previous repository points to the toolkit.
 - [x] **Connect the projects.** The [story README](https://github.com/homeowmorphism/CFSG-story#readme) links to the toolkit, the component and the integration guide. The toolkit README leads with real screenshots and links back to the working site.
 - [x] **Rename the project.** Use [CFSG-story](https://github.com/homeowmorphism/CFSG-story) for the private story repository, website title, project documentation and source downloads. Keep the homeowmorphism masthead and public URL.
 - [x] **Use classification examples.** Replace the letter puzzle with two passages from Axiom’s theorem, walks on six and seven positions, and a permutation of five letters. Check both exercises in Lean 4.36.0.
-- [x] **Use standard notation.** Check [all 60 vertices](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#alternating), both right products and the identity. Use coordinate triples on the [Fano plane](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#lie). Leave the four overview drawings unnumbered.
-- [x] **Share the website.** The [public story](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/) is accessible with the link. The GitHub repositories remain private.
+- [x] **Use standard notation.** Check [all 60 vertices](https://homeowmorphism.com/CFSG-story/#alternating), both right products and the identity. Use coordinate triples on the [Fano plane](https://homeowmorphism.com/CFSG-story/#lie). Leave the four overview drawings unnumbered.
+- [x] **Share the website.** The [public story](https://homeowmorphism.com/CFSG-story/) is accessible with the link. The GitHub repositories remain private.
 - [x] **Exposition and sources.** Start with the theorem and four classes, use four chapters, keep Lean alongside the prose and document the [accuracy and credit review](Accuracy-and-credit-audit.md).
 
 ## Outstanding decisions
@@ -25,13 +28,13 @@ These are historical entries. The public sharing decision above supersedes earli
 
 ### Private edition 12 · Illustrations, explanation and reusable tools
 
-- [x] Deploy the [private site](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) with its existing access settings. Verify the delivered asset versions and rebuild the site archive from a clean directory.
+- [x] Deploy the [private site](https://homeowmorphism.com/CFSG-story/#groups) with its existing access settings. Verify the delivered asset versions and rebuild the site archive from a clean directory.
 - [x] Recheck the 120 source ranges, 160 definition links, attribution records, diagrams and group computations.
 - [x] Rebuild the toolkit from its archive, run all 13 tests and check Example.lean in Lean 4.36.0.
 - [x] Document how the tools fit together. Check definition previews, navigation, Back, the four highlighted constructors and operation without an editor.
 - [x] Isolate permutation enumeration and conjugacy class calculations. Include the independent Live Lean component in the [toolkit](https://github.com/homeowmorphism/lean-reader-toolkit).
 - [x] Extract the source reader, paired passages, declaration index and range checks. Build the atlas and a separate [demo](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/demo.html) with the same implementation.
-- [x] Change the link and heading to [What makes a group simple?](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#meaning). Compare the 60 clock shifts with the 60 rotations.
+- [x] Change the link and heading to [What makes a group simple?](https://homeowmorphism.com/CFSG-story/#meaning). Compare the 60 clock shifts with the 60 rotations.
 - [x] Restore the four unnumbered overview illustrations. Compare them byte for byte with the earlier edition and keep the labelled examples and history figure.
 
 ### Editorial review and illustrations
