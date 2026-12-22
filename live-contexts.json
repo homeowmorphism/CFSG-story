@@ -1,0 +1,164 @@
+{
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Simple.lean#L37-L39": {
+  "before": "import Mathlib\n\nnamespace Reading\nvariable (G : Type*) [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L34-L37": {
+  "before": "import Mathlib\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Delete [Fact p.Prime]. Which step still needs p to be prime?"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L39-L41": {
+  "before": "import Mathlib\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Replace 5 ≤ n with 4 ≤ n. The proof now needs a fact that fails for A₄."
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11.lean#L13-L18": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\nnamespace NativeSporadic\n@[expose] def M11 : Subgroup (Equiv.Perm (Fin 11)) :=\n  Subgroup.closure {(List.formPerm [1, 9] * List.formPerm [3, 10] * List.formPerm [4, 6] * List.formPerm [7, 8]),\n    (List.formPerm [0, 3, 2, 7] * List.formPerm [1, 4, 5, 8])}\nend NativeSporadic\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Change one entry in m11gA. Is the last equality still true by definition?"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Defs.lean#L35-L36": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/ZMod/Defs.lean#L138-L140": {
+  "before": "import Mathlib\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/ZMod/Defs.lean#L162-L165": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen ZMod\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Coset/Card.lean#L72-L73": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {α : Type*} [Group α]\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Replace ∣ with =. Where did the number of cosets go?"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Coset/Card.lean#L56-L58": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {α : Type*} [Group α]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L88-L92": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Remove the hypothesis that the order is prime. Which divisibility argument breaks?"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L115-L118": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup Submonoid\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L108-L112": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup Submonoid\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L601-L603": {
+  "before": "import Mathlib\n\nnamespace Reading\nvariable {G : Type*} [Group G] (H : Subgroup G)\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L623-L624": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Simple.lean#L69-L70": {
+  "before": "import Mathlib\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Equiv/Defs.lean#L223-L224": {
+  "before": "import Mathlib\n\nnamespace Reading\nvariable {M N : Type*} [Mul M] [Mul N]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L89-L90": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Equiv Equiv.Perm Subgroup Fintype\nvariable {α : Type*} [Fintype α] [DecidableEq α]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L72-L73": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Equiv Equiv.Perm Subgroup Fintype\nvariable (α : Type*) [Fintype α] [DecidableEq α]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L136-L138": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Equiv Equiv.Perm Subgroup Fintype\nvariable {α : Type*} [Fintype α] [DecidableEq α]\n\n",
+  "after": "\nend Reading\n",
+  "prompt": "Try changing the divisor from 2 to 3. How does Lean use the sign of a permutation?"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L128-L130": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Equiv Equiv.Perm Subgroup Fintype\nvariable {α : Type*} [Fintype α] [DecidableEq α]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating/Simple.lean#L200-L206": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Equiv Equiv.Perm Subgroup Fintype\nvariable {α : Type*} [Fintype α] [DecidableEq α]\nopen alternatingGroup\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/OrderOfElement.lean#L513-L518": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Function\nvariable {G : Type*} [Monoid G] (x : G) (n : ℕ)\n\n",
+  "after": "\nend PPrime\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L53-L56": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L36-L37": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L80-L81": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L962-L965": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen MulAction ConjAct Subgroup\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L360-L361": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen Subgroup\nvariable {G : Type*} [Group G] (H : Subgroup G)\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/Quotient.lean#L184-L187": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen MulAction\nvariable (G : Type*) [Group G] {X : Type*} [MulAction G X]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L220": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen MulAction Subgroup ConjAct\nvariable {G : Type*} [Group G]\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/Quotient.lean#L414-L422": {
+  "before": "import Mathlib\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L684-L685": {
+  "before": "import Mathlib\n\nnamespace Reading\nvariable {G : Type*} [Group G] {H : Subgroup G} {g : G}\nopen Subgroup\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L20-L21": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L55-L56": {
+  "before": "import Mathlib\n\nnamespace Reading\nvariable {G : Type*} [Group G] (H : Subgroup G)\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L949-L956": {
+  "before": "import Mathlib\n\nnamespace MulAction.Reading\nopen MulAction\nvariable (G : Type*) [Group G] {X : Type*} [MulAction G X] (x : X)\n\n",
+  "after": "\nend MulAction.Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Module/LinearMap/Defs.lean#L69-L74": {
+  "before": "import Mathlib\n\nnamespace Reading\nuniverse u v w\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L12-L18": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L36-L37": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\n@[expose] def IsElemAbelian (p : ℕ) {G : Type*} [Group G] (E : Subgroup G) : Prop :=\n  IsMulCommutative E ∧ ∀ x ∈ E, x ^ p = 1\n\n@[expose] noncomputable def pRank (p : ℕ) {G : Type*} [Group G] [Finite G] (H : Subgroup G) : ℕ :=\n  sSup {k | ∃ E : Subgroup G, E ≤ H ∧ IsElemAbelian p E ∧ Nat.card E = p ^ k}\n\n@[expose] noncomputable def twoRank (G : Type*) [Group G] [Finite G] : ℕ := pRank 2 (⊤ : Subgroup G)\n\n@[expose] def IsTwoLocal {G : Type*} [Group G] (H : Subgroup G) : Prop :=\n  ∃ P : Subgroup G, P ≠ ⊥ ∧ IsPGroup 2 P ∧ H = Subgroup.normalizer (P : Set G)\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/NativeSporadic.lean#L29-L31": {
+  "before": "module\npublic import Mathlib\npublic section\n\nnamespace Reading\n\n",
+  "after": "\nend Reading\n"
+ },
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/JordanHolder.lean#L266-L269": {
+  "before": "import Mathlib\n\nnamespace Reading\nopen JordanHolderLattice\nvariable {X : Type*} [Lattice X] [JordanHolderLattice X]\n\n",
+  "after": "\nend Reading\n"
+ }
+}

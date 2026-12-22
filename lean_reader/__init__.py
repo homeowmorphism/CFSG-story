@@ -64,17 +64,26 @@ def _validate(items, excerpts, index):
             raise ValueError(f"Alias {alias} points to missing definition {name}")
 
 
-def bundle(items, excerpts, index=None, *, repositories=None, example_provider=None):
+def bundle(items, excerpts, index=None, *, repositories=None, example_provider=None, source_index=None):
     """Build a single script. Only use a trusted JS function for example_provider."""
     index = {'symbols': {}, 'aliases': {}, **(index or {})}
     _validate(items, excerpts, index)
-    data = dict(folios=items, extracts=excerpts, declarations=index,
+    index_url = None
+    if source_index:
+        # Keep source browsing optional, including for an unpacked file:// copy.
+        from hashlib import sha256
+        encoded = json.dumps(index, ensure_ascii=False)
+        content = 'document.currentScript.definitions=' + encoded + ';\n'
+        source_index.write_text(content, encoding='utf-8')
+        index_url = source_index.name + '?v=' + sha256(content.encode()).hexdigest()[:10]
+        index = dict(symbols={}, aliases={})
+    data = dict(folios=items, extracts=excerpts, declarations=index, indexUrl=index_url,
                 repositories=repositories or {})
     parts = [";(()=>{", "'use strict'"]
     for name, value in data.items():
         encoded = json.dumps(value, ensure_ascii=False).replace('<', r'\u003c')
         parts.append('const '+name+'='+encoded+';')
-    parts.append(example_provider or "function liveExample(key){return folios[key].example}")
+    parts.append(example_provider or "function liveExample(){return null}")
     for script in ('parallel.js', 'browse.js', 'reader.js'):
         parts.append((_ROOT/script).read_text(encoding='utf-8'))
     return '\n'.join(parts)+'\n})();\n'

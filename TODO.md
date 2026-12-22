@@ -1,6 +1,19 @@
 # CFSG-story · Decisions and TODOs
 
-## Most recent first
+## Current queue, newest first
+
+- [x] **Style and speed.** The book frame displays the selected lines immediately while Live Lean connects. The server controls its own editor. Reopening the same passage keeps the current edit. Selecting a different passage replaces the session. The optional 88 KB source index loads only when annotations are requested.
+- [x] **Put Live Lean in the page.** Selecting a blue phrase or **View in Lean** opens the real resizable editor. **Source** returns to the local lines. Source details can also open the full pinned file using Lean Web’s file URL option. Tested a live edit, Lean’s response, source switching and resizing, plus separate layout tests at 390 and 1250 pixels.
+- [x] **Open the [local preview](http://127.0.0.1:8000/#cyclic).** It stays separate from the public deployment.
+- [x] **Match the text to the code.** All 88 distinct cited passages open as editable copies. Lean 4.36.0 checked 39 independently using the exact Mathlib revision. The hosted server’s Mathlib version can change. The remote edit tests covered the cyclic and alternating passages.
+- [ ] **Full verification is still open.** The other 49 passages need surrounding declarations, a project installation, or both. Full coverage needs a Lean Web project with compatible builds of TauCeti, CFSG and CFSG-applications and a check of each excerpt in context. No additional server has been deployed.
+- [x] **Unpublish CFSG-story from homeowmorphism.com.** This supersedes the earlier launch. All four chapters returned 404, the homepage returned 200 and both source repos stayed private. The original deployment branch is intact. Publishing again requires a new deployment.
+- [x] **Retire separate exercises.** The old button selected a different example by topic. The live editor now receives the passage itself.
+- [x] **Open an embedding-button PR for review.** [Draft #1](https://github.com/homeowmorphism/lean4web/pull/1) targets the existing public fork. It contains six Lean Web files and no private story material. It has not been sent upstream or merged. The client build and type check, two Cypress tests and a separate iframe editing test passed. The broader Cypress type check reports errors in an existing spec and in dependency resolution.
+
+## Earlier work, newest first
+
+The publication entries and hosted links below describe earlier releases. The current queue above supersedes those deployment decisions.
 
 - [x] **Host the story on GitHub Pages.** Publish the finished website at [homeowmorphism.com/CFSG-story/](https://homeowmorphism.com/CFSG-story/) over HTTPS. Keep the source and toolkit repositories private. Only the static site and local redirect pages belong on the publishing branch.
 - [x] **Check storage.** The website is 3,508,512 bytes including redirects. The five historical images account for 2,705,126 bytes. Live Lean runs remotely on demand.
@@ -28,12 +41,12 @@ These are historical entries. The public sharing decision above supersedes earli
 
 ### Private edition 12 · Illustrations, explanation and reusable tools
 
-- [x] Deploy the [private site](https://homeowmorphism.com/CFSG-story/#groups) with its existing access settings. Verify the delivered asset versions and rebuild the site archive from a clean directory.
+- [x] Deploy the [private site](https://homeowmorphism.com/CFSG-story/#groups) with its existing access settings. Verify the delivered asset versions and rebuild the [site archive](CFSG-story.zip) from a clean directory.
 - [x] Recheck the 120 source ranges, 160 definition links, attribution records, diagrams and group computations.
 - [x] Rebuild the toolkit from its archive, run all 13 tests and check Example.lean in Lean 4.36.0.
 - [x] Document how the tools fit together. Check definition previews, navigation, Back, the four highlighted constructors and operation without an editor.
-- [x] Isolate permutation enumeration and conjugacy class calculations. Include the independent Live Lean component in the [toolkit](https://github.com/homeowmorphism/lean-reader-toolkit).
-- [x] Extract the source reader, paired passages, declaration index and range checks. Build the atlas and a separate [demo](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/demo.html) with the same implementation.
+- [x] Isolate permutation enumeration and conjugacy class calculations. Include the independent Live Lean component in the [toolkit](Lean-Reader-Toolkit.zip).
+- [x] Extract the source reader, paired passages, declaration index and range checks. Build the atlas and a separate [demo](Lean-reader-demo.html) with the same implementation.
 - [x] Change the link and heading to [What makes a group simple?](https://homeowmorphism.com/CFSG-story/#meaning). Compare the 60 clock shifts with the 60 rotations.
 - [x] Restore the four unnumbered overview illustrations. Compare them byte for byte with the earlier edition and keep the labelled examples and history figure.
 

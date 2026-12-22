@@ -29,6 +29,7 @@ def panel(index_url=None):
         raise ValueError("Expected a local source index")
     index=f'<a href="{html.escape(index_url,quote=True)}">Source index</a>' if index_url else ''
     return f'''<aside id="lean-margin" hidden aria-label="Lean source" tabindex="-1">
+<div id="lean-handle" role="separator" tabindex="0" aria-controls="lean-margin" aria-label="Resize Lean panel" title="Drag or use the arrow keys to resize"></div>
 <div class="margin-head"><span>Lean 4</span><h2 id="lean-heading"></h2><button type="button" id="close-lean" aria-label="Close Lean source" title="Close (Esc)">×</button></div>
 <lean-live id="live-lean" external back="Source" label="Live Lean editor and proof messages"></lean-live>
 <div class="margin-body">
@@ -37,10 +38,11 @@ def panel(index_url=None):
 <p id="lean-hint" aria-live="polite"></p>
 <pre id="lean-text" tabindex="0" aria-label="Lean source excerpt" aria-describedby="lean-guide"><code></code></pre>
 <div id="lean-guide"><span>Hover over a name to preview it. Click to follow it.</span><span>Tap an underlined name to see its definition.</span></div>
-<div class="reader-actions"><a id="lean-original" target="_blank" rel="noopener">Open source ↗</a><button type="button" id="launch-lean" hidden title="Try a separate exercise with Live Lean" aria-controls="live-lean"><svg width="12" height="12" viewBox="0 0 13 14" aria-hidden="true"><path d="M2 1.5L11 7 2 12.5Z" fill="currentColor"/></svg>Live example</button></div>
+<div class="reader-actions"><a id="lean-original" target="_blank" rel="noopener">Open source ↗</a><button type="button" id="launch-lean" hidden title="Edit a copy of these lines on live.lean-lang.org" aria-controls="live-lean"><svg width="12" height="12" viewBox="0 0 13 14" aria-hidden="true"><path d="M2 1.5L11 7 2 12.5Z" fill="currentColor"/></svg>Live Lean</button></div>
+<p id="lean-availability" hidden></p>
 <button id="lean-more" type="button" aria-controls="lean-details" aria-expanded="false">Source details</button>
 <div id="lean-details" hidden><div id="lean-info"></div><div class="code-reference"><span id="lean-file"></span><span id="lean-revision"></span></div>
-<div class="margin-base"><a id="lean-related" hidden target="_blank" rel="noopener">Related source ↗</a><a id="lean-folder" target="_blank" rel="noopener">Browse folder ↗</a>{index}</div></div></div></aside>
+<div class="margin-base"><a id="lean-related" hidden target="_blank" rel="noopener">Related source ↗</a><a id="lean-whole" target="_blank" rel="noopener noreferrer" hidden>Full file in Live Lean ↗</a><a id="lean-folder" target="_blank" rel="noopener">Browse folder ↗</a>{index}</div></div></div></aside>
 <div id="declaration-tip" role="tooltip" hidden><strong></strong><code></code><p></p><small></small></div>'''
 
 

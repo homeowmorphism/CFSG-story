@@ -19,6 +19,14 @@ function declarationReader({drawer,reader,frame,view,link,folder,buttons,typeset
  function sourceLink(url,related){
   const {file,owner,repo,lines}=info(url)
   link.href=url
+  // Hand Lean Web the raw, pinned file URL. Opening this is always explicit.
+  const whole=get('lean-whole')
+  const match=file.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/([\da-f]{40}|v[\w.-]+)\/(.+\.lean)$/)
+  whole.hidden=!match
+  if(match){
+   const raw='https://raw.githubusercontent.com/'+match.slice(1).join('/')
+   whole.href='https://live.lean-lang.org/#project=mathlib-stable&url='+encodeURIComponent(raw)
+  }else whole.removeAttribute('href')
   link.textContent=owner+' source ↗'
   folder.href=file.slice(0,file.lastIndexOf('/')).replace('/blob/','/tree/')
   const extra=get('lean-related')
@@ -136,6 +144,7 @@ function declarationReader({drawer,reader,frame,view,link,folder,buttons,typeset
   back.textContent='← Back to '+(stack.at(-1).current||(base.item.backTitle||base.item.title))
   view.replaceChildren()
   render(entry.code,view)
+  updateEditor()
   guide.hidden=!view.querySelector('a')
   reader.scrollTop=frame.scrollTop=0
  }

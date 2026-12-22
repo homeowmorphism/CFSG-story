@@ -130,7 +130,6 @@ def compile_reader(sources,core,cache=None):
             assert focus[key] in snippets[group['sections'][0][1]],(key,focus[key])
         related=next((url for _,url in group['sections'] if '/AxiomMath/' in url),None)
         if related: group.setdefault('related',['Axiom',related])
-        group['exampleNote']='Editable Mathlib exercise. Select a #print line to see a definition.'
         result[key]=group
     if cache:path.write_text(json.dumps(snippets,ensure_ascii=False,indent=1)+'\n')
     return result,snippets

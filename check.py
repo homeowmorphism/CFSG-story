@@ -89,7 +89,16 @@ for k,entry in reader.items():
 assert used==set(code)
 definitions=json.loads(Path('definitions.json').read_text())
 assert definitions['aliases']==aliases
-assert definitions==json.JSONDecoder().raw_decode(js.split('const declarations=')[1])[0]
+assert json.JSONDecoder().raw_decode(js.split('const declarations=')[1])[0]=={'symbols':{},'aliases':{}}
+assert definitions==json.JSONDecoder().raw_decode((directory/'source-index.js').read_text().split('definitions=',1)[1])[0]
+assert 'source-index.js?v=' in js
+contexts=json.loads(Path('live-contexts.json').read_text())
+assert contexts==json.JSONDecoder().raw_decode(js.split('const liveContexts=')[1])[0]
+assert contexts.keys() <= used
+for url, ctx in contexts.items():
+    assert 'import Mathlib' in ctx['before']
+    assert not re.search(r'\b(?:sorry|admit|axiom)\b',ctx['before']+code[url]+ctx['after'])
+print(len(contexts),'passages with a standalone Lean environment.')
 assert all(v in definitions['symbols'] for v in aliases.values())
 for key in ['ClassificationStatement','Group','Finite','CFSGIndex','CFSGIndex.Group','MulEquiv','IsSimpleGroup','Nonempty','classification']:
     assert key in definitions['symbols']
