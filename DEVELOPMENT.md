@@ -1,7 +1,11 @@
-# Atlas of Symmetry
+# CFSG-story
 A historical telling of the classification of finite simple groups in both classical mathematics and Lean, wielding the old and the new.
 
 Edition of 22 December 2026.
+
+## Try the Lean reader
+
+[Open the cyclic example alongside Axiom’s proof](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic). Follow IsSimpleGroup and H.Normal, then use Back to return to the passage. Live example opens a separate, editable exercise. The [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit#readme) contains the reusable reader, live editor component and setup guide. A copy of each component ships here so that the site builds from one checkout.
 
 ## Open the atlas
 Open dist/index.html in a modern browser. All drawings, fonts, portraits and reading notes are included. External articles, archive records and GitHub files require internet access.

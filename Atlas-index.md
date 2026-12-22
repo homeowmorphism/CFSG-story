@@ -1,4 +1,4 @@
-# Atlas of Symmetry
+# CFSG-story
 
 A historical telling of the classification of finite simple groups in both classical mathematics and Lean, wielding the old and the new.
 

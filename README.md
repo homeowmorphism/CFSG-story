@@ -1,8 +1,12 @@
-# Atlas of Symmetry
+# CFSG-story
 
 A historical telling of the classification of finite simple groups in both classical mathematics and Lean, wielding the old and the new.
 
-**[Open the atlas](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/)** · [The four classes](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) · [History](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/history.html) · [The proof](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/map.html) · [References](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html)
+**[Read CFSG-story](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/)** · [The four classes](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) · [History](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/history.html) · [The proof](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/map.html) · [References](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html)
+
+**[Try the Lean reader](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic)** · **[Get the reusable toolkit](https://github.com/homeowmorphism/lean-reader-toolkit#readme)**
+
+CFSG-story is the working demo for the [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit). Follow *prime order* from a sentence into Axiom’s proof, hover over `IsSimpleGroup`, then follow `H.Normal` into Mathlib. Choose **Live example** from the original passage to test a change in Lean. The [reader](https://github.com/homeowmorphism/lean-reader-toolkit/tree/main/lean_reader), [editor component](https://github.com/homeowmorphism/lean-reader-toolkit/tree/main/live) and [integration guide](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/GUIDE.md) are together in one repository.
 
 [![The classification theorem and an engraved icosahedron with 60 rotations.](docs/images/cover.jpg)](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/)
 
@@ -22,16 +26,18 @@ Select a screenshot to try the example. The first two drawings are Cayley graphs
 | [![The seven points of the Fano plane.](docs/images/lie.jpg)](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#lie) | [![The design on eleven points preserved by M₁₁.](docs/images/sporadic.jpg)](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#sporadic) |
 | Choose two points. Which third point lies on their line? | Choose four points. Which fifth point completes their block? |
 
-### How to read G₃ in the A₅ graph
+### How to read the Cayley graph of A₅
 
-The [drawing code](dist/models.js) assigns each of the twelve solid pentagons a letter, A through L. The subscript counts **Turn** moves from that pentagon’s chosen starting vertex. A₀ is the identity. G₃ is a local label, three turns from G₀.
+Each vertex is a permutation in [disjoint cycle notation](https://www.math.clemson.edu/~macaule/classes/f18_math8510/slides/f18_math8510_lecture-groups-02_h.pdf#page=2). The identity `e` fixes all five letters. The highlighted cycle **(1 5 2)** sends 1 → 5 → 2 → 1 and fixes 3 and 4. On narrow screens, select a vertex to read its cycle or choose **All 60 labels** to pan around the fully labelled graph.
 
-The actual permutation appears below the drawing in [one-line notation](https://www.math.clemson.edu/~macaule/classes/f22_math8510/slides/math8510_slides_chapter2_h.pdf#page=23). At G₃ the digits **5 1 3 4 2** mean that 1 goes to 5, 5 to 2 and 2 back to 1. The other two letters stay fixed. In cycle notation this is **(1 5 2)**.
+An edge multiplies the current permutation on the right. Apply the rightmost permutation first.
 
-| Start at G₃ | Action on the five entries | Result |
+| Start at (1 5 2) | Multiply on the right by | Result |
 | --- | --- | --- |
-| **Turn** along a solid edge | Move the first entry to the end | G₄ = 1 3 4 2 5 |
-| **Cross** along a dashed edge | Swap positions 1 and 2, then 3 and 4 | L₀ = 1 5 4 3 2 |
+| Solid arrow | (1 2 3 4 5) | (2 3 4) |
+| Dashed edge | (1 2)(3 4) | (2 5)(3 4) |
+
+[Try both products](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#alternating) · [See the calculation](dist/models.js) · [Check every vertex](check.js)
 
 ## From a letter to Lean
 
@@ -48,7 +54,7 @@ The reader contains 73 linked passages and 160 indexed declarations. The optiona
 | [How the proof works](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/map.html#graph) | [Sources and editions](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html) |
 | --- | --- |
 | [![Five disjoint triangles of commuting half-turns.](docs/images/proof.jpg)](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/map.html#graph) | [![Bibliography with links to mathematical sources, people and files.](docs/images/references.jpg)](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html) |
-| Why do the fifteen half-turns split into five triangles? | Follow 74 references, contributor credits and source revisions. |
+| Why do the fifteen half-turns split into five triangles? | Follow 75 references, contributor credits and source revisions. |
 
 ## Run and verify
 
@@ -61,7 +67,5 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 Visit [localhost](http://127.0.0.1:8000/). The site is self-contained except for external sources and live exercises. [Development notes](DEVELOPMENT.md) cover the build, tests and research behind the exposition.
 
 - [Page index](Atlas-index.md) · [Accuracy and credit audit](Accuracy-and-credit-audit.md) · [Decisions and work log](TODO.md)
-- [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) supplies the source reader, paired passages and permutation computations.
-- [Lean Live Embed](https://github.com/homeowmorphism/lean-live-embed) supplies the optional editor. Both tools are bundled here so the atlas runs from a single clone.
 
-Share the [public website](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/). The three GitHub repositories require access.
+The [public website](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/) works without GitHub access. Both the story and the [toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) are private repositories. This project includes the reader and editor files needed to build the site from one clone.

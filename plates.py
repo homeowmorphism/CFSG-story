@@ -63,9 +63,10 @@ for k in range(11):s+=disk(pos(k,75,11),4.2,purple)
 save('sporadic',s)
 
 # Keep the labelled Fano plane in the history chapter.
-def label(v,name,col,r=12):
+def label(v,name,col):
  x,y=v
- return f'<circle cx="{x}" cy="{y}" r="{r}" stroke="{col}" stroke-width="1.8" fill="#fff9e9"/><text x="{x}" y="{y+6}" text-anchor="middle" fill="{col}" font-family="Georgia,serif" font-size="18" stroke="none">{name}</text>'
+ vector='('+','.join(format(name,'03b'))+')'
+ return f'<rect x="{x-17.5}" y="{y-8.5}" width="35" height="17" rx="8" stroke="{col}" stroke-width="1.3" fill="#fff9e9"/><text x="{x}" y="{y+3.4}" text-anchor="middle" fill="{col}" font-family="Arial,sans-serif" font-size="10" stroke="none">{vector}</text>'
 s=ring(43,green,1.8)
 for i in range(3):
  s+=line(pos(i,86,3),pos(i+1,86,3),green,1.9)+line(pos(i,86,3),pos(i+1.5,43,3),green,1.8)

@@ -6,9 +6,15 @@ const range=n=>Array.from({length:n},(_,i)=>i)
 const pos=(i,n,r)=>[r*Math.sin(i*2*Math.PI/n),-r*Math.cos(i*2*Math.PI/n)]
 function circle([x,y],r,fill,stroke=ink,w=1.6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
 function edge([x,y],[u,v],color=ink,w=1.55){return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>'}
+const vector=i=>"("+i.toString(2).padStart(3,"0").split("").join(", ")+")"
 function node(p,i,active,ringed=false,select=false){
  const [x,y]=p,fill=active?ink:cream
- let tag=select?' class="point" tabindex="0" role="button" aria-label="Point '+i+'" aria-pressed="'+active+'" data-point="'+i+'"':''
+ const label=mode==='lie'?vector(i):i
+ let tag=select?' class="point" tabindex="0" role="button" aria-label="Point '+label+'" aria-pressed="'+active+'" data-point="'+i+'"':''
+ if(mode==='lie'){
+  const oval=(rx,ry,color,border,w)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'" stroke="'+border+'" stroke-width="'+w+'"/>'
+  return '<g'+tag+'>'+oval(41,25,'transparent','none',0)+(ringed?oval(40,23,'none',red,2.5):'')+oval(35,18,fill,ink,1.7)+'<text x="'+x+'" y="'+(y+5.5)+'" fill="'+(active?cream:ink)+'" text-anchor="middle" font-size="17">'+label+'</text></g>'
+ }
  return '<g'+tag+'>'+circle(p,26,'transparent','none')+(ringed?circle(p,24,'none',red,2.3):'')+circle(p,18.4,fill,ink,1.8)+'<text x="'+x+'" y="'+(y+7)+'" fill="'+(active?cream:ink)+'" text-anchor="middle" font-size="22">'+i+'</text></g>'
 }
 const say=t=>status.textContent=t
@@ -51,42 +57,69 @@ if(mode==='cyclic'){
  root.querySelector('.reset').onclick=()=>{d=2;el('step-size').value='2';n=0;draw()}
 }
 if(mode==='alternating'){
- const {all,point,turn,cross,labels}=makeA5()
- let path=['12345']
- const label=s=>labels[s][0]+'₀₁₂₃₄'[+labels[s][1]]
+ const {all,point,layout,width,turn,cross,labels}=makeA5()
  const enlarge=root.querySelector('.enlarge'),drawing=svg.parentNode
- function zoom(yes){
-   drawing.classList.toggle('zoom',yes)
-   enlarge.setAttribute('aria-pressed',yes)
-   enlarge.textContent=yes?'Fit graph':'Enlarge'
-   center()
- }
+ let path=['12345'],zoomed=false,compact=false
+ const name=s=>s==='12345'?'e · Identity':labels[s]
+ const colors=s=>path.at(-1)===s?red:path.includes(s)?'#f5d5be':cream
+ const format=s=>labels[s].replaceAll(' ','\u200a')
  function center(){
-  if(!drawing.classList.contains('zoom'))return
-  const [x,y]=point[path.at(-1)]
-  drawing.scrollLeft=(x+215)*svg.clientWidth/430-drawing.clientWidth/2
-  drawing.scrollTop=(y+205)*svg.clientHeight/410-drawing.clientHeight/2
+  if(!zoomed)return
+  const [x,y]=layout[path.at(-1)]
+  drawing.scrollLeft=(x+483)*svg.clientWidth/966-drawing.clientWidth/2
+  drawing.scrollTop=(y+352)*svg.clientHeight/648-drawing.clientHeight/2
  }
- enlarge.onclick=()=>zoom(!drawing.classList.contains('zoom'))
+ function refresh(){
+  compact=!zoomed&&drawing.clientWidth<620
+  enlarge.setAttribute('aria-pressed',zoomed)
+  enlarge.textContent=zoomed?'Fit graph':compact?'All 60 labels':'Enlarge'
+  drawing.classList.toggle('zoom',zoomed)
+  draw()
+ }
+ enlarge.onclick=()=>{zoomed=!zoomed;refresh()}
+ new ResizeObserver(()=>{
+  if(!zoomed&&compact!==(drawing.clientWidth<620))refresh()
+ }).observe(drawing)
  draw=()=>{
-  const current=path.at(-1)
+  const current=path.at(-1),coords=compact?point:layout
+  svg.setAttribute('viewBox',compact?'-208 -213 416 390':'-483 -352 966 648')
   let pic=''
   const traversed=(s,t)=>path.some((x,i)=>i&&((x===s&&path[i-1]===t)||(x===t&&path[i-1]===s)))
   for(const s of all)for(const t of [turn(s),cross(s)]){
-    if(t===cross(s)&&t<s)continue
-    const hit=traversed(s,t)
-    let line=edge(point[s],point[t],hit?red:t===turn(s)?ink:'#584024',hit?3:1.65)
-    if(t===cross(s))line=line.replace('<path ','<path stroke-dasharray="3 2" ')
-    pic+=line
+    const dashed=t===cross(s)
+    if(dashed&&t<s)continue
+    const hit=traversed(s,t),color=hit?red:dashed?'#584024':ink
+    const [x,y]=coords[s],[u,v]=coords[t],dx=u-x,dy=v-y
+    const line=edge(coords[s],coords[t],color,hit?3.5:compact?1.45:1.8)
+    pic+=dashed?line.replace('<path ','<path stroke-dasharray="'+(compact?'3 2':'5 3')+'" '):line
+    if(!dashed){
+     // Center the arrow between the outlines, even for labels of unequal width.
+     const pad=k=>Math.min(width(k)/(2*Math.abs(dx)),11/Math.abs(dy))
+     const mid=compact ? .5 : (1+pad(s)-pad(t))/2
+     const angle=Math.atan2(dy,dx)*180/Math.PI
+     const scale=compact ? .65 : Math.min(1,Math.hypot(dx,dy)*(1-pad(s)-pad(t))/11)
+     pic+='<path transform="translate('+(x+mid*dx)+' '+(y+mid*dy)+') rotate('+angle+') scale('+scale+')" d="M-4 -4L5 0L-4 4Z" fill="'+color+'"/>'
+    }
   }
   for(const s of all){
-   const here=current===s,[x,y]=point[s],c=here?red:ink
-   const title=labels[s]+' · '+s.split('').join(' ')+(s==='12345'?' · identity':'')
-   pic+='<g class="permutation" role="button" tabindex="'+(here?0:-1)+'" aria-label="'+title+'" aria-pressed="'+here+'" data-perm="'+s+'"><title>'+title+'</title>'+circle(point[s],12.8,'transparent','none')+circle(point[s],10.15,here?red:path.includes(s)?'#f5d5be':'#fffaf0',c,here?2:1.1)+'<text x="'+x+'" y="'+(y+4.1)+'" fill="'+(here?'white':ink)+'" text-anchor="middle">'+labels[s][0]+'<tspan dy="2.5" font-size="10">'+labels[s][1]+'</tspan></text></g>'
+   const here=current===s,[x,y]=coords[s],stroke=here?red:ink
+   const box=width(s),fill=here?'white':ink
+   pic+='<g class="permutation" role="button" tabindex="'+(here?0:-1)+'" aria-label="'+name(s)+'" aria-pressed="'+here+'" data-perm="'+s+'"><title>'+name(s)+'</title>'
+   if(compact){
+    pic+=circle(coords[s],13,'transparent','none')+circle(coords[s],here?10:7.2,colors(s),stroke,here?2.2:1.8)
+    if(s==='12345')pic+='<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" fill="'+fill+'">e</text>'
+   }else{
+    pic+='<rect x="'+(x-box/2)+'" y="'+(y-11)+'" width="'+box+'" height="22" rx="11" fill="'+colors(s)+'" stroke="'+stroke+'" stroke-width="'+(here?2:1.3)+'"/><text x="'+x+'" y="'+(y+5.1)+'" fill="'+fill+'" text-anchor="middle">'+format(s)+'</text>'
+   }
+   pic+='</g>'
   }
-  svg.setAttribute('aria-label','Cayley graph of A₅. Use the arrow keys to inspect vertices. Enter starts a walk at that vertex.')
+  svg.setAttribute('aria-label','Cayley graph of A₅. Arrow keys inspect permutations. Enter starts a walk at that vertex.')
   svg.innerHTML=pic
-  say(label(current)+' = '+current.split('').join(' ')+(current==='12345'?'   ·   Identity':'')+'\nTurn → '+label(turn(current))+'     Cross → '+label(cross(current)))
+  const previous=path.at(-2)
+  if(previous){
+   const move=turn(previous)===current?turn:cross
+   say(labels[previous]+' '+labels[move('12345')]+' = '+labels[current])
+  }else say(name(current))
   el('undo').disabled=path.length<2
   center()
  }
@@ -99,18 +132,16 @@ if(mode==='alternating'){
   const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key]
   if(!offset)return
   e.preventDefault()
-  const ordered=all.slice().sort((x,y)=>labels[x].localeCompare(labels[y]))
-  const next=ordered[(ordered.indexOf(s)+offset+60)%60]
+  const next=all[(all.indexOf(s)+offset+all.length)%all.length]
   svg.querySelector('[data-perm="'+next+'"]').focus()
-  say(label(next)+' = '+next.split('').join(' ')+'\nPress Enter to start here.')
+  say(name(next)+' · Press Enter to start here.')
  }
- svg.onfocusout=e=>{
-   if(e.relatedTarget&&!svg.contains(e.relatedTarget))draw()
- }
+ svg.onfocusout=e=>{if(e.relatedTarget&&!svg.contains(e.relatedTarget))draw()}
  el('turn').onclick=()=>{path.push(turn(path.at(-1)));draw()}
  el('cross').onclick=()=>{path.push(cross(path.at(-1)));draw()}
  el('undo').onclick=()=>{if(path.length>1)path.pop();draw()}
  root.querySelector('.reset').onclick=()=>jump('12345')
+ refresh()
 }
 if(mode==='lie'){
  const {cycle,shear,lines}=makePlane()
@@ -123,8 +154,7 @@ if(mode==='lie'){
    pic+=l===lines.at(-1)?circle(points[7],94.67,'none',color,weight):edge(points[l[0]],points[l[2]],color,weight)
   }
   svg.innerHTML=pic+range(7).map(j=>node(points[j+1],j+1,selected.includes(j+1),end===j+1,true)).join('')
-  const bits=x=>x.toString(2).padStart(3,'0')
-  say(end?selected.map(bits).join(' + ')+' = '+bits(end)+'    ·    Line {'+[...selected,end].sort().join(', ')+'}':'Select '+(2-selected.length)+' more '+(selected.length?'point.':'points.'))
+  say(end?selected.map(vector).join(' + ')+' = '+vector(end):'Select '+(2-selected.length)+' more '+(selected.length?'point.':'points.'))
   el('shift').disabled=el('shear').disabled=!end
  }
  choose=id=>{selected=selected.length>=2?[id]:selected.includes(id)?[]:[...selected,id];draw()}

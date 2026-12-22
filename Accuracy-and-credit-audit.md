@@ -1,6 +1,6 @@
-# Atlas of Symmetry · Credit and accuracy review
+# CFSG-story · Credit and accuracy review
 
-22 December 2026 · [Atlas website](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) · Site source `1870be4` · [Private component](https://github.com/homeowmorphism/lean-live-embed/tree/e566a2e)
+22 December 2026 · [CFSG-story](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/#groups) · Site source `1870be4` · [Private component](https://github.com/homeowmorphism/lean-reader-toolkit/tree/e566a2e)
 
 ## What the audit found
 
@@ -38,7 +38,7 @@ The reader now highlights one passage at a time. The full claim and revision his
 - The source check matched 120 ranges in 50 pinned files, 11 excerpts with 34 phrase pairs and 160 declaration destinations. The review compared 30 source notices to file headers. The phrase count and text comparisons alone cannot establish the accuracy of a translation.
 - The independent computations checked all 5,040 permutations of the seven Fano points, the five commuting triangles in A₅, the 60 rotation actions and the 66 blocks and 330 four-subsets of the Mathieu design. The Mathieu check reads the zero-based permutations directly from the Lean source. The site uses a separate JavaScript implementation.
 - Browser checks covered the four jumps, narrow and desktop layouts, example controls, changing the highlighted phrase, definitions, Back, source details, InfoView and returning to an edited exercise. The hosted Live Lean editor logged an “Outdated RPC session” message during the edit test. The edit survived a return to the source and the independent ZMod exercise printed a definition. The public editor depends on its server. Save any edits you want to keep.
-- The [private plugin guide](https://github.com/homeowmorphism/lean-live-embed#readme) shows the distinction between the cited proof and the exercise. The reader indexes selected names. The live exercise uses the server’s Mathlib project. It does not run the CFSG corpus.
+- The [private plugin guide](https://github.com/homeowmorphism/lean-reader-toolkit/tree/main/live) shows the distinction between the cited proof and the exercise. The reader indexes selected names. The live exercise uses the server’s Mathlib project. It does not run the CFSG corpus.
 
 The 31-author check covers this release of Axiom’s project. The history is selective and cannot be taken as a census of everyone who contributed to the classification. The review did not independently compile the entire Lean corpus or run the project comparator. The publication, review status and version distinctions are recorded in [Sources and editions](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/references.html#versions).
 
@@ -50,4 +50,10 @@ Site source `97b459b` restores the unnumbered overview illustrations and retains
 
 The release checks again matched all 120 source ranges against 50 cached files, reproduced 160 declaration destinations, and compared 31 author roles, six advisers, three maintainers and 30 notices with the project records. The four pages passed 688 local link and asset checks. Rebuilding the site from its archive reproduced the deployed static files byte for byte.
 
-The separate toolkit passed six Python tests and seven JavaScript tests. Lean 4.36.0 checked Example.lean and evaluated position 2 of the list of letters in LEAN to “A”. This independent exercise does not verify the classification proof.
+## Public edition 13
+
+The [direct Lean link](https://finite-simple-groups-atlas.cork16robust.chatgpt.site/?lean=cyclic#cyclic) opens a local source passage on the existing public website. Only **Live example** starts a remote editor. The [reusable toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) includes the component history. Both active GitHub repositories are private.
+
+- Source revision `d7e6824` passed the checks for 120 source ranges and 160 declarations. The review compared 31 author roles, six advisers, three maintainers and 30 source notices. The four pages have 75 cited works.
+- The graph tests decode all 60 displayed permutations independently, check both right products at every vertex, check spacing and count 20 three-cycles, 24 five-cycles, 15 double transpositions and one identity. The Fano plane displays vectors over 𝔽₂. The shear sends the three midpoints to the line with first and third coordinates equal.
+- The reader tutorial uses the cyclic and alternating clauses in [Axiom’s theorem](https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CFSG_classification.lean#L4636-L4641). The six Python and seven JavaScript toolkit tests passed. Lean 4.36.0 checked the clock walks and the order of the two swaps. These computations demonstrate two examples. The full classification proof was not rebuilt.

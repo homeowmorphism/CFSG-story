@@ -1,4 +1,14 @@
 // Exact, finite computations shared by the plates and their tests.
+// One-line images are an internal key. Display disjoint cycles, omitting fixed points.
+function cycleNotation(images){
+ const seen=new Set(),cycles=[]
+ for(let i=1;i<=images.length;i++)if(!seen.has(i)){
+  const cycle=[]
+  for(let j=i;!seen.has(j);j=Number(images[j-1])){seen.add(j);cycle.push(j)}
+  if(cycle.length>1)cycles.push('('+cycle.join(' ')+')')
+ }
+ return cycles.join('')||'e'
+}
 function makeA5(){
  const turn=s=>s.slice(1)+s[0],cross=s=>s[1]+s[0]+s[3]+s[2]+s[4],back=s=>s[4]+s.slice(0,4)
  const adj=s=>[turn(s),cross(s),back(s)]
@@ -26,14 +36,11 @@ function makeA5(){
   const t=(sector+Math.sign(angle-sector)*offset[j])*Math.PI/180
   point[s]=[Math.sin(t)*radii[j],-Math.cos(t)*radii[j]]
  }
- const labels={},cycles=[]
- for(const s of all)if(!labels[s]){
-   let t=s
-   const letter=String.fromCharCode(65+cycles.length)
-   cycles.push(s)
-   for(let n=0;n<5;n++){labels[t]=letter+n;t=turn(t)}
- }
- return {all,level,point,turn,cross,adj,labels}
+ const labels=Object.fromEntries(all.map(s=>[s,cycleNotation(s)]))
+ // A horizontal stretch leaves the edges planar and gives each cycle room.
+ const layout=Object.fromEntries(all.map(s=>[s,[point[s][0]*2.45,point[s][1]*1.72]]))
+ const width=s=>s==='12345'?26:labels[s].length===7?40:55
+ return {all,level,point,layout,width,turn,cross,adj,labels}
 }
 function makeM11(){
  const a=[0,1,10,3,11,7,6,5,9,8,2,4],b=[0,4,5,8,3,6,9,7,1,2,10,11]

@@ -48,28 +48,37 @@ for(const [mode,n] of Object.entries({cyclic:7,alternating:60,lie:168,sporadic:7
  assert.equal(result.divisors.join(','),'1,'+n)
 }
 
-// Every label is unique and the turn rule agrees with its subscript.
+// Decode each displayed cycle independently and check the two right products.
 assert.equal(new Set(Object.values(a.labels)).size,60)
-assert.equal(a.labels['12345'],'A0')
+assert.equal(a.labels['12345'],'e')
+assert.equal(a.labels['51342'],'(1 5 2)')
+assert.equal(a.labels[a.turn('51342')],'(2 3 4)')
+assert.equal(a.labels[a.cross('51342')],'(2 5)(3 4)')
+const counts={}
 for(const s of a.all){
- const [letter,n]=a.labels[s]
- assert.equal(a.labels[a.turn(s)],letter+((+n+1)%5))
- assert.notEqual(a.labels[a.cross(s)][0],letter)
- assert.equal(a.cross(a.cross(s)),s)
- for(const t of a.all)if(s!==t)assert(Math.hypot(...a.point[s].map((x,i)=>x-a.point[t][i]))>24)
+ const notation=a.labels[s]
+ const images=Array.from('12345')
+ const cycles=Array.from(notation.matchAll(/\(([1-5](?: [1-5])+)\)/g),m=>m[1].split(' '))
+ const type=cycles.map(c=>c.length).join('+')||'identity'
+ counts[type]=(counts[type]||0)+1
+ for(const c of cycles){
+  assert.equal(c[0],String(Math.min(...c)))
+  for(let i=0;i<c.length;i++)images[c[i]-1]=c[(i+1)%c.length]
+ }
+ assert.equal(images.join(''),s)
+ for(const move of [a.turn,a.cross]){
+  assert.equal(move(s),Array.from(move('12345'),i=>images[i-1]).join(''))
+ }
+ for(const t of a.all)if(s!==t){
+  const dx=Math.abs(a.layout[s][0]-a.layout[t][0])
+  const dy=Math.abs(a.layout[s][1]-a.layout[t][1])
+  assert(dx>(a.width(s)+a.width(t))/2+3||dy>25,'Overlapping cycles '+s+' '+t)
+ }
 }
+assert.deepEqual(counts,{identity:1,'2+2':15,3:20,5:24})
 assert.equal(m.fifth([1,2,3,6]),10)
 assert.ok(m.blocks.some(s=>String(s)==='1,4,6,8,10'))
 assert.deepEqual([3,5,6].map(f.shear).sort(),[2,5,7])
 for(const [mode,values] of Object.entries({alternating:[12,12,15,20],lie:[21,24,24,42,56],sporadic:[165,440,720,720,990,990,990,1320,1584]}))
  assert.deepEqual([...normalTest(mode).classes],values)
-console.log('Checked the 60 A5 vertex labels, turn and cross rules, example outputs and conjugacy class sizes.')
-
-// Check the labelled example in the README.
-assert.equal(a.labels['34251'],'G0')
-assert.equal(a.turn(a.turn(a.turn('34251'))),'51342')
-assert.equal(a.labels['51342'],'G3')
-assert.equal(a.turn('51342'),'13425')
-assert.equal(a.labels['13425'],'G4')
-assert.equal(a.cross('51342'),'15432')
-assert.equal(a.labels['15432'],'L0')
+console.log('Checked the 60 A5 cycles, generator products, spacing, example outputs and conjugacy class sizes.')

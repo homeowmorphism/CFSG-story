@@ -72,6 +72,7 @@ ref('cuypers','Hans Cuypers','The Mathieu groups and their geometries','Lecture 
 ref('segments','Günter Daniel Rey, Maik Beege, Steve Nebel, Maria Wirzberger, Tobias H. Schmitt and Sascha Schneider','A Meta-analysis of the Segmenting Effect','Educational Psychology Review 31 (2019), 389–419. DOI 10.1007/s10648-018-9456-4.','https://link.springer.com/article/10.1007/s10648-018-9456-4')
 ref('wittdesign','Thomas Beth, Dieter Jungnickel and Hanfried Lenz','Witt designs and Mathieu groups','Design Theory, chapter IV, Cambridge University Press. The introduction credits the independent constructions of Carmichael (1937) and Witt (1938). DOI 10.1017/CBO9780511549533.004.','https://doi.org/10.1017/CBO9780511549533.004')
 ref('cubes','Michael Artin, with notes by Andrew Lin','18.701: Algebra I','MIT, fall 2018. The icosahedral group, its conjugacy classes and its action on the five cubes of the dual dodecahedron.','https://web.stanford.edu/~lindrew/18.701.pdf#page=49')
+ref('cycles','Matthew Macauley','Lecture 1.2: Group actions','Clemson University, Math 8510, fall 2018. The symmetric group, disjoint cycles, omitted fixed points and composition from right to left.','https://www.math.clemson.edu/~macaule/classes/f18_math8510/slides/f18_math8510_lecture-groups-02_h.pdf#page=2')
 def cite(keys):
     return '<sup class="notes">'+''.join(f'<a href="references.html#{k}" data-note="{k}" title="{escape(sources[k]["title"])}" aria-label="Source {sources[k]["n"]}">[{sources[k]["n"]}]</a>' for k in keys.split())+'</sup>'
 book='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 3.8 2 4.4v14c3-.6 7-.4 10 1.6 3-2 7-2.2 10-1.6v-14C19 3.8 15 4 12 6V20"/></svg>'
@@ -101,7 +102,7 @@ def layout(key,title,body,extra=''):
     body=re.sub(r'\[\[([\w ]+)\]\]',lambda m: cite(m.group(1)),body)
     footer='<footer class="wrap">'+brand+'<a class="secondary" href="#main">Back to the top ↑</a></footer>' if key=='references' else ''
     page=f'''<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Atlas of Symmetry</title><meta name="description" content="A historical telling of the classification of finite simple groups in both classical mathematics and Lean, wielding the old and the new.">
+<title>{title} · CFSG-story</title><meta name="description" content="A historical telling of the classification of finite simple groups in both classical mathematics and Lean, wielding the old and the new.">
 <link rel="icon" href="assets/seal.svg"><link href="reader.css" rel="stylesheet"><link href="style.css" rel="stylesheet"><script defer src="site.js"></script><script defer src="lean-live.js"></script><script defer src="margin.js"></script>{extra}</head>
 <body class="page-{key}">{legacy if key=="index" else ""}<a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap mast">{brand}<button id="navbtn" aria-expanded="false" aria-controls="nav">Menu <span>☰</span></button><nav id="nav" aria-label="Main">{links}</nav></div></header>
@@ -115,7 +116,7 @@ def layout(key,title,body,extra=''):
         asset=m[1]
         revision=hashlib.sha256((out/asset).read_bytes()).hexdigest()[:10]
         return '"'+asset+'?v='+revision+'"'
-    page=re.sub(r'"([a-z-]+[.](?:js|css)|assets/(?:cyclic|alternating|lie|sporadic)[.]svg)"',versioned,page)
+    page=re.sub(r'"([a-z-]+[.](?:js|css)|assets/(?:cyclic|alternating|lie|lie-numbered|sporadic)[.]svg)"',versioned,page)
     (out/(key+'.html')).write_text(page)
 def heading(k,t,sub):
     return f'<div class="heading"><div class="eyebrow">{k}</div><h1>{t}</h1><p class="lead">{sub}</p></div>'
@@ -149,21 +150,22 @@ def graphkey(k):
     if k=='cyclic':
         return '<div class="graph-key"><b class="graph-name">C₆</b><label>Each arrow adds <select aria-label="Step size" id="step-size"><option>1</option><option selected>2</option><option>3</option></select></label></div>'
     if k=='alternating':
-        return '<div class="graph-key"><span><i class="solid-line"></i> Turn</span><span><i class="broken-line"></i> Cross</span><button class="enlarge" aria-pressed="false">Enlarge</button></div>'
+        return '<div class="graph-key"><span><i class="solid-line"></i> (1 2 3 4 5)</span><span><i class="broken-line"></i> (1 2)(3 4)</span><button class="enlarge" aria-pressed="false">Enlarge</button></div>'
     return ''
 def family(i,headline,primer,visual,instruct,controls,cap,essay):
     k,t,f,num,alt=groups[i]
     following,caption=(groups[i+1][:2] if i+1<len(groups) else ('meaning','What makes a group simple?'))
     key=dict(cyclic='cyclic',alternating='alternating',lie='galois',sporadic='m11')[k]
+    actions=f'<div class="controls">{controls}<button class="reset">Reset</button></div>'
     examples.append(f'''<section class="chapter {k}" id="{k}" data-lean-scope tabindex="-1" aria-labelledby="title-{k}">
     <div class="instrument"><div class="lesson">
     <a class="kicker" href="#groups">↑ The four classes</a>
     <h2 class="example-title" id="title-{k}">{t}</h2><p class="lead">{headline}</p><div class="primer"><p>{primer}</p>{opener(key)}</div>
     <div class="instructions"><h3>{visual}</h3><p>{instruct}</p>
-    <div class="controls">{controls}<button class="reset">Reset</button></div><div class="deeper"><a href="#{k}-simplicity">Why is {["C₇","A₅","GL₃(𝔽₂)","M₁₁"][i]} simple?</a></div></div></div>
+    {actions if i!=1 else ''}<div class="deeper"><a href="#{k}-simplicity">Why is {["C₇","A₅","GL₃(𝔽₂)","M₁₁"][i]} simple?</a></div></div></div>
     <figure class="viewer" data-mode="{k}">{graphkey(k)}<div class="drawing">
     <svg class="graph" viewBox="-215 -205 430 410" aria-label="{alt}" role="group"></svg></div>
-    <output class="position" aria-live="polite"></output><figcaption>{cap}</figcaption>
+    <output class="position" aria-live="polite"></output>{actions if i==1 else ''}<figcaption>{cap}</figcaption>
     </figure></div>
     <article class="prose">{essay}{calculation(k)}
     <div class="switch-example"><a href="#{k}">↑ {t}</a><a href="#{following}">{caption} ↓</a></div></article></section>''')
@@ -184,18 +186,19 @@ family(0,'What difference can one extra point make?',
 <p>The seven-point walk also solves a puzzle about pairing up the elements of a group. <a href="map.html#hall-paige">Hall and Paige asked a version of this question for every finite group.</a></p>''')
 family(1,'What do five letters have to do with a solid that has 12 corners?',
 'Write the numbers 1 to 5 in a row. You’re free to swap any two entries, as long as you make an even number of swaps in all. Exactly half the arrangements qualify. That leaves 60, the number of rotations of the icosahedron. {{alternating|The ^1^even permutations^ on <i>n</i> letters form A<sub>n</sub>. For ~^0^<i>n</i> ≥ 5^~ these groups are ^2^simple^.}}[[cameron a5]]',
-'Two moves generate A₅',
-'Turn slides the first digit to the end. Cross swaps the first two digits and the next two. Try Turn followed by Cross three times. Where do you end up?',
-'<button id="turn">Turn</button><button id="cross">Cross</button><button id="undo">Undo</button>',
-'Each letter names a pentagon. Its five vertices are numbered in the direction of Turn. A₀ is the identity, 12345. Select any vertex to start there. Its five digits give the images of 1 through 5.[[cay]]',
+'How to read a cycle',
+'Follow the numbers in parentheses, then return to the first one. The cycle <b>(1 5 2)</b> sends 1 to 5, 5 to 2 and 2 back to 1. It leaves 3 and 4 fixed. The identity <i>e</i> fixes all five.[[cycles]]',
+'<button id="turn" aria-label="Multiply on the right by (1 2 3 4 5)">(1 2 3 4 5)</button><button id="cross" aria-label="Multiply on the right by (1 2)(3 4)">(1 2)(3 4)</button><button id="undo">Undo</button>',
+'Select a vertex to start there. Each button multiplies on the right by the cycle or pair of cycles shown. Try the two buttons in order three times. Where do you land?[[cay]]',
 '''<h2 id="five-cubes">The five hidden cubes</h2>
 <p>Where are the five objects the rotations could possibly permute? Look at the centers of the 20 triangular faces. Join the centers of neighboring faces. The new solid is a dodecahedron, and eight of its corners can serve as the corners of a cube. There are exactly five ways to pick out such a cube.[[cubes]]</p>
 <figure class="five-cubes"><div><span><img src="assets/cube-1.svg" alt="" width="168" height="168" loading="lazy">1</span><span><img src="assets/cube-2.svg" alt="" width="168" height="168" loading="lazy">2</span><span><img src="assets/cube-3.svg" alt="" width="168" height="168" loading="lazy">3</span><span><img src="assets/cube-4.svg" alt="" width="168" height="168" loading="lazy">4</span><span><img src="assets/cube-5.svg" alt="" width="168" height="168" loading="lazy">5</span></div><figcaption>Five cubes in the same dodecahedron. Each corner belongs to two cubes. Dashed edges are at the back.[[cubes]]</figcaption></figure>
-<p>Number the cubes 1 through 5. Now turn the icosahedron. The cubes change places. If the first cube moves to the second spot, the second to the third and so on around to the first, we can record the rotation as 23451. Try <b>Turn</b> once from the identity to see that permutation.[[cubes]]</p>
+<p>Number the cubes 1 through 5. Now turn the icosahedron. The cubes change places. If the first cube moves to the second spot, the second to the third and so on around to the first, we can record the rotation as (1 2 3 4 5). Follow the solid arrow from <i>e</i> to find it on the graph.[[cubes]]</p>
 <h2>From a solid to a graph</h2>
 <p>Mark an arrow along one edge of the <a href="#statement">icosahedron</a>. A rotation can send its tail to any of 12 vertices, then its tip to any of five neighbours. Each of the 60 arrows determines one rotation. Track the cubes through those 60 rotations and you get 60 distinct permutations, all even. Since a pair of successive rotations permutes the cubes by composing the two permutations, this correspondence is an isomorphism. The <a href="references.html#cube-method">calculation behind the drawings</a> checks every case. {{altcount|The number of even permutations on five letters is ~5! ÷ 2 = 60~.}}[[a5 cay cubes]]</p>
 <p>Cut a little off each vertex. Each cut makes a pentagon, and each triangular face becomes a hexagon. The 60 new vertices correspond to the 60 directed edges of the original solid. Once we choose a starting directed edge, each new vertex also names a rotation. Flatten this graph onto the page to get the diagram above.[[cay]]</p>
-<p>In this drawing, <b>Turn</b> multiplies on the right by (1 2 3 4 5). <b>Cross</b> multiplies on the right by (1 2)(3 4), swapping two pairs. We compose functions right to left. Five turns, two crossings, or three repetitions of turn–cross each return to the starting point.</p>
+<p>Each solid arrow takes you from a permutation <i>g</i> to <i>g</i>(1 2 3 4 5). A dashed edge takes you to <i>g</i>(1 2)(3 4). It works in either direction because swapping the same pairs twice undoes both swaps. Read products from right to left.[[cycles]] For example, (1 5 2)(1 2 3 4 5) = (2 3 4). The five-cycle sends 1 to 2, and the three-cycle sends 2 straight back to 1.</p>
+<p>Starting at <i>e</i>, take a solid arrow and then a dashed edge. The product (1 2 3 4 5)(1 2)(3 4) is (1 3 5). That explains why repeating the pair three times takes you home.</p>
 <h2>What changes at five?</h2>
 <p>Try the double swap (1 2)(3 4). On four letters there are just three ways to swap two pairs. Those three permutations, together with the identity, form a subgroup of A₄. Relabel the letters any way you like. A double swap stays a double swap. That makes the subgroup normal, so A₄ fails the simplicity test.[[cameron acount]]</p>
 <p>On five letters there’s a spare. Now you can relabel a double swap so that it moves 5 and leaves 1 alone. Our old set of four has lost its special status. Could some other set work?</p>
@@ -206,11 +209,11 @@ family(1,'What do five letters have to do with a solid that has 12 corners?',
 family(2,'Can a straight line turn into a circle?',
 'Mark the corners of a triangle, the midpoint of each side and the center. Each pair of points must lie on a line with one other point. In the <em>Fano plane</em>, the line through the three midpoints is drawn as a circle. The 168 symmetries of this geometry form a group isomorphic to PSL₂(7). {{galois|Apart from a single point, ~^2^seven is the smallest number^~ of points on which it can act transitively.}}[[gl fano galcode]]',
 'Move a line',
-'Select 3 and 5. The circle lights up. Apply Shear. Which straight line has taken its place?',
+'Select the midpoints (0, 1, 1) and (1, 0, 1). The circle lights up. Apply Shear. Which straight line has taken its place?',
 '<button id="shift">Cycle coordinates</button><button id="shear">Shear</button>',
-'Labels are binary vectors written as numbers, so 1 = 001, 2 = 010 and 3 = 011. The ringed point completes the line.',
-'''<h2>Why the line survives</h2><p>Write the labels 1 to 7 as triples of bits. Add each pair of coordinates modulo two, so that 1 + 1 gives 0. For instance, 001 + 010 gives 011. That puts 1, 2 and 3 on a line. In general a line consists of <i>u</i>, <i>v</i> and <i>u + v</i>. An invertible linear map <i>T</i> preserves this rule because {{linear|~<i>T(u + v) = T(u) + T(v)</i>~}}. The two controls send (x, y, z) to (y, z, x) and (x + y, y, z), respectively. Even when a straight line becomes the circle, incidence survives.</p>
-<p>To specify a linear symmetry, pick the images of three basis vectors. There are seven choices for the first, six outside its span for the second, and four outside their plane for the third. This gives 7 × 6 × 4 = 168. Conversely, extend any permutation that takes lines to lines by fixing 000. It preserves addition for distinct nonzero vectors by the three-point rule. For equal vectors or a zero vector the rule holds automatically. So our count includes every symmetry.[[fano gl]]</p>
+'Each point is a nonzero vector over 𝔽₂. Add the two selected vectors to get the ringed point.',
+'''<h2>Why the line survives</h2><p>Add the coordinates modulo two, so that 1 + 1 gives 0. For instance, (0, 0, 1) + (0, 1, 0) = (0, 1, 1). Those three points lie on a line. In general a line consists of <i>u</i>, <i>v</i> and <i>u + v</i>. An invertible linear map <i>T</i> preserves this rule because {{linear|~<i>T(u + v) = T(u) + T(v)</i>~}}. The two controls send (x, y, z) to (y, z, x) and (x + y, y, z), respectively. Even when a straight line becomes the circle, incidence survives.</p>
+<p>To specify a linear symmetry, pick the images of three basis vectors. There are seven choices for the first, six outside its span for the second, and four outside their plane for the third. This gives 7 × 6 × 4 = 168. Conversely, extend any permutation that takes lines to lines by fixing (0, 0, 0). It preserves addition for distinct nonzero vectors by the three-point rule. For equal vectors or a zero vector the rule holds automatically. So our count includes every symmetry.[[fano gl]]</p>
 <p>This group, GL₃(𝔽₂), is also PSL₃(2) and PSL₂(7). The 2 in PSL₃(2) names the field in this drawing. The same group can be constructed with two-by-two matrices over a field of <em>seven</em> elements. Its action on seven points gives a <a href="history.html#letter">concrete instance of Galois’s last letter</a>. {{stabilizer|The ~subgroup fixing one point~ has seven cosets, one for each possible image of that point.}} {{index|This number is the ~<em>index</em>~ of the subgroup.}} {{galois|For <i>p</i> equal to ~^0^5, 7 or 11^~, the ^2^smallest index^ of a proper subgroup of PSL₂(<i>p</i>) is ^1^<i>p</i>^.}}[[gl galcode]] The same group surfaced in a <a href="history.html#obstruction">problem with a published proof</a> in 2026.</p>
 <h2>Sixteen families</h2><p>For a prime power <i>q</i>, the field 𝔽<sub>q</sub> has <i>q</i> elements. A central example is PSL<sub>n</sub>(q), the determinant-one matrices over that field with scalar matrices identified with the identity. In the binary example the only nonzero scalar is 1, so neither step reduces the group.[[cameron gl]]</p>
 <p>{{lie|For every ^0^admissible choice of parameters^, ^1^there is a group^ that is finite, nontrivial, simple and of the ~^2^specified Lie type^~.}} The notation <i>X<sub>r</sub>(q)</i> records a type, a rank and a field parameter. Here A<sub>r</sub> names a diagram type, distinct from the alternating group. The first row lists the {{tags|~six classical families~}}. Some parameters are restricted, and the smallest examples need exceptions.[[smith]]</p>
@@ -341,6 +344,6 @@ refs+='''<h2 id="versions">Which version am I reading?</h2>
 for img,(name,info,path) in images.items():
     refs+=f'<article id="img-{img}" class="credit"><img src="assets/{img}.jpg" alt="" loading="lazy"><div><a href="https://commons.wikimedia.org/wiki/File:{path}">{name}</a>. {info}</div></article>'
 refs+='''<p>The EB Garamond Project Authors and Adobe provide the two typefaces under the SIL Open Font License, <a href="assets/EB-Garamond-license.txt">EB Garamond</a> and <a href="assets/Source-Sans-license.txt">Source Sans 3</a>.</p><h2 id="edition">About this edition</h2>
-<p><i>Atlas of Symmetry</i> is an independent educational website prepared with OpenAI Codex. This edition dates to 22 December 2026. It is a selective historical account and a guide to the proof. Its purpose is to let readers trace individual claims to primary documents, mathematical expositions and formal statements.</p>
-<p>To cite a passage, use the page title, <i>Atlas of Symmetry</i>, the edition date and the page or section URL. For a theorem or historical observation, cite the linked work and the indicated page or theorem number directly.</p></div>'''
+<p><i>CFSG-story</i> is an independent educational website prepared with OpenAI Codex. This edition dates to 22 December 2026. It is a selective historical account and a guide to the proof. Its purpose is to let readers trace individual claims to primary documents, mathematical expositions and formal statements.</p>
+<p>To cite a passage, use the page title, <i>CFSG-story</i>, the edition date and the page or section URL. For a theorem or historical observation, cite the linked work and the indicated page or theorem number directly.</p></div>'''
 layout('references','Bibliography and credits',refs,'<script defer src="map.js"></script>')
