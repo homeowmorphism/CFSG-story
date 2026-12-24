@@ -4,13 +4,13 @@ A historical telling of the classification of finite simple groups in both class
 
 A clock’s second hand has 60 possible shifts. A regular icosahedron has 60 rotations. Only one of those two groups is simple. The story starts with the theorem, then lets you explore the difference for yourself.
 
-**[Four chapters](Atlas-index.md)** · [How the reader works](#from-a-sentence-to-a-proof) · [Build and check the site](DEVELOPMENT.md) · [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit)
+**[Read CFSG-story](https://homeowmorphism.com/CFSG-story/)** · [Four chapters](Atlas-index.md) · [How the reader works](#from-a-sentence-to-a-proof) · [Build and check the site](DEVELOPMENT.md) · [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit)
 
 ![The classification theorem beside an engraving of the icosahedron.](docs/images/cover.jpg)
 
 ## Read the story
 
-Open `dist/index.html` in a browser after downloading the source. In the standalone website ZIP, open `index.html` at the top level. The drawings, local definitions and saved proof annotations work offline. External sources and Live Lean require a connection.
+Start with [the classification theorem](https://homeowmorphism.com/CFSG-story/) or jump to [the cyclic example with Lean open](https://homeowmorphism.com/CFSG-story/?lean=cyclic#cyclic). For offline reading, open `dist/index.html` in a browser after downloading the source. In the standalone website ZIP, open `index.html` at the top level. The drawings, local definitions and saved proof annotations work offline. External sources and Live Lean require a connection.
 
 | Chapter | What to look for |
 | --- | --- |
@@ -33,7 +33,7 @@ The site loads a separate index of 160 local definitions and 619 external destin
 
 ### Build a reading of your own
 
-The [small example](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/demo.html) uses two proofs from this story. Download the raw HTML and open it in a browser. In the [article source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json), the entry `"prime order": "p.Prime"` connects the phrase to the hypothesis. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks.
+CFSG-story is the demo for the [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit). To try authoring, the toolkit includes two proofs from this story. In its [example source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json), the entry `"prime order": "p.Prime"` connects the phrase to the hypothesis. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks.
 
 ## Four ways to meet a simple group
 
