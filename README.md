@@ -21,6 +21,8 @@ Start with [the classification theorem](https://homeowmorphism.com/CFSG-story/) 
 
 ## From a sentence to a proof
 
+Click a numbered citation to read the bibliographic entry in the same margin as the Lean code. **Back to Lean** returns to the definition you were reading. On a phone the margin opens below the text.
+
 In the cyclic example, choose **prime order**. Axiom’s proof opens beside the sentence with `p.Prime` highlighted. Choose **simple** to move to `IsSimpleGroup`. Hover or focus a name for a preview. Click an underlined name to follow it, or Ctrl-click (⌘-click on a Mac) to go to its GitHub declaration. Choose **Try p ≠ 0 instead** to see why the proof fails.
 
 ![Links from prose to a Lean proof, build-time checks, definition lookup and the optional online editor.](docs/architecture.svg)

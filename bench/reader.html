@@ -20,7 +20,7 @@ async function run(){
  const data=key=>JSON.parse(script.split('const '+key+'=')[1].split(';\n',1)[0])
  const code=data('extracts'),inputs=data('liveContexts')
  const locations=JSON.parse((await (await fetch('../dist/source-index.js')).text()).split('definitions=')[1].trim().slice(0,-1)).locations
- const checked=new Set(),seen=new Set(),visited=new Set()
+ const checked=new Set(),seen=new Set(),visited=new Set(),cited=new Set()
  let testedNavigation=false
  for(const page of ['index','history','map','references']){
   const iframe=document.createElement('iframe')
@@ -33,6 +33,18 @@ async function run(){
   check(!$('#proof-toggle,#proof-view,.step-focus'),'Obsolete proof controls')
   const errors=[]
   iframe.contentWindow.addEventListener('error',e=>errors.push(e.message))
+  const note=el('source-note'),cite=$('[data-note]')
+  for(const a of d.querySelectorAll('[data-note]')){
+   if(cited.has(a.dataset.note))continue
+   cited.add(a.dataset.note)
+   a.click()
+   check(!note.hidden&&note.closest('#lean-margin')&&!el('lean-margin').hidden,'Source outside the reader')
+   check(el('source-title').textContent===a.title&&el('source-bibliography').href===a.href,'Wrong source for '+a.dataset.note)
+   check(el('source-author').textContent&&el('source-info').textContent&&el('source-original').protocol==='https:','Missing citation metadata')
+   check($('[data-back-lean]').hidden&&note.scrollWidth<=note.clientWidth,'Clipped or stale citation')
+  }
+  if(!note.hidden)$('[data-close-margin]').click()
+  check(el('lean-margin').hidden&&!$('script[src*="source-index.js"]')&&!el('live-lean').shadowRoot.querySelector('iframe'),'Reading a citation loaded Lean')
   for(const article of d.querySelectorAll('[data-lean]')){
    const k=article.dataset.lean
    if(visited.has(k))continue
@@ -61,7 +73,18 @@ async function run(){
      check(text().startsWith('structure Fin (n : Nat) where'),'Definition preview for Fin')
      $('#lean-text [data-symbol="Nat"]').click()
      check(text().startsWith('inductive Nat where'),'Fin → Nat')
+     const before=text()
+     el('lean-text').scrollTop=50
+     const scroll=el('lean-text').scrollTop
+     cite.click()
+     check(!note.hidden&&!$('[data-back-lean]').hidden,'Missing return to Lean')
+     $('[data-back-lean]').click()
+     check(note.hidden&&text()===before&&el('lean-text').scrollTop===scroll,'Lost definition or scroll position')
+     cite.click()
+     d.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+     check(note.hidden&&text()===before&&!el('lean-margin').hidden,'Escape consumed a Lean history entry')
      el('lean-back').click()
+     check(text().startsWith('structure Fin (n : Nat) where'),'Lost Fin after looking up citation')
      el('lean-back').click()
      check(source.href===url&&text()===code[url],'Return to Four classes')
     }
@@ -114,6 +137,8 @@ async function run(){
  check(checked.size===Object.keys(inputs).length,'Missing independent checks')
  check(seen.size===Object.keys(code).length,'Missing excerpts')
  check(testedNavigation,'Missing cyclic navigation and assumption checks')
+ check(cited.size===75,'Expected all 75 references')
+ report(cited.size+' references · restored Lean history')
  report('PASS')
 }
 run().catch(e=>report('FAIL '+e.message))

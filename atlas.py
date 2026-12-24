@@ -2,7 +2,7 @@
 import sys
 sys.dont_write_bytecode=True
 from pathlib import Path
-from html import escape
+from html import escape,unescape
 import story_links
 import argparse
 import json,re,hashlib
@@ -14,7 +14,7 @@ imported_links = args.links.read_text(encoding='utf-8') if args.links else None
 drafts = {}
 sources={}
 def ref(key,author,title,info,url):
-    sources[key]=dict(n=len(sources)+1,author=author,title=title,info=info,url=url)
+    sources[key]=dict(n=len(sources)+1,author=author,title=title,info=unescape(info),url=url)
 ref('cameron','Peter J. Cameron','Groups','Encyclopaedia of Design Theory, Queen Mary University of London, 4 June 2003. Theorems 2, 4–6 on subgroup orders, quotients, composition factors and classification.','https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/encyc/topics/groups.html')
 ref('smith','Stephen D. Smith','Applying the Classification of Finite Simple Groups: A User’s Guide','Author’s draft submitted to the AMS, 12 September 2017. Theorem 1.0.2 and footnote 2, §§1.1–1.3, especially pp. 4–5 and Remark 1.3.18 on p. 16. Chapter 2 outlines the proof, especially pp. 29–32.','https://homepages.math.uic.edu/~smiths/book.pdf')
 ref('asch','Michael Aschbacher','The Status of the Classification of the Finite Simple Groups','Notices of the AMS 51 (2004), 736–740. An account by one of the authors of the quasithin proof. See pp. 737–739 for the strategy and the gap.','https://www.math.unipd.it/~tonolo/didattica/Algebra%2B2/aschbacher.pdf')
@@ -123,7 +123,13 @@ def layout(key,title,body,extra=''):
 <main id="main" class="wrap">{body}</main>
 {footer}
 {aside}
-<dialog id="source-note" aria-labelledby="source-title"><form method="dialog"><button aria-label="Close note">×</button></form><div id="entry"></div></dialog>
+<section id="source-note" class="margin-reference" hidden aria-labelledby="source-title">
+<div class="margin-head"><span id="source-number"></span><h2 id="source-title"></h2><button type="button" data-close-margin aria-label="Close reference panel">×</button></div>
+<div class="margin-body">
+<button type="button" data-back-lean hidden>← Back to Lean</button>
+<p id="source-author"></p><p id="source-info"></p>
+<div class="reader-actions"><a id="source-original" target="_blank" rel="noopener" aria-label="Open source in a new tab">Open source ↗</a><a id="source-bibliography">Bibliography</a></div>
+</div></section>
 </body></html>'''
     # Use the correct script and stylesheet even if an older edition is cached.
     def versioned(m):
@@ -337,7 +343,7 @@ for k,r in sources.items():
     if k in ['cameron','letter','ax','fano','ink','barnett','axiom26','worked','liveweb','acount']:
         anchor,t={'acount':('examples-sources','Further reading on the examples'),'worked':('teaching-sources','Reading and mathematical learning'),'liveweb':('live-editor','The live editor'),'cameron':('mathematics','The theorem and its examples'),'letter':('history','Letters, memoirs and history'),'ax':('formal','Lean and its applications'),'fano':('additional','Further mathematical sources'),'ink':('editions','Manuscript and formal readings'),'barnett':('studies','Research on learning'),'axiom26':('axiom-project','Axiom and the 2026 proof')}[k]
         refs+=f'<h2 id="{anchor}">{t}</h2>'
-    refs+=f'''<article class="ref" id="{k}"><a class="refnumber" href="#{k}">[{r['n']}]</a><div><b>{r['author']}</b>. <a href="{r['url']}" target="_blank" rel="noopener">{r['title']}</a>. {r['info']}</div></article>'''
+    refs+=f'''<article class="ref" id="{k}"><a class="refnumber" href="#{k}">[{r['n']}]</a><div><b>{r['author']}</b>. <a href="{r['url']}" target="_blank" rel="noopener">{r['title']}</a>. {escape(r['info'],quote=False)}</div></article>'''
 refs+=credits()+library(core)
 checked_count=len(plan().contexts)
 refs+='''<h2 id="versions">Which version am I reading?</h2>

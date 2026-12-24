@@ -56,6 +56,12 @@ async function measure(folder,width){
   const rw=[...d.querySelectorAll('#lean-text .lean-keyword')].find(el=>el.textContent==='rw')
   enter(rw)
   await until(()=>heading.textContent==='rw')
+  check(tip.querySelector('small').textContent.includes('Opens GitHub in a new tab'),'External preview lacks new-tab notice')
+  check(rw.getAttribute('aria-label').includes('new tab'),'External accessible name')
+  if(win.matchMedia('(any-pointer:fine) and (forced-colors:none)').matches){
+   const cursor=win.getComputedStyle(rw).cursor
+   check(cursor.includes('data:image/svg+xml')&&cursor.endsWith('pointer'),'External cursor or fallback missing')
+  }
   leave(rw)
   enter(tip)
   await frameTick()
@@ -63,9 +69,11 @@ async function measure(folder,width){
   leave(tip)
   await until(()=>tip.hidden)
   const prime=$('a[data-symbol="Nat.Prime"]')
+  check(win.getComputedStyle(prime).cursor==='pointer','Local link must keep its hand cursor')
   prime.focus()
   if(!prime.matches(':focus-visible'))prime.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Tab',bubbles:true}))
   check(!tip.hidden&&heading.textContent==='Nat.Prime','Keyboard focus')
+  check(tip.querySelector('small').textContent.includes('Opens here'),'Local preview should stay in the reader')
   prime.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
   check(tip.hidden&&!$('#lean-margin').hidden,'Escape should only close the tooltip')
   enter(prime)
