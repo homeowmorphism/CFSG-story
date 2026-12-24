@@ -31,6 +31,10 @@ The site loads a separate index of 160 local definitions and 619 external destin
 
 [How the pieces fit](DEVELOPMENT.md#how-the-pieces-fit) · [Reusable reader and SubVerso tools](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/ARCHITECTURE.md) · [Accuracy and credit review](Accuracy-and-credit-audit.md)
 
+### Build a reading of your own
+
+The [small example](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/demo.html) uses two proofs from this story. Download the raw HTML and open it in a browser. In the [article source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json), the entry `"prime order": "p.Prime"` connects the phrase to the hypothesis. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks.
+
 ## Four ways to meet a simple group
 
 [![Four unnumbered illustrations link to worked examples.](docs/images/groups.jpg)](dist/index.html#groups)
