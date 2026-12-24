@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Alternating group interaction benchmark</title>
+<style>body{font:14px system-ui;margin:0}pre{white-space:pre-wrap}iframe{border:0;height:680px;transform-origin:0 0}</style>
+<pre id="results" role="status">Running local graph checks…</pre>
+<script>
+const out=document.querySelector('pre')
+function write(s){out.textContent+='\n'+s}
+const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+const check=(pass,msg)=>{if(!pass)throw Error(msg)}
+const quant=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*p)-1].toFixed(2)
+async function bench(folder,width){
+ const frame=document.createElement('iframe')
+ frame.width=width
+ frame.title='Graph benchmark, '+folder
+ frame.style.transform='scale('+Math.min(1,innerWidth/width)+')'
+ const loaded=new Promise(r=>frame.onload=r)
+ frame.src='../'+folder+'/index.html#alternating'
+ document.body.append(frame)
+ await loaded
+ const d=frame.contentDocument, win=frame.contentWindow
+ await d.fonts.ready
+ const root=d.querySelector('#alternating'), get=s=>root.querySelector(s)
+ const svg=get('.graph'), drawing=get('.drawing'), label=get('.position')
+ svg.scrollIntoView({block:'center',behavior:'instant'})
+ await tick(); await tick()
+ const original=svg.querySelector('[data-perm="12345"]')
+ const model=[]
+ for(let i=0;i<12;i++){
+   const t=performance.now()
+   check(win.makeA5().all.length===60,'A₅ order')
+   model.push(performance.now()-t)
+ }
+ const times=[],gaps=[]
+ let last=await tick()
+ for(let i=0;i<72;i++){
+   const t=performance.now()
+   get(i%3===2?'#cross':'#turn').click()
+   svg.getBoundingClientRect()
+   label.getBoundingClientRect()
+   times.push(performance.now()-t)
+   const now=await tick()
+   gaps.push(now-last)
+   last=now
+ }
+ const kept=original===svg.querySelector('[data-perm="12345"]')
+ const scroll=win.getComputedStyle(drawing).overscrollBehaviorY
+ if(folder==='dist'){
+   check(scroll==='auto','Scrolling must escape the fitted graph')
+   check(kept,'Walks should reuse vertices')
+ }
+ function verify(){
+   check(svg.querySelectorAll('[data-perm]').length===60,'Vertex count')
+   check(svg.querySelectorAll('[aria-pressed="true"]').length===1,'Selection')
+ }
+ verify()
+ get('.reset').click()
+ get('#turn').click()
+ check(get('[aria-pressed="true"][data-perm="23451"]'),'Turn')
+ get('#cross').click()
+ check(get('[aria-pressed="true"][data-perm="32541"]'),'Cross')
+ get('#undo').click()
+ check(get('[aria-pressed="true"][data-perm="23451"]'),'Undo')
+ get('.enlarge').click();await tick();verify()
+ get('.enlarge').click();await tick();verify()
+ const v=get('[data-perm="12345"]')
+ v.focus()
+ v.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))
+ check(d.activeElement.dataset.perm==='23451','Arrow navigation')
+ d.activeElement.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Enter',bubbles:true}))
+ check(get('[data-perm="23451"][aria-pressed="true"]'),'Keyboard selection')
+ get('.allcases').click()
+ check(get('.answer').textContent.includes('60'),'Simplicity exercise')
+ if(folder==='dist'){
+   get('.reset').click()
+   for(let i=0;i<10;i++)get('#turn').click()
+   check(get('[aria-pressed="true"][data-perm="12345"]'),'Two complete turns')
+   for(let i=0;i<5;i++)get('#undo').click()
+   check(svg.querySelectorAll('path[stroke="#8b3023"]').length===5,'Repeated edges are retained')
+   for(let i=0;i<5;i++)get('#undo').click()
+   check(!svg.querySelector('path[stroke="#8b3023"]')&&get('#undo').disabled,'Undo clears the trail')
+ }
+ write(folder+' '+width+'px · model median '+quant(model,.5)+'ms · move median/p95/max '+[.5,.95,1].map(p=>quant(times,p)).join('/')+' ms · frame p95 '+quant(gaps,.95)+'ms · frames >50ms '+gaps.filter(x=>x>50).length+' · reused '+kept+' · scroll '+scroll)
+ frame.remove()
+}
+async function run(){
+ const folders=location.search==='?compare'?['before','dist']:['dist']
+ for(const width of [1050,390])for(const folder of folders)await bench(folder,width)
+ write('PASS')
+}
+run().catch(e=>write('FAIL '+e.message))
+</script>

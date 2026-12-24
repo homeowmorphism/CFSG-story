@@ -1,0 +1,1553 @@
+{
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/GaloisMinimalDegree/Paper.lean": [
+  [
+   "CFSGOutside.GaloisMinimalDegree.galois_exact_index",
+   40,
+   "theorem galois_exact_index [DicksonPsl2SubgroupClassification.{0}] {F : Type} [Field F] [Finite F] {p : ℕ} [Fact p.Prime]"
+  ],
+  [
+   "CFSGOutside.GaloisMinimalDegree.galois_iff_primePower",
+   20,
+   "theorem galois_iff_primePower [DicksonPsl2SubgroupClassification.{0}] {F : Type} [Field F] [Finite F] {p f : ℕ} [Fact p.Prime]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/HallPaige/Defs.lean": [
+  [
+   "HasCompleteMapping",
+   21,
+   "def HasCompleteMapping (G : Type*) [Mul G] : Prop :="
+  ],
+  [
+   "IsGood",
+   25,
+   "def IsGood (G : Type*) [Group G] : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/HallPaige/Main.lean": [
+  [
+   "CFSGOutside.HallPaige.hall_paige",
+   61,
+   "theorem hall_paige"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/HallPaige/Necessity.lean": [
+  [
+   "CFSGOutside.HallPaige.isGood_of_hasCompleteMapping",
+   127,
+   "theorem isGood_of_hasCompleteMapping (h : HasCompleteMapping G) : IsGood G := by"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/VanDamHaemersGD12/Compute.lean": [
+  [
+   "step",
+   38,
+   "def step (t : Tr) : Tr := build 7 fun i => t.get (nxt i) + t.get (prv i) + t.get (chord i)"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/VanDamHaemersGD12/Defs.lean": [
+  [
+   "cage",
+   58,
+   "def cage : SimpleGraph (Fin 126) where"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/conditional/CFSGOutside/VanDamHaemersGD12/Main.lean": [
+  [
+   "CFSGOutside.VanDamHaemersGD12.cage_determined_by_spectrum",
+   90,
+   "theorem cage_determined_by_spectrum {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)"
+  ],
+  [
+   "CFSGOutside.VanDamHaemersGD12.cage_moore",
+   41,
+   "theorem cage_moore : Fintype.card (Fin 126) = 126 ∧ cage.Connected ∧ (∀ v, cage.degree v = 3) ∧"
+  ],
+  [
+   "CFSGOutside.VanDamHaemersGD12.iso_cage_of_moore",
+   49,
+   "theorem iso_cage_of_moore {V : Type} [Fintype V] [DecidableEq V] (T : SimpleGraph V) [DecidableRel T.Adj]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Adapters/ClassicalCatalogLinearUnitary.lean": [
+  [
+   "ClassicalModels.statedClassicalModel_PSL_inCatalog",
+   80,
+   "theorem statedClassicalModel_PSL_inCatalog (G : Type) [Group G] (n p f : ℕ) (hn : 3 ≤ n)"
+  ],
+  [
+   "ClassicalModels.statedClassicalModel_PSL_two_inCatalog",
+   61,
+   "theorem statedClassicalModel_PSL_two_inCatalog"
+  ],
+  [
+   "ClassicalModels.statedClassicalModel_PSU_inCatalog",
+   36,
+   "theorem statedClassicalModel_PSU_inCatalog (G : Type) [Group G] (n p f : ℕ)"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/ComponentType.lean": [
+  [
+   "initial_standard_component",
+   3416,
+   "theorem initial_standard_component"
+  ],
+  [
+   "kProper_local_B",
+   3410,
+   "theorem kProper_local_B"
+  ],
+  [
+   "m11_inCatalog",
+   3455,
+   "theorem m11_inCatalog (X : Type) [Group X] (h : Nonempty (X ≃* M11)) : InCatalog X := by"
+  ],
+  [
+   "oddLieType_inCatalog",
+   3460,
+   "theorem oddLieType_inCatalog"
+  ],
+  [
+   "quaternion_component_recognition",
+   3432,
+   "theorem quaternion_component_recognition"
+  ],
+  [
+   "standard_recognition",
+   3442,
+   "theorem standard_recognition"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Dichotomy.lean": [
+  [
+   "charTwoType_of_involution_centralizers",
+   59,
+   "theorem charTwoType_of_involution_centralizers (G : Type) [Group G] [Finite G]"
+  ],
+  [
+   "component_free_centralizer_quotient_charTwo",
+   51,
+   "theorem component_free_centralizer_quotient_charTwo (G : Type) [Group G] [Finite G]"
+  ],
+  [
+   "component_free_oddCore_eq_bot",
+   44,
+   "theorem component_free_oddCore_eq_bot (G : Type) [Group G] [Finite G] [IsSimpleGroup G]"
+  ],
+  [
+   "even_card_of_three_le_twoRank",
+   64,
+   "theorem even_card_of_three_le_twoRank (G : Type) [Group G] [Finite G]"
+  ],
+  [
+   "involutionGraph_disconnected_iff_stronglyEmbedded",
+   13,
+   "theorem involutionGraph_disconnected_iff_stronglyEmbedded (G : Type) [Group G] [Finite G]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/DichotomyDefs.lean": [
+  [
+   "dichotomyStronglyEmbedded",
+   11,
+   "@[expose] def dichotomyStronglyEmbedded {G : Type*} [Group G] (M : Subgroup G) : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Disconnected.lean": [
+  [
+   "component_stabilizer_strongly_embedded",
+   39,
+   "theorem component_stabilizer_strongly_embedded (G : Type*) [Group G] [Finite G]"
+  ],
+  [
+   "simple_strongly_embedded",
+   51,
+   "theorem simple_strongly_embedded (G : Type) [Group G] [Finite G] [IsSimpleGroup G]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/LargeEven.lean": [
+  [
+   "LargeEven.gf2_type_recognition_rank_four",
+   3695,
+   "theorem gf2_type_recognition_rank_four"
+  ],
+  [
+   "LargeEven.pretrichotomy_rank_four",
+   3679,
+   "theorem pretrichotomy_rank_four"
+  ],
+  [
+   "LargeEven.preuniqueness_exclusion_rank_four",
+   3688,
+   "theorem preuniqueness_exclusion_rank_four"
+  ],
+  [
+   "LargeEven.standard_type_recognition_rank_four",
+   3701,
+   "theorem standard_type_recognition_rank_four"
+  ],
+  [
+   "large_even_of_cases",
+   3711,
+   "theorem large_even_of_cases"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/LowTwoRank.lean": [
+  [
+   "inCatalog_of_mulEquiv_m11",
+   39,
+   "theorem inCatalog_of_mulEquiv_m11 (G : Type) [Group G] (h : Nonempty (G ≃* StatedM11)) :"
+  ],
+  [
+   "rank_two_isomorphism_types",
+   19,
+   "theorem rank_two_isomorphism_types"
+  ],
+  [
+   "two_le_twoRank",
+   15,
+   "theorem two_le_twoRank (G : Type) [Group G] [Finite G] [IsSimpleGroup G]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Quasithin.lean": [
+  [
+   "faithful_local_empty",
+   1862,
+   "theorem faithful_local_empty"
+  ],
+  [
+   "faithful_local_nonempty",
+   1855,
+   "theorem faithful_local_nonempty"
+  ],
+  [
+   "nonabelian_simple_even",
+   1839,
+   "theorem nonabelian_simple_even (G : Type) [Group G] [Finite G] [IsSimpleGroup G]"
+  ],
+  [
+   "unique_maximal_local",
+   1848,
+   "theorem unique_maximal_local"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/QuasithinDefs.lean": [
+  [
+   "Assembly.Quasithin.QTKEOver.of_isCharTwoType",
+   28,
+   "theorem QTKEOver.of_isCharTwoType (hK : KProper C G) (hchar : IsCharTwoType G)"
+  ],
+  [
+   "QTKEOver.of_isCharTwoType",
+   28,
+   "theorem QTKEOver.of_isCharTwoType (hK : KProper C G) (hchar : IsCharTwoType G)"
+  ],
+  [
+   "quasithinIsQTKE",
+   17,
+   "@[expose] def quasithinIsQTKE (G : Type) [Group G] [Finite G] : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/RankThreeEven.lean": [
+  [
+   "RankThreeEven.core_uniqueness_exclusion",
+   3657,
+   "theorem core_uniqueness_exclusion"
+  ],
+  [
+   "RankThreeEven.part_one_outcome",
+   3643,
+   "theorem part_one_outcome"
+  ],
+  [
+   "RankThreeEven.part_two_prime_three_outcome",
+   3650,
+   "theorem part_two_prime_three_outcome"
+  ],
+  [
+   "rank_three_even_of_outcomes",
+   3681,
+   "theorem rank_three_even_of_outcomes"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/SectionInduction.lean": [
+  [
+   "card_section_lt",
+   12,
+   "theorem card_section_lt {G : Type} [Group G] [Finite G] {K : Subgroup G} (hK : K ≠ ⊤)"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/Catalog.lean": [
+  [
+   "ChevalleyExceptionalModel",
+   42,
+   "@[expose] def ChevalleyExceptionalModel (G : Type) [Group G] (t : StatedLieTag) (p f : ℕ) :"
+  ],
+  [
+   "ExceptionalRep",
+   126,
+   "@[expose] def ExceptionalRep (G : Type) [Group G] : Prop :="
+  ],
+  [
+   "ReeTitsModel",
+   85,
+   "@[expose] def ReeTitsModel (G : Type) [Group G] (t : StatedLieTag) (p f : ℕ) : Prop :="
+  ],
+  [
+   "SuzukiModel",
+   122,
+   "@[expose] def SuzukiModel (G : Type) [Group G] (p f : ℕ) : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/MonsterModels.lean": [
+  [
+   "MonsterModel.gmat",
+   13,
+   "| gmat"
+  ],
+  [
+   "MonsterModel.griess",
+   14,
+   "| griess"
+  ],
+  [
+   "MonsterModel.tauCeti",
+   16,
+   "| tauCeti"
+  ],
+  [
+   "MonsterModel.y443Derived",
+   15,
+   "| y443Derived"
+  ],
+  [
+   "selectCarrierGroup",
+   32,
+   "noncomputable instance selectCarrierGroup (m : MonsterModel) (s : TauCeti.SporadicName) :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/NativeCatalog.lean": [
+  [
+   "Blueprint.NativeCatalog",
+   10,
+   "@[expose] def NativeCatalog (G : Type) [Group G] : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/NativeSporadic.lean": [
+  [
+   "Blueprint.NativeSporadic.B",
+   132,
+   "abbrev B : Type := (seedMonoid 2 4370 1 BSeed1 BSeed2)ˣ"
+  ],
+  [
+   "Blueprint.NativeSporadic.Fi22",
+   79,
+   "abbrev Fi22 : Type := (seedMonoid 3 77 1 Fi22Seed1 Fi22Seed2)ˣ"
+  ],
+  [
+   "Blueprint.NativeSporadic.Fi23",
+   83,
+   "abbrev Fi23 : Type := (seedMonoid 3 253 1 Fi23Seed1 Fi23Seed2)ˣ"
+  ],
+  [
+   "Blueprint.NativeSporadic.Fi24prime",
+   87,
+   "abbrev Fi24prime : Type := (seedMonoid 3 781 1 Fi24primeSeed1 Fi24primeSeed2)ˣ"
+  ],
+  [
+   "Blueprint.NativeSporadic.Th",
+   123,
+   "abbrev Th : Type := (seedMonoid 2 248 1 ThSeed1 ThSeed2)ˣ"
+  ],
+  [
+   "CFSG.Blueprint.NativeSporadic",
+   10,
+   "namespace CFSG.Blueprint.NativeSporadic"
+  ],
+  [
+   "Co1",
+   67,
+   "abbrev Co1 : Type := (seedMonoid 2 24 1 Co1Seed1 Co1Seed2)ˣ"
+  ],
+  [
+   "Co2",
+   71,
+   "abbrev Co2 : Type := (seedMonoid 2 22 1 Co2Seed1 Co2Seed2)ˣ"
+  ],
+  [
+   "Co3",
+   75,
+   "abbrev Co3 : Type := (seedMonoid 2 22 1 Co3Seed1 Co3Seed2)ˣ"
+  ],
+  [
+   "Fi22",
+   79,
+   "abbrev Fi22 : Type := (seedMonoid 3 77 1 Fi22Seed1 Fi22Seed2)ˣ"
+  ],
+  [
+   "Fi23",
+   83,
+   "abbrev Fi23 : Type := (seedMonoid 3 253 1 Fi23Seed1 Fi23Seed2)ˣ"
+  ],
+  [
+   "Fi24prime",
+   87,
+   "abbrev Fi24prime : Type := (seedMonoid 3 781 1 Fi24primeSeed1 Fi24primeSeed2)ˣ"
+  ],
+  [
+   "HN",
+   115,
+   "abbrev HN : Type := (seedMonoid 5 133 1 HNSeed1 HNSeed2)ˣ"
+  ],
+  [
+   "HS",
+   91,
+   "abbrev HS : Type := (seedMonoid 2 20 1 HSSeed1 HSSeed2)ˣ"
+  ],
+  [
+   "He",
+   99,
+   "abbrev He : Type := (seedMonoid 7 50 1 HeSeed1 HeSeed2)ˣ"
+  ],
+  [
+   "J1",
+   51,
+   "abbrev J1 : Type := (seedMonoid 11 7 3 J1Seed1 J1Seed2)ˣ"
+  ],
+  [
+   "J2",
+   55,
+   "abbrev J2 : Type := (seedMonoid 5 14 1 J2Seed1 J2Seed2)ˣ"
+  ],
+  [
+   "J3",
+   59,
+   "abbrev J3 : Type := (seedMonoid 2 80 1 J3Seed1 J3Seed2)ˣ"
+  ],
+  [
+   "J4",
+   63,
+   "abbrev J4 : Type := (seedMonoid 2 112 1 J4Seed1 J4Seed2)ˣ"
+  ],
+  [
+   "Ly",
+   119,
+   "abbrev Ly : Type := (seedMonoid 5 111 1 LySeed1 LySeed2)ˣ"
+  ],
+  [
+   "M11",
+   29,
+   "@[expose] def M11 : Subgroup (Equiv.Perm (Fin 11)) :="
+  ],
+  [
+   "M12",
+   33,
+   "@[expose] def M12 : Subgroup (Equiv.Perm (Fin 12)) :="
+  ],
+  [
+   "M22",
+   37,
+   "@[expose] def M22 : Subgroup (Equiv.Perm (Fin 22)) :="
+  ],
+  [
+   "M23",
+   41,
+   "@[expose] def M23 : Subgroup (Equiv.Perm (Fin 23)) :="
+  ],
+  [
+   "M24",
+   45,
+   "@[expose] def M24 : Subgroup (Equiv.Perm (Fin 24)) :="
+  ],
+  [
+   "McL",
+   95,
+   "abbrev McL : Type := (seedMonoid 3 21 1 McLSeed1 McLSeed2)ˣ"
+  ],
+  [
+   "ON",
+   111,
+   "abbrev ON : Type := (seedMonoid 3 154 1 ONSeed1 ONSeed2)ˣ"
+  ],
+  [
+   "Ru",
+   103,
+   "abbrev Ru : Type := (seedMonoid 2 28 1 RuSeed1 RuSeed2)ˣ"
+  ],
+  [
+   "Suz",
+   107,
+   "abbrev Suz : Type := (seedMonoid 3 64 1 SuzSeed1 SuzSeed2)ˣ"
+  ],
+  [
+   "Th",
+   123,
+   "abbrev Th : Type := (seedMonoid 2 248 1 ThSeed1 ThSeed2)ˣ"
+  ],
+  [
+   "NativeSporadic.M",
+   150,
+   "abbrev M : Type := commutator Y443"
+  ],
+  [
+   "NativeSporadic.B",
+   132,
+   "abbrev B : Type := (seedMonoid 2 4370 1 BSeed1 BSeed2)ˣ"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/NativeSporadicReps.lean": [
+  [
+   "nativeCarrierGroup",
+   12,
+   "noncomputable instance nativeCarrierGroup (s : TauCeti.SporadicName) : Group (nativeCarrier s) :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/FeitThompson/OddOrder/OddOrderTheoremUnconditional.lean": [
+  [
+   "Results.FT_odd_order_solvable",
+   796,
+   "theorem FT_odd_order_solvable : Statements.FT_odd_order_solvable.{u} :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LieType/Catalog/Existence.lean": [
+  [
+   "fam_chevalley_parameter_existence",
+   54,
+   "theorem fam_chevalley_parameter_existence (t : StatedLieTag) (ht : t ∈ chevalleyExceptionalTags)"
+  ],
+  [
+   "fam_classical_parameter_existence",
+   20,
+   "theorem fam_classical_parameter_existence (t : StatedLieTag) (ht : t ∈ classicalTags)"
+  ],
+  [
+   "fam_ree_tits_parameter_existence",
+   90,
+   "theorem fam_ree_tits_parameter_existence (t : StatedLieTag) (ht : t ∈ reeTitsTags) (p f : ℕ)"
+  ],
+  [
+   "fam_suzuki_parameter_existence",
+   117,
+   "theorem fam_suzuki_parameter_existence (p f : ℕ) (hadm : StatedLieAdmissible .twistedB2 0 p f) :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LieType/Simplicity/Classical.lean": [
+  [
+   "CFSG.LieType.Simplicity.fam_classical_converse",
+   45,
+   "theorem fam_classical_converse (G : Type) [Group G] (h : Milestones.ClassicalRep G) :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LieType/Simplicity/ExceptionalConverse.lean": [
+  [
+   "CFSG.LieType.Simplicity.fam_exceptional_converse",
+   26,
+   "theorem fam_exceptional_converse"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LocalAnalysis/ComponentClassification/CTUSimpleRecognition.lean": [
+  [
+   "ComponentClassification.CTUSimple.ctu_kproper_simple_unbalanced_recognition_models_of_inputs",
+   35,
+   "theorem ctu_kproper_simple_unbalanced_recognition_models_of_inputs"
+  ],
+  [
+   "ComponentClassification.CTUSimple.ctu_kproper_simple_unbalanced_recognition_of_inputs",
+   55,
+   "theorem ctu_kproper_simple_unbalanced_recognition_of_inputs"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LocalAnalysis/QuasithinUnique/B1/Interface.lean": [
+  [
+   "QuasithinUnique.B1.catalog_of_inCatalog",
+   29,
+   "theorem catalog_of_inCatalog (h : ∀ i, CatalogBridgeFor i) (S : Type) [Group S] [Finite S]"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LocalAnalysis/QuasithinUnique/QTKEAssembly.lean": [
+  [
+   "CFSG.QuasithinUnique.qtke_classification_of_branches_over",
+   77,
+   "theorem qtke_classification_of_branches_over {C : GroupProp} (hU : UniqueMaximalLocalOver C)"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CLS_QTKE_classification.lean": [
+  [
+   "cls_qtke_classification_even_characteristic",
+   1866,
+   "theorem cls_qtke_classification_even_characteristic"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CL_LIT_Stroth_Leon_Sims_Baby_Monster_recognition.lean": [
+  [
+   "CFSG.Milestones.cl_lit_stroth_leon_sims_baby_monster_recognition_models",
+   36,
+   "theorem _root_.CFSG.Milestones.cl_lit_stroth_leon_sims_baby_monster_recognition_models"
+  ],
+  [
+   "cl_lit_stroth_leon_sims_baby_monster_recognition_models",
+   36,
+   "theorem _root_.CFSG.Milestones.cl_lit_stroth_leon_sims_baby_monster_recognition_models"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CTU_KProper_simple_unbalanced_recognition.lean": [
+  [
+   "CFSG.Milestones.ctu_relativeU_catalog",
+   2436,
+   "theorem _root_.CFSG.Milestones.ctu_relativeU_catalog"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/FAM_Th_simplicity.lean": [
+  [
+   "fam_th_simplicity",
+   10,
+   "theorem fam_th_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/FAM_classical_model_membership.lean": [
+  [
+   "Milestones.ClassicalRep",
+   12,
+   "@[expose] def ClassicalRep (G : Type) [Group G] : Prop :="
+  ],
+  [
+   "Milestones.fam_classical_model_membership_alltags",
+   16,
+   "theorem fam_classical_model_membership_alltags (G : Type) [Group G] :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Existence/Compat/OneStroth.lean": [
+  [
+   "CFSG.Monster.Existence.Compat.compat_one_of_stroth",
+   14,
+   "theorem compat_one_of_stroth"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Existence/Defs.lean": [
+  [
+   "MGriess",
+   14,
+   "abbrev MGriess : Type := ↥CFSG.Monster.Griess.AutO"
+  ],
+  [
+   "MonsterExistenceStatement",
+   112,
+   "@[expose] def MonsterExistenceStatement (G : Type) [Group G] : Prop :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Existence/MilestoneTableOne.lean": [
+  [
+   "monsterExistenceStatement_MGriess_of_recognition",
+   24,
+   "theorem monsterExistenceStatement_MGriess_of_recognition"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Generated/Data.lean": [
+  [
+   "CFSG.Monster.Generated.Gmat",
+   15,
+   "@[expose] noncomputable def Gmat : Subgroup (SpaceB ≃ₗ[ℚ] SpaceB) :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Generated/FiniteSimple.lean": [
+  [
+   "Monster.Generated.generated_rational_group_finite_simple",
+   15,
+   "theorem generated_rational_group_finite_simple :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Monster/Griess/AutFinite.lean": [
+  [
+   "CFSG.Monster.Griess.AutO",
+   16,
+   "@[expose] def AutO : Subgroup (SpaceB ≃ₗ[ℚ] SpaceB) where"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/MonsterDefs.lean": [
+  [
+   "MonsterIsF1Type",
+   93,
+   "@[expose] def MonsterIsF1Type {G : Type*} [Group G] (a z : G) : Prop :="
+  ],
+  [
+   "monsterOrder",
+   10,
+   "@[expose] def monsterOrder : ℕ :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/StatedDefs.lean": [
+  [
+   "StatedLieTag.E6",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.E7",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.E8",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.F4",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.G2",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.POmegaMinus",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.POmegaOdd",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.POmegaPlus",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.PSL",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.PSU",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.PSp",
+   13,
+   "| PSL | PSU | PSp | POmegaOdd | POmegaPlus | POmegaMinus"
+  ],
+  [
+   "StatedLieTag.Tits",
+   15,
+   "| twistedB2 | twistedG2 | twistedF4 | Tits"
+  ],
+  [
+   "StatedLieTag.trialityD4",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.twistedB2",
+   15,
+   "| twistedB2 | twistedG2 | twistedF4 | Tits"
+  ],
+  [
+   "StatedLieTag.twistedE6",
+   14,
+   "| G2 | F4 | E6 | E7 | E8 | twistedE6 | trialityD4"
+  ],
+  [
+   "StatedLieTag.twistedF4",
+   15,
+   "| twistedB2 | twistedG2 | twistedF4 | Tits"
+  ],
+  [
+   "StatedLieTag.twistedG2",
+   15,
+   "| twistedB2 | twistedG2 | twistedF4 | Tits"
+  ],
+  [
+   "StatedOmega",
+   56,
+   "@[expose] def StatedOmega {ι : Type} [Fintype ι] [DecidableEq ι] {K : Type} [Field K]"
+  ],
+  [
+   "StatedProj",
+   42,
+   "abbrev StatedProj {ι : Type} [Fintype ι] [DecidableEq ι] {K : Type} [Field K]"
+  ],
+  [
+   "StatedQuadMinus",
+   66,
+   "@[expose] def StatedQuadMinus (n : ℕ) (K : Type) [Field K] (b c : K)"
+  ],
+  [
+   "StatedQuadOdd",
+   60,
+   "@[expose] def StatedQuadOdd (n : ℕ) (K : Type) [Field K] (v : Fin n ⊕ Fin n ⊕ Unit → K) : K :="
+  ],
+  [
+   "StatedQuadPlus",
+   63,
+   "@[expose] def StatedQuadPlus (n : ℕ) (K : Type) [Field K] (v : Fin n ⊕ Fin n → K) : K :="
+  ],
+  [
+   "StatedSL",
+   46,
+   "@[expose] def StatedSL (n : ℕ) (K : Type) [Field K] : Subgroup (GL (Fin n) K) :="
+  ],
+  [
+   "StatedSU",
+   49,
+   "@[expose] def StatedSU (n q : ℕ) (K : Type) [Field K] : Subgroup (GL (Fin n) K) :="
+  ],
+  [
+   "StatedSp",
+   52,
+   "@[expose] def StatedSp (n : ℕ) (K : Type) [Field K] : Subgroup (GL (Fin n ⊕ Fin n) K) :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/RankThree/PartOne/TCB/Final.lean": [
+  [
+   "RankThree.PartOne.TCB.catalogBridgeFor_all",
+   19,
+   "theorem catalogBridgeFor_all (i : CFSGIndex) : CatalogBridgeFor i :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/B.lean": [
+  [
+   "Sporadic.B.fam_b_simplicity",
+   30,
+   "theorem fam_b_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Co1.lean": [
+  [
+   "Sporadic.Co1.fam_co1_simplicity",
+   30,
+   "theorem fam_co1_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Co2.lean": [
+  [
+   "Sporadic.Co2.fam_co2_simplicity",
+   27,
+   "theorem fam_co2_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Co3.lean": [
+  [
+   "Sporadic.Co3.fam_co3_simplicity",
+   27,
+   "theorem fam_co3_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Fi22/Simple.lean": [
+  [
+   "Sporadic.Fi22.isSimpleGroup_Fi22",
+   524,
+   "theorem isSimpleGroup_Fi22 :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Fi23/Simple.lean": [
+  [
+   "Sporadic.Fi23.isSimpleGroup_Fi23",
+   503,
+   "theorem isSimpleGroup_Fi23 :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Fi24/Simple.lean": [
+  [
+   "Sporadic.Fi24.isSimpleGroup_Fi24prime",
+   434,
+   "theorem isSimpleGroup_Fi24prime :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/HN.lean": [
+  [
+   "Sporadic.HN.fam_hn_simplicity",
+   34,
+   "theorem fam_hn_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/HS.lean": [
+  [
+   "Sporadic.HS.fam_hs_simplicity",
+   27,
+   "theorem fam_hs_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/He.lean": [
+  [
+   "Sporadic.He.fam_he_simplicity",
+   11,
+   "theorem fam_he_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/J1.lean": [
+  [
+   "Sporadic.J1.fam_j1_simplicity",
+   17,
+   "theorem fam_j1_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/J2.lean": [
+  [
+   "Sporadic.J2.fam_j2_simplicity",
+   17,
+   "theorem fam_j2_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/J3.lean": [
+  [
+   "Sporadic.J3.fam_j3_simplicity",
+   33,
+   "theorem fam_j3_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/J4.lean": [
+  [
+   "Sporadic.J4.fam_j4_simplicity",
+   19,
+   "theorem fam_j4_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Ly.lean": [
+  [
+   "Sporadic.Ly.fam_ly_simplicity",
+   13,
+   "theorem fam_ly_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/Chain.lean": [
+  [
+   "Hyp",
+   26,
+   "structure Hyp (G : Subgroup (Equiv.Perm (Fin n))) (D : Data) (a b : G) : Prop where"
+  ],
+  [
+   "card_eq",
+   205,
+   "theorem card_eq (H : Hyp G D a b) : Nat.card G = D.sizes.prod := by"
+  ],
+  [
+   "closure_gs",
+   180,
+   "theorem closure_gs (H : Hyp G D a b) :"
+  ],
+  [
+   "exists_smul_eq_two",
+   281,
+   "theorem exists_smul_eq_two (H : Hyp G D a b) (hk : 2 ≤ D.k) (hn : 2 ≤ n) (u v : Fin n)"
+  ],
+  [
+   "gs",
+   20,
+   "@[expose] def gs (D : Data) (a b : G) (j : ℕ) : G :="
+  ],
+  [
+   "orderOf_X",
+   219,
+   "theorem orderOf_X (H : Hyp G D a b) (hp : D.pX.Prime) : orderOf (gs D a b 0) = D.pX ^ (D.eX + 1) :="
+  ],
+  [
+   "orderOf_XY",
+   225,
+   "theorem orderOf_XY (H : Hyp G D a b) (hp : D.pXY.Prime) :"
+  ],
+  [
+   "orderOf_Y",
+   222,
+   "theorem orderOf_Y (H : Hyp G D a b) (hp : D.pY.Prime) : orderOf (gs D a b 1) = D.pY ^ (D.eY + 1) :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11.lean": [
+  [
+   "rep_m11a",
+   26,
+   "theorem rep_m11a : Rep 11 m11Data.tA m11a := by"
+  ],
+  [
+   "rep_m11b",
+   30,
+   "theorem rep_m11b : Rep 11 m11Data.tB m11b := by"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11Cert.lean": [
+  [
+   "m11_check",
+   13,
+   "theorem m11_check : check 11 m11Data = true :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M12.lean": [
+  [
+   "Sporadic.Mathieu.fam_m12_simplicity",
+   43,
+   "theorem fam_m12_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M22.lean": [
+  [
+   "Sporadic.Mathieu.fam_m22_simplicity",
+   44,
+   "theorem fam_m22_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M23.lean": [
+  [
+   "Sporadic.Mathieu.fam_m23_simplicity",
+   26,
+   "theorem fam_m23_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M24.lean": [
+  [
+   "Sporadic.Mathieu.fam_m24_simplicity",
+   46,
+   "theorem fam_m24_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/Simple.lean": [
+  [
+   "card_stabilizer_eq",
+   22,
+   "theorem card_stabilizer_eq {H X : Type*} [Group H] [MulAction H X] [IsPretransitive H X] (x : X)"
+  ],
+  [
+   "closure_pair_eq_top",
+   13,
+   "theorem closure_pair_eq_top {M : Type*} [Group M] {K : Subgroup M} {x y : M}"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/McL/Simple.lean": [
+  [
+   "Sporadic.McL.fam_mcl_simplicity",
+   460,
+   "theorem fam_mcl_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/ON.lean": [
+  [
+   "Sporadic.ON.fam_on_simplicity",
+   14,
+   "theorem fam_on_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Ru.lean": [
+  [
+   "Sporadic.Ru.fam_ru_simplicity",
+   27,
+   "theorem fam_ru_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Suz/Simple.lean": [
+  [
+   "Sporadic.Suz.fam_suz_simplicity",
+   441,
+   "theorem fam_suz_simplicity :"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Th/GroupTheory.lean": [
+  [
+   "isSimpleGroup_of_primitive_coprime_orders",
+   11,
+   "theorem isSimpleGroup_of_primitive_coprime_orders"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/ThirdParty/QiuzhenCFSG/FeitThompson/PCore/Defs.lean": [
+  [
+   "pCore",
+   34,
+   "public def CFSG.pCore : Subgroup G :="
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Yardstones/M3ea6b5821535/Goals.lean": [
+  [
+   "CFSG.Yardstones.M3ea6b5821535.cat_native_converse",
+   12,
+   "theorem cat_native_converse :"
+  ],
+  [
+   "CFSG.Yardstones.M3ea6b5821535.cat_simple_catalog_native_transport",
+   23,
+   "theorem cat_simple_catalog_native_transport"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Yardstones/M3ea6b5821535/Reduction.lean": [
+  [
+   "CFSG.Yardstones.M3ea6b5821535.cfsg_classification_of_yardstones",
+   15,
+   "theorem cfsg_classification_of_yardstones"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/Certificates/Data/CFSGNative/Mathieu/Check.lean": [
+  [
+   "D.eX",
+   20,
+   "eX : Nat"
+  ],
+  [
+   "D.eXY",
+   24,
+   "eXY : Nat"
+  ],
+  [
+   "D.eY",
+   22,
+   "eY : Nat"
+  ],
+  [
+   "D.k",
+   18,
+   "k : Nat"
+  ],
+  [
+   "D.pX",
+   19,
+   "pX : Nat"
+  ],
+  [
+   "D.pXY",
+   23,
+   "pXY : Nat"
+  ],
+  [
+   "D.pY",
+   21,
+   "pY : Nat"
+  ],
+  [
+   "D.sizes",
+   17,
+   "sizes : List Nat"
+  ]
+ ],
+ "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/Certificates/Data/CFSGNative/Mathieu/M11.lean": [
+  [
+   "m11Data",
+   11,
+   "@[expose] def m11Data (_ : Unit := ()) : Data where"
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/FixedPointCandidate.lean": [
+  [
+   "FixedPointCandidate",
+   57,
+   "abbrev FixedPointCandidate (F : G →* G) : Type _ :="
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/Presentation/GroupPresentation.lean": [
+  [
+   "GroupPresentation.Group",
+   184,
+   "abbrev Group (P : GroupPresentation) : Type :="
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SimpleGroupUniverse.lean": [
+  [
+   "exists_mulEquiv_of_forall_finite_isSimpleGroup",
+   47,
+   "theorem exists_mulEquiv_of_forall_finite_isSimpleGroup"
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Assembly/LieType.lean": [
+  [
+   "d.steinberg",
+   71,
+   "def steinberg : (d : ValidLieTypeIndex) → d.AmbientGroup →* d.AmbientGroup"
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Index.lean": [
+  [
+   "CFSGIndex.alternating",
+   1465,
+   "| alternating (degree : ℕ) (degree_ge_five : 5 ≤ degree)"
+  ],
+  [
+   "CFSGIndex.cyclic",
+   1464,
+   "| cyclic (p : ℕ) (prime_p : p.Prime)"
+  ],
+  [
+   "CFSGIndex.lie",
+   1466,
+   "| lie (index : ValidLieTypeIndex)"
+  ],
+  [
+   "CFSGIndex.sporadic",
+   1467,
+   "| sporadic (name : SporadicName)"
+  ],
+  [
+   "LieTypeIndex.A",
+   100,
+   "| A (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.B",
+   102,
+   "| B (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.C",
+   103,
+   "| C (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.D",
+   104,
+   "| D (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.E6",
+   106,
+   "| E6 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.E7",
+   107,
+   "| E7 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.E8",
+   108,
+   "| E8 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.F4",
+   109,
+   "| F4 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.G2",
+   110,
+   "| G2 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.reeF4",
+   115,
+   "| reeF4 (m : ℕ)"
+  ],
+  [
+   "LieTypeIndex.reeG2",
+   114,
+   "| reeG2 (m : ℕ)"
+  ],
+  [
+   "LieTypeIndex.suzuki",
+   113,
+   "| suzuki (m : ℕ)"
+  ],
+  [
+   "LieTypeIndex.tits",
+   116,
+   "| tits"
+  ],
+  [
+   "LieTypeIndex.trialityD4",
+   112,
+   "| trialityD4 (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.twistedA",
+   101,
+   "| twistedA (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.twistedD",
+   105,
+   "| twistedD (rank : ℕ) (q : PrimePower)"
+  ],
+  [
+   "LieTypeIndex.twistedE6",
+   111,
+   "| twistedE6 (q : PrimePower)"
+  ],
+  [
+   "PrimePower.exponent",
+   75,
+   "exponent : ℕ"
+  ],
+  [
+   "PrimePower.exponent_pos",
+   77,
+   "exponent_pos : 0 < exponent"
+  ],
+  [
+   "PrimePower.p",
+   73,
+   "p : ℕ"
+  ],
+  [
+   "PrimePower.prime_p",
+   76,
+   "prime_p : p.Prime"
+  ],
+  [
+   "SporadicName.B",
+   1450,
+   "| HN | Ly | Th | B | M"
+  ],
+  [
+   "SporadicName.Co1",
+   1448,
+   "| Co1 | Co2 | Co3"
+  ],
+  [
+   "SporadicName.Co2",
+   1448,
+   "| Co1 | Co2 | Co3"
+  ],
+  [
+   "SporadicName.Co3",
+   1448,
+   "| Co1 | Co2 | Co3"
+  ],
+  [
+   "SporadicName.Fi22",
+   1449,
+   "| Fi22 | Fi23 | Fi24Prime"
+  ],
+  [
+   "SporadicName.Fi23",
+   1449,
+   "| Fi22 | Fi23 | Fi24Prime"
+  ],
+  [
+   "SporadicName.Fi24Prime",
+   1449,
+   "| Fi22 | Fi23 | Fi24Prime"
+  ],
+  [
+   "SporadicName.HN",
+   1450,
+   "| HN | Ly | Th | B | M"
+  ],
+  [
+   "SporadicName.HS",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.He",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.J1",
+   1446,
+   "| J1 | J2 | J3 | J4"
+  ],
+  [
+   "SporadicName.J2",
+   1446,
+   "| J1 | J2 | J3 | J4"
+  ],
+  [
+   "SporadicName.J3",
+   1446,
+   "| J1 | J2 | J3 | J4"
+  ],
+  [
+   "SporadicName.J4",
+   1446,
+   "| J1 | J2 | J3 | J4"
+  ],
+  [
+   "SporadicName.Ly",
+   1450,
+   "| HN | Ly | Th | B | M"
+  ],
+  [
+   "SporadicName.M",
+   1450,
+   "| HN | Ly | Th | B | M"
+  ],
+  [
+   "SporadicName.M11",
+   1445,
+   "| M11 | M12 | M22 | M23 | M24"
+  ],
+  [
+   "SporadicName.M12",
+   1445,
+   "| M11 | M12 | M22 | M23 | M24"
+  ],
+  [
+   "SporadicName.M22",
+   1445,
+   "| M11 | M12 | M22 | M23 | M24"
+  ],
+  [
+   "SporadicName.M23",
+   1445,
+   "| M11 | M12 | M22 | M23 | M24"
+  ],
+  [
+   "SporadicName.M24",
+   1445,
+   "| M11 | M12 | M22 | M23 | M24"
+  ],
+  [
+   "SporadicName.McL",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.ONan",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.Ru",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.Suz",
+   1447,
+   "| HS | McL | He | Ru | Suz | ONan"
+  ],
+  [
+   "SporadicName.Th",
+   1450,
+   "| HN | Ly | Th | B | M"
+  ],
+  [
+   "d.InStandardRange",
+   128,
+   "def InStandardRange : LieTypeIndex → Prop"
+  ],
+  [
+   "d.IsDuplicateRepresentative",
+   159,
+   "def IsDuplicateRepresentative : LieTypeIndex → Prop"
+  ]
+ ],
+ "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Presentation.lean": [
+  [
+   "TauCeti.SporadicName.M.Group",
+   180,
+   "abbrev SporadicName.Group (s : SporadicName) : Type := s.presentation.Group"
+  ]
+ ],
+ "https://github.com/leanprover-community/batteries/blob/b4b25a3886a16daacaf6615c2eea7170a6e8f458/Batteries/Tactic/PermuteGoals.lean": [
+  [
+   "swap",
+   54,
+   "macro \"swap\" : tactic => `(tactic| pick_goal 2)"
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/DivInvMonoid.lean": [
+  [
+   "zpow",
+   118,
+   "protected zpow : ℤ → G → G"
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/SimpleGraph/Maps.lean": [
+  [
+   "≃g",
+   410,
+   "abbrev Iso :="
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/ConjAct.lean": [
+  [
+   "mem_orbit_conjAct",
+   206,
+   "theorem mem_orbit_conjAct {g h : G} : g ∈ orbit (ConjAct G) h ↔ IsConj g h := by"
+  ],
+  [
+   "toConjAct",
+   75,
+   "def toConjAct : G ≃* ConjAct G :="
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/OrderOfElement.lean": [
+  [
+   "PPrime",
+   513,
+   "section PPrime"
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic.lean": [
+  [
+   "mulEquivOfPrimeCardEq",
+   618,
+   "noncomputable def mulEquivOfPrimeCardEq {p : ℕ} [Group G] [Group G']"
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/JordanHolder.lean": [
+  [
+   "iso_refl",
+   97,
+   "theorem iso_refl {x : X × X} : Iso x x :="
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/Cardinal/Defs.lean": [
+  [
+   "Cardinal.mk",
+   88,
+   "def mk : Type u → Cardinal :="
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Conv.lean": [
+  [
+   "conv_rhs",
+   71,
+   "syntax (name := convRHS) \"conv_rhs\" (\" at \" ident)? (\" in \" (occs)? term)? \" => \" convSeq : tactic"
+  ]
+ ],
+ "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Push.lean": [
+  [
+   "push",
+   247,
+   "elab (name := pushStx) \"push\" cfg:optConfig disch?:(discharger)? head:(ppSpace colGt term)"
+  ]
+ ],
+ "https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/NotationExtra.lean": [
+  [
+   "calc",
+   142,
+   "syntax (name := calcTactic) \"calc\" calcSteps : tactic"
+  ]
+ ],
+ "https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean": [
+  [
+   "Fin.isLt",
+   2468,
+   "isLt : LT.lt val n"
+  ],
+  [
+   "Fin.mk",
+   2458,
+   "mk ::"
+  ],
+  [
+   "Fin.val",
+   2464,
+   "val  : Nat"
+  ],
+  [
+   "Prod.mk.inj",
+   614,
+   "mk ::"
+  ]
+ ],
+ "https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Tactics.lean": [
+  [
+   "generalizing",
+   1052,
+   "(\" generalizing\" (ppSpace colGt term:max)+)? (inductionAlts)? : tactic"
+  ]
+ ],
+ "https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Elab/MutualDef.lean": [
+  [
+   "expose",
+   30,
+   "name := `expose"
+  ]
+ ],
+ "https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Parser/Command.lean": [
+  [
+   "add_decl_doc",
+   938,
+   "@[builtin_command_parser] def addDocString := leading_parser"
+  ]
+ ]
+}

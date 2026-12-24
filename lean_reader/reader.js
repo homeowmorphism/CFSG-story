@@ -4,7 +4,7 @@ if(!document.getElementById("lean-margin"))return
 const $=id=>document.getElementById(id)
 const drawer=$('lean-margin'),reader=drawer.querySelector('.margin-body')
 const buttons=$('lean-sections'),frame=$('lean-text'),view=frame.querySelector('code')
-const link=$('lean-original'),folder=$('lean-folder'),closer=$('close-lean')
+const link=$('lean-original'),closer=$('close-lean')
 const live=$('live-lean'), launch=$('launch-lean')
 // A side panel on wide displays, a bottom panel on narrow displays.
 const handle=$('lean-handle')
@@ -53,30 +53,91 @@ handle.onkeydown=e=>{
  e.preventDefault()
 }
 
-const more=$('lean-more'),details=$('lean-details')
-function disclosure(show){
-  more.setAttribute('aria-expanded',String(show))
-  details.hidden=!show
-  more.textContent=show?'Hide details':$('lean-info').hidden||!$('lean-info').childElementCount?'Source details':'Full statement and sources'
+// Reading never needs a server. The same saved inputs power the optional live copy.
+const receipt=$('lean-availability'),experiment=$('try-assumption'),statusRow=$('check-row')
+const readings=Object.assign(Object.create(null),inlineReadings)
+let passage=null,loadingAnnotations=false,loadingIndex=false
+function showCode(){
+ browser.hide()
+ const {url,body,item,at,modified}=passage
+ const variant=variants[url]
+ const code=modified?body.replace(variant.original,()=>variant.replacement):body
+ const row=modified?readings[variant.key]:body===extracts[url]?readings[url]:null
+ const draw=browser.drawPassage(code,row?.tokens)
+ view.replaceChildren()
+ if(modified){
+  const mark=document.createElement('mark'),i=body.indexOf(variant.original)
+  draw(code.slice(0,i),view,0)
+  draw(variant.replacement,mark,i)
+  view.append(mark)
+  draw(code.slice(i+mark.textContent.length),view,i+mark.textContent.length)
+ }else if(item)paint(body,item,at,draw)
+ else draw(body,view,0)
+ frame.classList.toggle('changed',modified)
+ $('lean-guide').hidden=!view.querySelector('a')
 }
-more.onclick=()=>disclosure(details.hidden)
+function loadRecord(url,body,item=null,at=0){
+ passage={url,body,item,at,modified:false,hint:$('lean-hint').textContent}
+ updateReading()
+ if(annotationsUrl&&liveContexts[url]&&!readings[url]&&!loadingAnnotations){
+  loadingAnnotations=true
+  const script=document.createElement('script')
+  script.src=annotationsUrl
+  script.onload=()=>{
+   loadingAnnotations=false
+   Object.assign(readings,script.readings)
+   script.remove()
+   if(active)updateReading()
+  }
+  script.onerror=()=>{loadingAnnotations=false;script.remove()}
+  document.head.append(script)
+ }
+}
+function updateReading(){
+ const {url,body,modified}=passage
+ const row=body===extracts[url]?readings[url]:null
+ // No check mark for a matching name, an unverified source or a failed load.
+ const verified=row&&row.errors.length===0
+ showCode()
+ const variant=variants[url]
+ experiment.hidden=!(verified&&variant&&readings[variant.key]&&passage.item)
+ experiment.textContent=modified?(variant.restore||'Restore original'):(variant?.label||'Try a change')
+ const canEdit=verified||(!liveContexts[url]&&exercise())
+ launch.hidden=!canEdit||typeof live.open!=='function'
+ launch.textContent=verified?'Edit in Live Lean':'Live example'
+ launch.title=verified?'Edit these lines and their setup on live.lean-lang.org':'Try a separate exercise with Live Lean'
+ receipt.textContent=verified?'✓ Checked · Lean '+leanVersion:
+  url.startsWith('local:')?'Pasted Lean · Unchecked':'Source excerpt'
+ statusRow.className=modified?'failed':verified?'verified':'excerpt'
+ receipt.title=verified?'Recorded with Mathlib at the pinned revision. Live Lean uses its own release.':'No independent check available here.'
+ if(modified){
+  $('lean-hint').textContent=variant.hint||''
+  receipt.textContent=variant.message||'Lean rejected this change'
+  receipt.title=readings[variant.key].errors[0]
+ }
+}
+experiment.onclick=()=>{
+ browser.hide()
+ passage.modified=!passage.modified
+ active.querySelectorAll('.linked').forEach(e=>e.classList.remove('linked'))
+ $('lean-hint').textContent=passage.hint
+ updateReading()
+}
+function exercise(){
+ const symbol=$('lean-back').hidden?null:$('lean-heading').textContent
+ return liveExample(active.dataset.lean,symbol,passage.url)
+}
 function editorOptions(){
- const excerpt=view.textContent
- const context=liveExample(excerpt)
- if(context)return {...context,preview:excerpt}
- const repo=link.href.split('/')[4]
- const dependency=['TauCeti','CFSG','CFSG-applications'].includes(repo)
-   ? repo+' isn’t installed on Live Lean.' : 'This excerpt needs its surrounding file.'
- return {code:excerpt,preview:excerpt,note:dependency+' You can edit these lines, but Lean can’t check them in isolation.'}
+ const {url,body,modified}=passage
+ const preview=view.textContent,context=liveContexts[url]
+ if(context&&body===extracts[url]&&readings[url]?.errors.length===0){
+  const note=modified?variants[url].prompt:context.prompt
+  return {preview,code:context.before+preview+context.after,
+          note:note||'Edit this passage. Lean checks your copy using the server’s Mathlib release.'}
+ }
+ const code=exercise()
+ return typeof code==='string'?{code,note:passage.item?.exampleNote||'Editable exercise in Live Lean.'}:code
 }
-function updateEditor(){
- launch.hidden=typeof live.open!=='function'
- const status=$('lean-availability')
- status.hidden=!!liveExample(view.textContent)
- status.textContent=status.hidden?'':editorOptions().note
-}
-// The offline source index is only needed when the reader asks for annotations.
-let sourcePassage, loadingIndex=false
 function loadSourceIndex(){
  if(!indexUrl||loadingIndex||Object.keys(declarations.symbols).length)return
  loadingIndex=true
@@ -87,10 +148,12 @@ function loadSourceIndex(){
   if(!script.definitions)return
   Object.assign(declarations.symbols,script.definitions.symbols)
   Object.assign(declarations.aliases,script.definitions.aliases)
-  if(active && sourcePassage && $('lean-back').hidden){
-   const {item,at,url}=sourcePassage
-   paint(extracts[url],item,at)
-  }
+  Object.assign(browser.sources,script.definitions.locations)
+  Object.assign(browser.scope,script.definitions.bindings)
+  Object.assign(browser.spellings,script.definitions.spellings)
+  Object.assign(browser.signatures,script.definitions.signatures)
+  Object.assign(browser.overrides,script.definitions.overrides)
+  if(active&&passage)showCode()
   script.remove()
  }
  script.onerror=()=>{loadingIndex=false;script.remove()}
@@ -100,17 +163,17 @@ function startLive(){
  if(!active||launch.hidden){loadSourceIndex();return}
  if(navigator.onLine===false){
   loadSourceIndex()
-  $('lean-availability').textContent='You’re offline. You can still read the original lines.'
-  $('lean-availability').hidden=false
+  launch.textContent='Offline · Retry'
   return
  }
  browser.hide()
  live.open(editorOptions())
 }
 launch.onclick=startLive
-live.addEventListener('lean-open',()=>{reader.inert=true;drawer.classList.add('has-editor')})
+live.addEventListener('lean-open',()=>{reader.inert=true;drawer.classList.add('has-editor');launch.setAttribute('aria-expanded','true')})
 live.addEventListener('lean-close',()=>{
  reader.inert=false
+ launch.setAttribute('aria-expanded','false')
  if(!active||changing)return
  loadSourceIndex()
  launch.focus({preventScroll:true})
@@ -130,24 +193,7 @@ function updateOpeners(){
   button.querySelector('span').textContent=opened?'Close Lean':'View in Lean'
  }
 }
-function typeset(code,box){
- for(const token of code.split(/(\b(?:def|theorem|class|abbrev|exact|by|have|let|intro|induction|using|with|apply|obtain|refine|by_cases|rw|rcases|inferInstance|match|open|in|rfl|simpa|show|fun|from)\b|[∀∃≃↔→∧∨⊤⊥])/gu).entries()){
-  const [n,part]=token
-  if(!part)continue
-  if(n%2){
-    const el=document.createElement('b')
-    el.textContent=part
-    box.append(el)
-  }else{
-   const pieces=part.split(/(?<=[._])(?=[a-zA-Z])/u)
-   for(const [i,p] of pieces.entries()){
-    if(i)box.append(document.createElement('wbr'))
-    box.append(document.createTextNode(p))
-   }
-  }
- }
-}
-const browser=declarationReader({drawer,reader,frame,view,link,folder,buttons,typeset,phrase,section,disclosure})
+const browser=declarationReader({drawer,reader,frame,view,link,buttons,phrase,section,loadRecord,updateReading,currentPassage:()=>passage})
 function phrase(item,index){
  word=index
  $('lean-hint').textContent=item.gloss[index][1]
@@ -155,13 +201,13 @@ function phrase(item,index){
  for(const e of spans)e.classList.toggle('linked',Number(e.dataset.word)===index||(item.relatedWords?.[index]||[]).includes(Number(e.dataset.word)))
  for(const b of view.querySelectorAll('[data-word]'))b.classList.toggle('matched',Number(b.dataset.word)===index)
 }
-function paint(code,item,at){
+function paint(code,item,at,draw){
  view.replaceChildren()
  const matches=[]
  for(const [i,[t,,page=0]] of (item.gloss||[]).entries()){
   if(page!==at)continue
-  const start=code.indexOf(t)
-  if(start!==-1)matches.push({i,t,start})
+  const start=item.glossOffsets?.[i]??code.indexOf(t)
+  if(start>=0&&code.startsWith(t,start))matches.push({i,t,start})
  }
  if(at===0&&item.focus){
   const start=code.indexOf(item.focus)
@@ -170,13 +216,13 @@ function paint(code,item,at){
  let pos=0
  for(const {i,t,start} of matches.sort((a,b)=>a.start-b.start)){
   if(start<pos)continue
-  browser.render(code.slice(pos,start),view)
+  draw(code.slice(pos,start),view,pos)
   const b=document.createElement(i===-1?'mark':'span')
-  browser.render(t,b)
+  draw(t,b,start)
   if(i!==-1){
    b.dataset.word=i
    b.onclick=()=>phrase(item,i)
-   if(!b.querySelector('a')){
+   if(!b.querySelector('a,.lean-type,.lean-keyword')){
     b.tabIndex=0
     b.setAttribute('role','button')
     b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();phrase(item,i)}}
@@ -185,21 +231,18 @@ function paint(code,item,at){
   view.append(b)
   pos=start+t.length
  }
- browser.render(code.slice(pos),view)
+ draw(code.slice(pos),view,pos)
  $('lean-guide').hidden=!view.querySelector('a')
  if(word>=0&&matches.some(m=>m.i===word))phrase(item,word)
 }
 function section(item,at){
  suspendLive()
  browser.open(item,at)
- disclosure(false)
  const [label,url]=item.sections[at]
- sourcePassage={item,at,url}
- browser.sourceLink(url,item.related)
+ browser.sourceLink(url)
  $('lean-hint').textContent=item.notes?.[label]||item.hint||''
  active.querySelectorAll('.linked').forEach(e=>e.classList.remove('linked'))
- paint(extracts[url],item,at)
- updateEditor()
+ loadRecord(url,extracts[url],item,at)
  frame.scrollTop=0
  for(const [n,b] of Array.from(buttons.children).entries())b.setAttribute('aria-pressed',String(n===at))
 }
@@ -222,7 +265,7 @@ function close(returnFocus=true){
  else if(atTop)window.scrollTo({top:0,behavior:'instant'})
  else if(top>=0&&top<innerHeight)window.scrollBy({top:src.getBoundingClientRect().top-top,behavior:'instant'})
 }
-function display(trigger,index=-1,from=trigger,edit=true){
+function display(trigger,index=-1,from=trigger){
  if(active===trigger&&index<0){close();return}
  const item=folios[trigger.dataset.lean]
  if(!item)return
@@ -230,8 +273,7 @@ function display(trigger,index=-1,from=trigger,edit=true){
  const page=item.gloss?.[word]?.[2]??0
  if(active===trigger){
   section(item,page)
-  if(edit)startLive()
-  else loadSourceIndex()
+  loadSourceIndex()
   reader.scrollTop=0
   return
  }
@@ -246,14 +288,6 @@ function display(trigger,index=-1,from=trigger,edit=true){
  drawer.classList.toggle('parallel',Boolean(item.relatedWords))
  $('lean-heading').textContent=item.title
  $('lean-hint').textContent=item.hint
- const scope=$('lean-info')
- scope.replaceChildren()
- if(item.scope){
-   const h=document.createElement('h3'),p=document.createElement('p')
-   h.textContent='Full statement'
-   p.textContent=item.scope
-   scope.append(h,p)
- }
  buttons.replaceChildren()
  if(item.sections.length>1)item.sections.forEach(([label],i)=>{
    const b=document.createElement('button')
@@ -266,8 +300,7 @@ function display(trigger,index=-1,from=trigger,edit=true){
  drawer.hidden=false
  drawer.inert=false
  document.body.classList.add('with-lean')
- if(edit)startLive()
- else loadSourceIndex()
+ loadSourceIndex()
  reader.scrollTop=0
  const bounds=drawer.getBoundingClientRect()
  const limit=bounds.left<4?bounds.top:innerHeight
@@ -303,7 +336,7 @@ if(requested)window.addEventListener('load',()=>requestAnimationFrame(()=>{
  const target=[...scope.querySelectorAll('[data-lean]')].find(el=>el.dataset.lean===requested)
  if(active||!target||!target.getClientRects().length)return
  target.scrollIntoView({block:'center',behavior:'instant'})
- display(target,keyPhrase(target),target,false)
+ display(target,keyPhrase(target),target)
 }),{once:true})
 window.addEventListener('hashchange',()=>{
  if(active&&(!active.getClientRects().length))close(false)

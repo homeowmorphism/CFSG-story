@@ -1,8 +1,9 @@
-"""Export the committed dist/ tree for GitHub Pages. Only --publish pushes a branch."""
+"""Package the current site locally or publish the committed site. Only --publish pushes a branch."""
 from html import escape
 from io import BytesIO
 import argparse
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,11 +14,17 @@ def git(*args, **kwargs):
     return subprocess.check_output(['git', *args], text=True, **kwargs).strip()
 
 
-def export(target):
-    # Only committed web assets are public. Keep the project files on main.
-    bundle = subprocess.check_output(['git', 'archive', '--format=zip', 'HEAD:dist'])
-    with ZipFile(BytesIO(bundle)) as archive:
-        archive.extractall(target)
+def export(target, *, committed=True):
+    if committed:
+        bundle = subprocess.check_output(['git', 'archive', '--format=zip', 'HEAD:dist'])
+        with ZipFile(BytesIO(bundle)) as archive:
+            archive.extractall(target)
+    else:
+        # Unpacked source distributions need no .git directory for local export.
+        for path in Path('dist').rglob('*'):
+            if path.is_symlink():
+                raise SystemExit(f'Remove the symbolic link before packaging: {path}')
+        shutil.copytree('dist', target, ignore=shutil.ignore_patterns('.*', '__pycache__'))
     (target / '.nojekyll').touch()
     # GitHub Pages ignores _redirects. Preserve old links under the project path.
     redirects = target / '_redirects'
@@ -64,13 +71,14 @@ def publish(target):
 
 if __name__ == '__main__':
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument('--publish', action='store_true')
-    args.add_argument('--zip', type=Path, help='Write a portable copy of just the website')
+    action = args.add_mutually_exclusive_group()
+    action.add_argument('--publish', action='store_true')
+    action.add_argument('--zip', type=Path, help='Write a portable copy of just the website')
     opts = args.parse_args()
     os.chdir(Path(__file__).resolve().parent)
     with tempfile.TemporaryDirectory() as directory:
         target = Path(directory).resolve() / 'site'
-        export(target)
+        export(target, committed=not opts.zip)
         if opts.zip:
             with ZipFile(opts.zip, 'w', compression=8) as z:
                 for file in sorted(target.rglob('*')):

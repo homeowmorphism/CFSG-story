@@ -46,7 +46,9 @@ for file in directory.glob('*.html'):
     Read().feed(content)
     assert {'lean-margin','live-lean','launch-lean'} <= ids[file]
     assert 'alt="">homeowmorphism</a>' in content
-    assert 'wielding the old and the new.' in content
+    description=re.search(r'<meta name="description" content="([^"]+)">',content)[1]
+    assert len(description)>70 and f'property="og:description" content="{description}"' in content
+    if file.stem=='index': assert 'wielding the old and the new.' in description
     assert content.index('src="lean-live.js?v=') < content.index('src="margin.js?v=')
 assert {f.stem for f in ids}=={'index','history','map','references'}
 redirects=(directory/'_redirects').read_text().splitlines()
@@ -89,6 +91,11 @@ for k,entry in reader.items():
 assert used==set(code)
 definitions=json.loads(Path('definitions.json').read_text())
 assert definitions['aliases']==aliases
+from sync_reader import verify as verify_reader
+verify_reader()
+from proofs.names import with_destinations
+with_destinations(definitions)
+assert {'Fact','Irreducible','Monoid'} <= definitions['locations'].keys()
 assert json.JSONDecoder().raw_decode(js.split('const declarations=')[1])[0]=={'symbols':{},'aliases':{}}
 assert definitions==json.JSONDecoder().raw_decode((directory/'source-index.js').read_text().split('definitions=',1)[1])[0]
 assert 'source-index.js?v=' in js
@@ -98,12 +105,21 @@ assert contexts.keys() <= used
 for url, ctx in contexts.items():
     assert 'import Mathlib' in ctx['before']
     assert not re.search(r'\b(?:sorry|admit|axiom)\b',ctx['before']+code[url]+ctx['after'])
-print(len(contexts),'passages with a standalone Lean environment.')
+from proofs.build import validate, OUTPUT, SCRIPT, VARIANT
+assert validate() in js
+records=json.loads(OUTPUT.read_text()[len(SCRIPT):].rstrip(';\n'))
+assert records.keys()==contexts.keys()|{VARIANT}
+assert records[VARIANT]['errors'] and 'Fact (Nat.Prime p)' in records[VARIANT]['errors'][0]
+assert all(not records[key]['errors'] for key in contexts)
+assert all(set(r)=={'digest','tokens','errors'} for r in records.values())
+ref_text=(directory/'references.html').read_text()
+assert f'{len(contexts)} of {len(used)}' in ref_text and f'other {len(used)-len(contexts)} carry' in ref_text
+print(len(contexts),'saved Lean checks with SubVerso annotations.')
 assert all(v in definitions['symbols'] for v in aliases.values())
 for key in ['ClassificationStatement','Group','Finite','CFSGIndex','CFSGIndex.Group','MulEquiv','IsSimpleGroup','Nonempty','classification']:
     assert key in definitions['symbols']
 assert not any('Proof notes' in f.read_text() for f in ids)
-print(len(definitions['symbols']),'indexed declarations.')
+print(len(definitions['symbols']),'indexed declarations,',len(definitions['locations']),'external definition links.')
 print(len(claims),'passages linked to Lean,',len(used),'line ranges.')
 files=Path('milestones.txt').read_text().splitlines()
 assert len(files)==len(set(files))==110
@@ -124,7 +140,8 @@ assert cover.count('class="calculation"')==3
 assert '.chapter{display:none}' not in (directory/'style.css').read_text()
 assert all((directory/f'assets/cube-{i}.svg').is_file() for i in range(1,6))
 for page in ids:
-    assert {'lean-details','lean-more','lean-back','lean-original','lean-guide'}<=ids[page]
+    assert {'lean-back','lean-original','lean-guide','check-row','launch-lean'}<=ids[page]
+    assert {'lean-details','lean-more','lean-info','proof-setup','proof-toggle','proof-view','proof-goals'}.isdisjoint(ids[page])
 print('Four consecutive worked examples, five inscribed cubes and Lean controls checked.')
 
 from lean_reader import stylesheet

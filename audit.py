@@ -3,7 +3,7 @@ python3 -B audit.py --download will retrieve them into a temporary directory.
 python3 -B audit.py --cache DIRECTORY uses already downloaded files with the stems below.
 This checks transcription and phrase counts. It cannot assess translations or check a Lean proof."""
 from pathlib import Path
-import argparse, json, re, tempfile, urllib.request
+import argparse, hashlib, json, re, tempfile, urllib.request
 from reading import data
 from lean_reader import source_slice
 from passages import paths
@@ -16,6 +16,26 @@ spans = {
  'hall':('HallPaige',69,71),'tutte':('VanDamHaemersGD12',55,58)}
 def norm(s):
     return ' '.join(s.split())
+
+def audit_destinations(folder, fetch):
+    """Compare the reader's declaration previews with pinned GitHub lines."""
+    from proofs.names import with_destinations
+    index = with_destinations(json.loads(Path('definitions.json').read_text()))
+    files = {}
+    for name, link in index['locations'].items():
+        url, at = link.split('#L')
+        if url not in files:
+            filename = folder / (hashlib.sha256(url.encode()).hexdigest() + '.lean')
+            if fetch and not filename.exists():
+                raw = url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/')
+                with urllib.request.urlopen(raw, timeout=40) as response:
+                    filename.write_bytes(response.read())
+            files[url] = filename.read_text().splitlines()
+        lines = files[url]
+        assert 0 < int(at) <= len(lines), (name, link)
+        assert lines[int(at)-1].strip()[:185] == index['signatures'][name], (name, link)
+    print(len(index['locations']), 'declaration previews matched', len(files), 'pinned files.')
+
 def audit(folder, fetch):
     sources=json.loads(Path('dist/site.js').read_text().split('const sources=')[1].split(';\n',1)[0])
     assert spans.keys()==data.keys()==scopes.keys()
@@ -67,9 +87,12 @@ def audit(folder, fetch):
 if __name__=='__main__':
     opts=argparse.ArgumentParser()
     opts.add_argument('--download',action='store_true')
+    opts.add_argument('--destinations', action='store_true', help='also check external Lean declaration lines')
     opts.add_argument('--cache',type=Path)
     args=opts.parse_args()
     if not args.cache and not args.download:opts.error('Specify a source cache or request downloads')
     if args.cache and args.download:args.cache.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         audit(args.cache or Path(tmp),args.download)
+        if args.destinations:
+            audit_destinations(args.cache or Path(tmp), args.download)

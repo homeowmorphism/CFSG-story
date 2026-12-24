@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Lean hover checks</title>
+<style>body{font:14px system-ui;margin:0}pre{white-space:pre-wrap}iframe{border:0;height:700px}</style>
+<pre id="results" role="status">Testing hover transitions…</pre>
+<script>
+const results=document.querySelector('pre')
+const report=s=>results.textContent+='\n'+s
+const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+const frameTick=()=>new Promise(r=>requestAnimationFrame(r))
+async function until(pred){
+ const at=performance.now()
+ while(!pred()){
+  if(performance.now()-at>4000)throw Error('No response for '+pred)
+  await frameTick()
+ }
+}
+async function measure(folder,width){
+ const frame=document.createElement('iframe')
+ frame.width=width
+ const loaded=new Promise(r=>frame.onload=r)
+ frame.src='../'+folder+'/?lean=cyclic#cyclic'
+ document.body.append(frame)
+ await loaded
+ const d=frame.contentDocument,win=frame.contentWindow,$=sel=>d.querySelector(sel)
+ await d.fonts.ready
+ await until(()=>!$('#launch-lean').hidden&&$('a[data-symbol="Nat.Prime"]'))
+ const edit=$('#launch-lean'),tip=$('#declaration-tip'),heading=$('#declaration-tip strong')
+ const enter=el=>el.dispatchEvent(new win.PointerEvent('pointerenter',{pointerType:'mouse'}))
+ const leave=el=>el.dispatchEvent(new win.PointerEvent('pointerleave',{pointerType:'mouse'}))
+ const header=$('.margin-head').getBoundingClientRect(),btn=edit.getBoundingClientRect()
+ const pinned=btn.bottom<=header.bottom&&btn.top>=header.top&&btn.width>0
+ let last=null,blank=0
+ const times=[]
+ for(const key of ['Nat.Prime','ZMod','IsSimpleGroup','isSimpleGroup_of_prime_card','Nat.card_congr','Nat.card_zmod']){
+  const target=$('a[data-symbol="'+key+'"]')
+  check(target,'Missing '+key)
+  if(last)leave(last)
+  const start=performance.now()
+  enter(target)
+  if(last&&tip.hidden)blank++
+  await until(()=>!tip.hidden&&heading.textContent===key)
+  times.push(Math.round(performance.now()-start))
+  check(target.getAttribute('aria-describedby')===tip.id,'Missing tooltip association')
+  if(folder==='dist'){
+   const card=tip.getBoundingClientRect()
+   check(card.top>=0&&card.left>=0&&card.right<=width&&card.bottom<=700,'Unreachable tooltip')
+   for(const line of target.getClientRects())check(line.bottom<=card.top||line.top>=card.bottom||line.right<=card.left||line.left>=card.right,'Overlay on '+key)
+  }
+  last=target
+ }
+ report(folder+' '+width+'px · first and subsequent previews (ms) '+times.join(', ')+' · gaps '+blank+' · editor pinned '+pinned)
+ if(folder==='dist'){
+  check(blank===0&&pinned,'Preview gap or missing header action')
+  leave(last)
+  const rw=[...d.querySelectorAll('#lean-text .lean-keyword')].find(el=>el.textContent==='rw')
+  enter(rw)
+  await until(()=>heading.textContent==='rw')
+  leave(rw)
+  enter(tip)
+  await frameTick()
+  check(!tip.hidden,'Preview cannot be reached')
+  leave(tip)
+  await until(()=>tip.hidden)
+  const prime=$('a[data-symbol="Nat.Prime"]')
+  prime.focus()
+  if(!prime.matches(':focus-visible'))prime.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Tab',bubbles:true}))
+  check(!tip.hidden&&heading.textContent==='Nat.Prime','Keyboard focus')
+  prime.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+  check(tip.hidden&&!$('#lean-margin').hidden,'Escape should only close the tooltip')
+  enter(prime)
+  $('#try-assumption').click()
+  await frameTick()
+  check(tip.hidden&&!$('#lean-text [aria-describedby]'),'Stale tooltip on changing assumption')
+  check(!$('#live-lean').shadowRoot.querySelector('iframe'),'Hover loaded the editor')
+ }
+ frame.remove()
+}
+async function run(){
+ for(const width of [788,390]){
+  if(location.search==='?compare')await measure('hover-old',width)
+  await measure('dist',width)
+ }
+ report('PASS')
+}
+run().catch(e=>report('FAIL '+e.message))
+</script>

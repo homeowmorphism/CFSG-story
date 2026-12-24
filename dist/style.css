@@ -471,8 +471,8 @@ nav a:last-child{padding-left:1.5vw}nav a:last-child:before{left:1.5vw}
 .chapter.alternating .instrument{display:block;padding-inline:0}
 .chapter.alternating .lesson{max-width:48rem;margin:0 auto 22px}
 .chapter.alternating .viewer{max-width:980px;margin:auto}
-.alternating .drawing{width:100%;max-width:none;overflow:auto;overscroll-behavior:contain;margin:8px auto}
-.alternating .drawing.zoom{height:min(60vh,610px);border:1px solid var(--hair)}
+.alternating .drawing{width:100%;max-width:none;overflow:visible;margin:8px auto}
+.alternating .drawing.zoom{overflow:auto;height:min(60vh,610px);border:1px solid var(--hair)}
 .drawing.zoom .graph{width:1300px;max-width:none}
 .permutation{cursor:pointer;outline:0}
 .permutation text{font-size:15px;font-weight:580;pointer-events:none}

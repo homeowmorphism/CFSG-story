@@ -2,7 +2,6 @@
 import json,re
 from pathlib import Path
 from lean_reader import source_slice, opener, panel, mark_proofs as render_claims
-from scope import scopes
 from passages import passages,terms as phrases,paths,focus
 
 cat='CFSG/Milestones/CAT_native_realization'
@@ -93,7 +92,7 @@ def compile_reader(sources,core,cache=None):
     snippets={}
     aliases={'Solution':'proof','Classification':'classification','CTU_KProper_simple_unbalanced_recognition':'ctu'}
     for key,(title,hint,segments) in entries().items():
-        group={'title':title,'hint':hint,'scope':scopes.get(key,''),'sections':[]}
+        group={'title':title,'hint':hint,'sections':[]}
         for label,f,a,b in segments:
             base=f if f in paths else sources[f[1:]]['url'].split('#')[0] if f.startswith('@') else core.replace('/tree/','/blob/')+'/'+f+'.lean'
             url=base+f'#L{a}-L{b}'
@@ -120,7 +119,6 @@ def compile_reader(sources,core,cache=None):
                        'Axiom’s proof':'Axiom proves the result for groups in Type by supplying nine results to an induction argument. The proof entry point extends it to every universe.'})
             group['gloss']=[('['+t+']' if i in (1,2) else t,m,int(i>=5))
                             for i,(t,m) in enumerate(group['gloss'])]
-            group['related']=['Axiom',sources['result']['url']]
         if key in phrases:
             group['gloss']=phrases[key]
             for phrase,_ in phrases[key]:
@@ -128,8 +126,6 @@ def compile_reader(sources,core,cache=None):
         if key in focus:
             group['focus']=focus[key]
             assert focus[key] in snippets[group['sections'][0][1]],(key,focus[key])
-        related=next((url for _,url in group['sections'] if '/AxiomMath/' in url),None)
-        if related: group.setdefault('related',['Axiom',related])
         result[key]=group
     if cache:path.write_text(json.dumps(snippets,ensure_ascii=False,indent=1)+'\n')
     return result,snippets
@@ -137,4 +133,4 @@ def compile_reader(sources,core,cache=None):
 available=entries().keys()
 def mark_proofs(body):
     return render_claims(body,available)
-aside=panel('references.html#library')
+aside=panel()

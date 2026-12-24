@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CFSG-story reader checks</title>
+<style>body{font:14px system-ui;margin:0}pre{white-space:pre-wrap}iframe{border:0;height:720px}</style>
+<pre id="results" role="status">Running browser checks…</pre>
+<script>
+const results=document.querySelector('pre')
+function report(s){results.textContent+='\n'+s}
+function check(v,msg){if(!v)throw Error(msg)}
+const tick=()=>new Promise(r=>requestAnimationFrame(r))
+async function waitFor(pred){
+ const start=performance.now()
+ while(!pred()){
+  if(performance.now()-start>8000)throw Error('Timed out waiting for '+pred)
+  await tick()
+ }
+}
+async function run(){
+ const script=await (await fetch('../dist/margin.js')).text()
+ const data=key=>JSON.parse(script.split('const '+key+'=')[1].split(';\n',1)[0])
+ const code=data('extracts'),inputs=data('liveContexts')
+ const locations=JSON.parse((await (await fetch('../dist/source-index.js')).text()).split('definitions=')[1].trim().slice(0,-1)).locations
+ const checked=new Set(),seen=new Set(),visited=new Set()
+ let testedNavigation=false
+ for(const page of ['index','history','map','references']){
+  const iframe=document.createElement('iframe')
+  iframe.width=page==='index'?(location.search==='?narrow'?788:390):1030
+  const load=new Promise(r=>iframe.onload=r)
+  iframe.src='../dist/'+page+'.html'
+  document.body.append(iframe)
+  await load
+  const d=iframe.contentDocument,$=s=>d.querySelector(s),el=id=>d.getElementById(id)
+  check(!$('#proof-toggle,#proof-view,.step-focus'),'Obsolete proof controls')
+  const errors=[]
+  iframe.contentWindow.addEventListener('error',e=>errors.push(e.message))
+  for(const article of d.querySelectorAll('[data-lean]')){
+   const k=article.dataset.lean
+   if(visited.has(k))continue
+   visited.add(k)
+   article.click()
+   check(!el('lean-margin').hidden,'Missing panel '+k)
+   if(k==='cyclic')await waitFor(()=>$('a[data-symbol="Nat.Prime"]'))
+   const sections=[...el('lean-sections').children]
+   for(const tab of sections.length?sections:[null]){
+    if(tab)tab.click()
+    const source=el('lean-original')
+    check(source.title&&source.getClientRects().length,'Missing source link '+k)
+    const url=source.href
+    if(seen.has(url))continue
+    seen.add(url)
+    const text=()=>$('#lean-text code').textContent
+    check(text()===code[url],'Transcription '+k+' '+url)
+    await waitFor(()=>$('#lean-text a.lean-external')||$('#lean-text a.lean-name'))
+    const links=[...d.querySelectorAll('#lean-text a')]
+    check(links.length>0&&links.every(a=>a.hostname==='github.com'&&/^#L\d+(-L\d+)?$/.test(a.hash)&&a.target==='_blank'),'Source fallback '+k)
+    if(tab?.textContent==='Four classes'){
+     await waitFor(()=>$('[data-symbol="Fin"]'))
+     const fin=$('#lean-text [data-symbol="Fin"]')
+     check(fin.href.endsWith('/src/Init/Prelude.lean#L2456-L2468'),'Fin points to its declaration')
+     fin.click()
+     check(text().startsWith('structure Fin (n : Nat) where'),'Definition preview for Fin')
+     $('#lean-text [data-symbol="Nat"]').click()
+     check(text().startsWith('inductive Nat where'),'Fin → Nat')
+     el('lean-back').click()
+     el('lean-back').click()
+     check(source.href===url&&text()===code[url],'Return to Four classes')
+    }
+    if(!inputs[url]){
+     check(el('launch-lean').hidden&&el('check-row').className==='excerpt','Unexpected controls '+k)
+     continue
+    }
+    await waitFor(()=>!el('launch-lean').hidden)
+    checked.add(url)
+    check(text()===code[url],'Annotated text '+k)
+    check(el('check-row').className==='verified','Check status '+k)
+    if(k==='cyclic'&&!el('try-assumption').hidden){
+     await waitFor(()=>$('a[data-symbol="Nat.Prime"]'))
+     const external=word=>[...d.querySelectorAll('#lean-text .lean-external')].find(a=>a.textContent===word)
+     check(external('Fact')?.href===locations.Fact,'Direct declaration link')
+     check(external('rw')?.href===locations['Lean.Parser.Tactic.rwSeq'],'Tactic definition')
+     check([...d.querySelectorAll('#lean-text a')].filter(a=>a.textContent==='p').every(a=>a.href===url.split('#')[0]+'#L34'),'Local binder')
+     $('a[data-symbol="Nat.Prime"]').click()
+     check(external('Irreducible')?.href===locations.Irreducible,'Beyond local index')
+     check(!el('lean-back').hidden&&el('lean-heading').textContent==='Nat.Prime','Declaration navigation')
+     check(source.href!==url&&source.title,'Declaration source')
+     el('lean-back').click()
+     check(source.href===url&&text()===code[url],'Restored passage source')
+     el('try-assumption').click()
+     check(text()===code[url].replace('[Fact p.Prime]','[NeZero p]')&&el('check-row').className==='failed','Negative control')
+     check(external('NeZero')?.href===locations.NeZero,'Changed premise remains navigable')
+     el('try-assumption').click()
+     check(text()===code[url]&&el('check-row').className==='verified','Restore')
+     const path=['IsSimpleGroup','Subgroup','Group','DivInvMonoid']
+     for(const name of path){
+      const a=$('a[data-symbol="'+name+'"]')
+      check(a,'Missing '+name)
+      a.click()
+      check(el('lean-heading').textContent===name,'Nested declaration '+name)
+     }
+     check(external('Monoid')?.href===locations.Monoid,'Deep GitHub link')
+     for(const _ of path)el('lean-back').click()
+     check(source.href===url&&text()===code[url],'Return from nested declarations')
+     testedNavigation=true
+    }
+    await tick()
+   }
+   el('close-lean').click()
+   check(!el('live-lean').shadowRoot.querySelector('iframe'),'Unrequested editor')
+   check(!errors.length,errors.join('; '))
+  }
+  report(page+' · '+seen.size+' excerpts · '+checked.size+' checks')
+  iframe.remove()
+ }
+ check(checked.size===Object.keys(inputs).length,'Missing independent checks')
+ check(seen.size===Object.keys(code).length,'Missing excerpts')
+ check(testedNavigation,'Missing cyclic navigation and assumption checks')
+ report('PASS')
+}
+run().catch(e=>report('FAIL '+e.message))
+</script>
