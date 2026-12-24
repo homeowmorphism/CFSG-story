@@ -83,7 +83,13 @@ def audit(folder, fetch, update_positions=False):
     if update_positions:
         story_links.POSITIONS.write_text(json.dumps(positions, indent=2, sort_keys=True) + '\n')
     assert positions == json.loads(story_links.POSITIONS.read_text()), 'Stale Literature Links positions'
-    export = story_links.export(Path('dist').glob('*.html'), topics, excerpts, sources)
+    pages = list(Path('dist').glob('*.html'))
+    if not update_positions:
+        story_links.verify(pages, topics, excerpts, sources, Path('dist/literature-links.jsonl').read_bytes())
+    # Resolve the published targets to explicit modules, ranges and transcriptions
+    # even when the input supplied just a declaration or omitted the snippet.
+    _, export = story_links.compile_pages({p: p.read_bytes().decode() for p in pages},
+                                          topics, excerpts, sources)
     selections = 0
     for line in export.splitlines():
         obj = json.loads(line)['object'][0]

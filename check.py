@@ -85,7 +85,7 @@ cache=json.loads(Path('extracts.json').read_text())
 assert code=={u:cache[u] for u in code}
 assert set(claims)==set(reader),set(claims)^set(reader)
 exported = (directory / 'literature-links.jsonl').read_bytes()
-assert exported == story_links.export(ids, reader, code, sources), 'Rebuild the Literature Links file'
+story_links.verify(ids, reader, code, sources, exported)
 rows = exported.splitlines()
 assert len(rows) == len(set(rows)), 'Duplicate Literature Links annotations'
 objects = [json.loads(line) for line in rows]

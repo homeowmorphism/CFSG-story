@@ -47,7 +47,17 @@ python3 -B review.py
 
 ## Export Literature Links
 
-`python3 -B atlas.py` builds [dist/literature-links.jsonl](dist/literature-links.jsonl) from the final HTML, the reader’s topics and the saved excerpts. The file ships with the site. No page loads it. The [Literature Links contributors](https://github.com/mathlib-initiative/literature-links) maintain the [annotation format](https://github.com/mathlib-initiative/literature-links/blob/main/docs/spec.md).
+`python3 -B atlas.py` converts the author’s shorthand to [Literature Links](https://github.com/mathlib-initiative/literature-links) records. The [reader compiler](lean_reader/links.py) then resolves the records against the prose and local Lean sources to assign every clickable destination. The [companion file](dist/literature-links.jsonl) ships with the site. Reading the story makes no extra request.
+
+To supply the complete set of bindings directly, try a round trip with the published file.
+
+```sh
+python3 -B atlas.py --links dist/literature-links.jsonl
+python3 -B check.py
+git diff --exit-code -- dist
+```
+
+This mode takes the layout and available topics from the story and the destinations from the file. Keep one record for each control, including the three Galois pairs. The compiler checks the quote, page fingerprint if supplied, source revision and source location before writing the pages. Use a separate input file for edits and pass it with `--links` on each build. Running without that option regenerates the records from the shorthand. For new prose without an existing layout, see [the toolkit’s plain HTML importer](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/GUIDE.md#read-literature-links).
 
 The export covers 73 whole passages, 42 marked phrases and three pairs in the Galois reading. Each record selects a quote in a specific HTML file by URL and SHA-256 digest. Whole passages point to the opening excerpt by module and lines. Phrase selections point to exact UTF-8 bytes in a Lean module at a pinned commit. Other tabs and definition previews supply context and do not generate additional claims. The export makes no assertion of equivalence or formal verification.
 

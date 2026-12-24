@@ -4,8 +4,14 @@ sys.dont_write_bytecode=True
 from pathlib import Path
 from html import escape
 import story_links
+import argparse
 import json,re,hashlib
 out=Path("dist")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--links', type=Path, help='Bind the four pages from a complete Literature Links file')
+args = parser.parse_args()
+imported_links = args.links.read_text(encoding='utf-8') if args.links else None
+drafts = {}
 sources={}
 def ref(key,author,title,info,url):
     sources[key]=dict(n=len(sources)+1,author=author,title=title,info=info,url=url)
@@ -125,7 +131,7 @@ def layout(key,title,body,extra=''):
         revision=hashlib.sha256((out/asset).read_bytes()).hexdigest()[:10]
         return '"'+asset+'?v='+revision+'"'
     page=re.sub(r'"([a-z-]+[.](?:js|css)|assets/(?:cyclic|alternating|lie|lie-numbered|sporadic)[.]svg)"',versioned,page)
-    (out/(key+'.html')).write_text(page)
+    drafts[out/(key+'.html')] = page
 def heading(k,t,sub):
     return f'<div class="heading"><div class="eyebrow">{k}</div><h1>{t}</h1><p class="lead">{sub}</p></div>'
 hero='''<div id="statement" class="hero"><div class="intro"><div class="eyebrow">An illustrated history</div>
@@ -371,5 +377,7 @@ refs+='''<p>The EB Garamond Project Authors and Adobe provide the two typefaces 
 <p><i>CFSG-story</i> is an independent educational website prepared with OpenAI Codex. Edition of 24 December 2026. It is a selective historical account and a guide to the proof. Its purpose is to let readers trace individual claims to primary documents, mathematical expositions and formal statements.</p>
 <p>To cite a passage, use the page title, <i>CFSG-story</i>, the edition date and the page or section URL. For a theorem or historical observation, cite the linked work and the indicated page or theorem number directly.</p></div>'''
 layout('references','Bibliography and credits',refs,'<script defer src="map.js"></script>')
-pages = [out / (key + '.html') for key, _ in sections]
-(out / 'literature-links.jsonl').write_bytes(story_links.export(pages, items, excerpts, sources))
+documents, companion = story_links.compile_pages(drafts, items, excerpts, sources, imported_links)
+for path, document in documents.items():
+    path.write_bytes(document)
+(out / 'literature-links.jsonl').write_bytes(companion)
