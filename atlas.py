@@ -3,6 +3,7 @@ import sys
 sys.dont_write_bytecode=True
 from pathlib import Path
 from html import escape
+import story_links
 import json,re,hashlib
 out=Path("dist")
 sources={}
@@ -370,3 +371,5 @@ refs+='''<p>The EB Garamond Project Authors and Adobe provide the two typefaces 
 <p><i>CFSG-story</i> is an independent educational website prepared with OpenAI Codex. Edition of 24 December 2026. It is a selective historical account and a guide to the proof. Its purpose is to let readers trace individual claims to primary documents, mathematical expositions and formal statements.</p>
 <p>To cite a passage, use the page title, <i>CFSG-story</i>, the edition date and the page or section URL. For a theorem or historical observation, cite the linked work and the indicated page or theorem number directly.</p></div>'''
 layout('references','Bibliography and credits',refs,'<script defer src="map.js"></script>')
+pages = [out / (key + '.html') for key, _ in sections]
+(out / 'literature-links.jsonl').write_bytes(story_links.export(pages, items, excerpts, sources))

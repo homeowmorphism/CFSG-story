@@ -15,7 +15,7 @@ The [toolkit architecture](https://github.com/homeowmorphism/lean-reader-toolkit
 
 ## Update the bundled reader
 
-Run `python3 -B sync_reader.py` to verify the 14 files against `reader-version.json`. To compare with a local toolkit checkout, add `--toolkit ../lean-reader-toolkit`. The story builds without a sibling checkout or an installed package.
+Run `python3 -B sync_reader.py` to verify the bundled files against `reader-version.json`. To compare with a local toolkit checkout, add `--toolkit ../lean-reader-toolkit`. The story builds without a sibling checkout or an installed package.
 
 Make reusable changes in the toolkit first. Review the diff, then import the snapshot with `python3 -B sync_reader.py --toolkit ../lean-reader-toolkit --update`. This replaces the bundled package and permutation helper. The normal build copies the live component into the site. If compiler code changed, regenerate the annotations and declaration locations below. Rebuild with `python3 -B atlas.py`, run `python3 -B check.py` and `node check.js`, then run the browser checks. Keep the choice of examples, negative control, aliases, project names and context-specific disambiguation in the story's `proofs/` directory.
 
@@ -44,6 +44,16 @@ python3 -B check.py
 node check.js
 python3 -B review.py
 ```
+
+## Export Literature Links
+
+`python3 -B atlas.py` builds [dist/literature-links.jsonl](dist/literature-links.jsonl) from the final HTML, the reader’s topics and the saved excerpts. The file ships with the site. No page loads it. The [Literature Links contributors](https://github.com/mathlib-initiative/literature-links) maintain the [annotation format](https://github.com/mathlib-initiative/literature-links/blob/main/docs/spec.md).
+
+The export covers 73 whole passages, 42 marked phrases and three pairs in the Galois reading. Each record selects a quote in a specific HTML file by URL and SHA-256 digest. Whole passages point to the opening excerpt by module and lines. Phrase selections point to exact UTF-8 bytes in a Lean module at a pinned commit. Other tabs and definition previews supply context and do not generate additional claims. The export makes no assertion of equivalence or formal verification.
+
+[story_links.py](story_links.py) supplies the canonical site URL, project roots, declaration names and the source for the parallel reading. [The toolkit](lean_reader/literature.py) handles selection and serialization. All 88 displayed excerpts have saved positions, so adding a phrase to one of them only requires an ordinary rebuild. After changing a pinned excerpt or adding a new source, refresh [the positions](proofs/literature-positions.json) with `python3 -B audit.py --download --update-positions`, then rebuild. Use `--cache DIRECTORY` in place of `--download` with the pinned files already saved.
+
+Run `python3 -B check.py` to detect a stale export, duplicate records or missing links. `python3 -B audit.py --download` checks the source ranges and reads back every selected byte range. With the [upstream checker](https://github.com/mathlib-initiative/literature-links#try-it) installed, run `literature-links validate dist/literature-links.jsonl` to check the file format independently.
 
 ## Regenerate the annotations
 

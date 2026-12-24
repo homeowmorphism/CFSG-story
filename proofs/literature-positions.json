@@ -1,0 +1,366 @@
+{
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/GaloisMinimalDegree.lean#L16-L22": {
+    "digest": "488b661af839eb0ef8403c020478dbb3700c7bcb99fb218f998cb5cc785d037a",
+    "start": 605
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/GaloisMinimalDegree.lean#L28-L32": {
+    "declaration": "CFSGOutsideClean.GaloisMinimalDegree.galois_exact_index",
+    "digest": "eb7458f5d8c578d5e631b3434d1bdb8a35808f0a4638a8a780a7c262103bc2f6",
+    "start": 1350
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/HallPaige.lean#L60-L61": {
+    "digest": "7f83641ed7cc80b766dc2d9e56921aaf03fd6adf1206032b596cd70aa73c91f6",
+    "start": 2733
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/HallPaige.lean#L69-L71": {
+    "declaration": "CFSGOutsideClean.HallPaige.hall_paige",
+    "digest": "71410647b4a74d5851aaa30832bfb649a217affbaa9582fff846bedef85d1a8a",
+    "start": 3409
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/VanDamHaemersGD12.lean#L22-L24": {
+    "digest": "5a608df705e3547d01c59c91e307d35f31577446a490b7c87d8c89cbcfa24595",
+    "start": 1003
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/VanDamHaemersGD12.lean#L27-L31": {
+    "digest": "e2c8f1fea784943f01a0d8db91df987f6a7f6b3bcaf95f5bfe1fd210eaada732",
+    "start": 1365
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/VanDamHaemersGD12.lean#L27-L32": {
+    "digest": "e2c8f1fea784943f01a0d8db91df987f6a7f6b3bcaf95f5bfe1fd210eaada732",
+    "start": 1365
+  },
+  "https://github.com/AxiomMath/CFSG-applications/blob/15cab20add0a9f7ebe69fa8907e8b8f20267049f/unconditional/CFSGOutsideClean/VanDamHaemersGD12.lean#L55-L58": {
+    "digest": "cf16fc79826e1002a692940bf2069aa80cab205cb55c1dd6c73d891375f16106",
+    "start": 3612
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Defs.lean#L35-L36": {
+    "declaration": "CFSG.Assembly.involutionGraph",
+    "digest": "7ae55db5b81d2b28933c050b87bbdae893c9ed57614ec75165faf6bcc72a4b2a",
+    "start": 1170
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Disconnected.lean#L65-L75": {
+    "digest": "5fcbef8f8a0def0af4400129c670a06318f4b435bfb14471e6c4b1e8b5186ced",
+    "start": 2429
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/InCatalog.lean#L10-L20": {
+    "digest": "c0be6dda17f0227b0e6e49f7c28df50461b5b2105658e6c6096a8c193716f4c5",
+    "start": 157
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/InCatalog.lean#L12-L20": {
+    "digest": "789241a88c1783defe81b425db438d2063a734ee1d56896cd42ddfe37eb61e64",
+    "start": 261
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/LowTwoRank.lean#L51-L68": {
+    "digest": "4eab4ebe203506ced6d4c9fccb1451dd7da69c21a1ef053de1a33cb25cd84ca5",
+    "start": 2083
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L50-L56": {
+    "digest": "693bc73f7cb29013208b8a00a0bd10de87db0c36b467c0d4b36898aea12e6e7c",
+    "start": 1973
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L58-L79": {
+    "digest": "70d129b20ef15155b2e7a925c105641c5c2483ae8791ec4376626cf2c003068c",
+    "start": 2449
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L63-L65": {
+    "digest": "6c6ce4c6af7f27938a96ee0a781b5938cfd85fed4cff20a9b5d6bd402398876c",
+    "start": 2843
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L65-L68": {
+    "digest": "be6c7bc6e3e41c07f0007b8dcdadfc0eee9bd2f2ed1c30034963c14e14857bdd",
+    "start": 2912
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L74-L76": {
+    "digest": "98e4ecbda8ec4159b86bc116b579834e98d699b227b165a2a90f1c9d60caf8a8",
+    "start": 3314
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L81-L98": {
+    "digest": "da59c8227bf89ecf01f39f772da7503ff668729250b8cad62d7c800421a747ef",
+    "start": 3628
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L85-L90": {
+    "digest": "b3721a5fe8c955ce67f33ee1a25a05c99d95c0f98aa81c402c38729dc791a5c7",
+    "start": 3991
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Assembly/Reduction.lean#L91-L98": {
+    "digest": "90542b24a31ee0f833cc0632a4ba49f2bd848cd05f222e1ae0756af081841066",
+    "start": 4204
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/Catalog.lean#L137-L141": {
+    "digest": "0d6ae0b2c4ebbd885e31e4152d0f84e0ac342b9d7327e97c012bc08b6a51d7aa",
+    "start": 5815
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/Catalog.lean#L14-L21": {
+    "digest": "062de3ae84bc40ae9ca6c6572ca681dfefd1cbe423ea352172e76f7a31f11d46",
+    "start": 279
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Blueprint/NativeSporadic.lean#L29-L31": {
+    "digest": "cefe648ed2765305d1b95342637a5e24af74f574ccbb4e04ca858e811ba489f0",
+    "start": 1195
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/FeitThompson/OddOrderTheorem.lean#L14-L16": {
+    "digest": "3b2c1530423ca4f972a7a6e2e9f9117b75b96d0375d5f4c34c5e1cdf10a7794f",
+    "start": 272
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Foundations/KCore.lean#L35-L38": {
+    "digest": "9e070522e131a541c2eafa389af77ae2a531b18525355227b30b9fee9226089e",
+    "start": 1137
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LieType/Catalog/Realization.lean#L12-L21": {
+    "digest": "a1f50567da378139101d87103471b77e76fec9ba1357d1177ae33b7f256ad6e4",
+    "start": 253
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/LieType/Catalog/Realization.lean#L23-L30": {
+    "digest": "3d4aba9b61374afc6625493e7a301503f23f486a3c575a376f960411a0057077",
+    "start": 925
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L102-L110": {
+    "declaration": "CFSG.Milestones.cat_native_realization_sporadic",
+    "digest": "b9ead9edc4e503b90c1fe634bc9579b184b5a209798c62e27fa08f47dd7bc0ac",
+    "start": 4631
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L34-L37": {
+    "declaration": "CFSG.Milestones.cat_native_realization_cyclic",
+    "digest": "c96f280ff2c3787b0340b16abdbc22bb2ba2db83660eb51d2567b807bb8b0092",
+    "start": 999
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L39-L41": {
+    "declaration": "CFSG.Milestones.cat_native_realization_alternating",
+    "digest": "e45f90af44bfe9230eb1fe3926313fde1bb7b806451030765ba602d90500827c",
+    "start": 1265
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L43-L48": {
+    "declaration": "CFSG.Milestones.cat_native_realization_lie",
+    "digest": "52bab8fb9ce753344eeeccce31e7c3c39420489dd6a315af3cbdd28b0033fcfa",
+    "start": 1505
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L51-L87": {
+    "digest": "b484377d9fd11bb8fa48c94b948c5d63c54bdc88fa1686fc36cf6ae98c8d7e14",
+    "start": 1896
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L55-L59": {
+    "digest": "ff8ecefd004f4ce3b25e1f03c147e2a50d99908c76e9ea397c878c1ac826f1b1",
+    "start": 2110
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L89-L94": {
+    "digest": "35cff976b2e6683453bda14264162030cb8a9f75cb747c1aab537ce988690254",
+    "start": 3937
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CAT_native_realization.lean#L96-L101": {
+    "digest": "83df605acd115f12213164caf2d96a5a457a9f938f96d8ff8ba806a682ab51d5",
+    "start": 4289
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CFSG_classification.lean#L4626-L4630": {
+    "digest": "465d7b7f050182439d36c0a97c114bacb29d51823b68385398d17e34eda9a065",
+    "start": 202597
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CFSG_classification.lean#L4633-L4648": {
+    "digest": "aea24b7d537f12e7cb66e868dfbbd244c7224d5e64da0d08066f24b940bf1198",
+    "start": 202929
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CLS_QTKE_classification.lean#L1874-L1879": {
+    "digest": "2801cb4827e22847529623e6388fbc43d89fa8823fcb1a62dbe1bfd74b79780d",
+    "start": 83869
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CL_LIT_Monster_existence_Griess_Conway.lean#L16-L22": {
+    "digest": "dc349a1085e9b31bf6e815622ad03a0aa5585e97218716033fa2338f5ac3b163",
+    "start": 341
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CL_LIT_Monster_existence_Griess_Conway.lean#L44-L47": {
+    "digest": "5027d352107fec0999929c02302a72b7012420f66d9bd98028be850efe7a10be",
+    "start": 1587
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CTU_KProper_simple_unbalanced_recognition.lean#L2458-L2467": {
+    "digest": "079e9596b8f45e0f57c0d6d23a91196e521fdb821b1057eb19015e665bcbe210",
+    "start": 110295
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/CTU_KProper_simple_unbalanced_recognition.lean#L2469-L2480": {
+    "digest": "aa3d187468a59f2111b30a69b0568caa455354a032efc943fba25633e6d66f84",
+    "start": 110923
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Milestones/OO_odd_order_solvable.lean#L11-L13": {
+    "declaration": "CFSG.Milestones.odd_order_solvable",
+    "digest": "880477bfaccf86a9be38070982fc8536c0c2863d97c4cc5fcc7e08613313c7e7",
+    "start": 114
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L12-L18": {
+    "digest": "6f3e0167f72bf550578a17a4283b06bff0a9c053b6c6277f358b706ed8fac438",
+    "start": 139
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L20-L21": {
+    "digest": "b32770116038c24996bb387e279d7ba1ccb1478e5db94ba44bfa0f32aec95120",
+    "start": 571
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L32-L34": {
+    "digest": "e96c9f4b0b575fdaeadc05b2df14a464c19146ebc942e47bc4975642bb2ad581",
+    "start": 1185
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Open/LocalVocabulary.lean#L36-L37": {
+    "digest": "a182e58f35356752f25e8609994412e721e5c19af858b4193aa1279b3794f569",
+    "start": 1354
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11.lean#L13-L18": {
+    "digest": "490bb10ab28cb305295021efab6ca51257f50e0a26dcd81527209d2a5c995c5c",
+    "start": 256
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11.lean#L34-L39": {
+    "declaration": "CFSG.Sporadic.Mathieu.m11_hyp",
+    "digest": "6dd130f52ab7cdc65bdbc6b63ed052c044f9129af90a2573772a15522432493a",
+    "start": 984
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Sporadic/Mathieu/M11.lean#L41-L47": {
+    "digest": "13a77d870c347d2535a9e52254c3aca99f48cd294fc5b9462f2e71dcaded6904",
+    "start": 1220
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/CFSG/Statement.lean#L4923-L4936": {
+    "digest": "d32b9b9be2f33977da03e7690d1ef7c64c125a5d9648f021abdf1e4b86b3fbb4",
+    "start": 221141
+  },
+  "https://github.com/AxiomMath/CFSG/blob/b74053fde8c09f763d5537cedc5270ef8a8676b0/Comparator/Solution.lean#L10-L13": {
+    "digest": "54a57f2cbd10cfe4facbb28ad9b4698a9bcda0a09e501d75eea779f5a26ddc9e",
+    "start": 143
+  },
+  "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L41-L45": {
+    "declaration": "TauCeti.CFSGIndex.Group",
+    "digest": "3c6166fb254a1ccd52c6303a5f0190eb686b8c124da9899375d8ba9e7d52fa76",
+    "start": 1648
+  },
+  "https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L54-L56": {
+    "declaration": "TauCeti.ClassificationStatement",
+    "digest": "b36d9e6e9f898c98c509ab2e5da5ee822491ee0f3c8080f2bd533584adbaba7b",
+    "start": 2142
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Equiv/Defs.lean#L223-L224": {
+    "digest": "572706ee84ac61002ff1538cd22a312110f59f968a0b935e3aec79f1add46d2a",
+    "start": 7309
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Equiv/Defs.lean#L71-L73": {
+    "digest": "bb27dc84afe55bd1e232ccb4efe5bd8004e18c57b0d751a9797972e28b756477",
+    "start": 2128
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L601-L603": {
+    "digest": "44f938c594aaaf3bd92747d5e007e444a962caf8233df6aa0d68f831f2a90b8a",
+    "start": 21527
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L623-L624": {
+    "digest": "62289abfbb85a7d1b8d455ad883a89dc816d91d1ae98d2c606947e8a880753cb",
+    "start": 22100
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Group/Subgroup/Defs.lean#L684-L685": {
+    "digest": "ce840dcb5e014ea826c840286307050211ca7a51ced177fd351548e2409ec558",
+    "start": 24290
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Module/LinearMap/Defs.lean#L69-L74": {
+    "digest": "09b1caa4f6f309e4f4a8bd9072682997b1e4d11071b8fb1a5c588dde0a335847",
+    "start": 2383
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/ZMod/Defs.lean#L138-L140": {
+    "digest": "0bdccc1019a466c51710c784060042d080274fd9811051864b8166812966f53d",
+    "start": 5079
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/ZMod/Defs.lean#L162-L165": {
+    "digest": "573015e9ab5bc68dc1bdd2e7fe6106624e5425260b437bcaa4f7ce10ec747ae5",
+    "start": 5711
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Coset/Card.lean#L56-L58": {
+    "digest": "e17af27f6488f416795e05947f8abaf9490f87f079c7cdfd999ef686187bcb2c",
+    "start": 1555
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Coset/Card.lean#L72-L73": {
+    "digest": "86d9ab758e104a7d09adf964335df16b8e32e96604ea676335f8a7279de399a9",
+    "start": 2429
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/ConjAct.lean#L212-L220": {
+    "digest": "182a4d372802f396926e6e45422af2594c1362101b91447bb54783508f1f9035",
+    "start": 6359
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/Quotient.lean#L184-L187": {
+    "digest": "c0c10c3c2a24121d8db725dc73e21784b870f2b3daf3fda72cc06cf966a7d6fa",
+    "start": 7283
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/GroupAction/Quotient.lean#L414-L422": {
+    "digest": "bf168418dbf49f6e1d08cffa27f4d0d37ce7deea8e54d757fb9b2f9bf521ae41",
+    "start": 19693
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L360-L361": {
+    "digest": "d97f058050ddd8f9e203e1f1105e65b6bbb675981871610219c9be3bc984bbdd",
+    "start": 15870
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L55-L56": {
+    "digest": "975f3c3739e17d665f808cc44e5674df16bc5c797d98e3776f2c0e8dab32bfdc",
+    "start": 1894
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L949-L956": {
+    "digest": "8203871075e630bf79600a79167259adf1f518f3a80404b9cb24c3585b6cc053",
+    "start": 40961
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Index.lean#L962-L965": {
+    "digest": "01f6392ef5fd3a74e523fdb8ae0a0def796be097ae06513b82483ca6b77f8d2a",
+    "start": 41395
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/OrderOfElement.lean#L513-L518": {
+    "digest": "957c4829b3d1924da1c88881f38779cab5cc876f5e6297c5f6455bced540aacc",
+    "start": 22483
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L128-L130": {
+    "digest": "f76724f789949a035f0a71cb4c30b4cf0e46e34cd5ba253f638f02d7125d1e6f",
+    "start": 4474
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L136-L138": {
+    "digest": "3e14d6e6806a6af3148d626dfd1ba62b08db80a65cfd40c41db342ef19b64a04",
+    "start": 4869
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L72-L73": {
+    "digest": "115b6ed9072b60c4af5ad6093c805bbf42dffee0850e030b7de8824a24931318",
+    "start": 2296
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating.lean#L89-L90": {
+    "digest": "3dcc4ca2410b70086accba61ea795cf5df62a9a6492265723c2588df5ed4d2f1",
+    "start": 2731
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Alternating/Simple.lean#L200-L206": {
+    "digest": "a12ee8a1fb3e1c55e5682ea7096a795bb5dd97d334b9ae3e76a9cc2fa529a0cf",
+    "start": 9021
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L108-L112": {
+    "digest": "57cc35bf67e8dd8e08403336302940276332b4a6d3927adc1494f308e9d933d7",
+    "start": 3731
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L115-L118": {
+    "digest": "a324a1dbdc95b8dc8911d545de08c5343466e58f6df2ba7bdede7dc08f39cd14",
+    "start": 4037
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/SpecificGroups/Cyclic/Subgroup.lean#L88-L92": {
+    "digest": "955499599143d78c3c69ffbfb61f8d09f3e0afa873dd7b54a0dc0b176a5bbb35",
+    "start": 2757
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L36-L37": {
+    "digest": "fe14c62f9f26aca08302e4b87f917502903b59105793f48b841d9da731d2bd75",
+    "start": 942
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L53-L56": {
+    "digest": "34169075681cab595d1c5cb11be892805ad2b97be9a63f466abd278829afbe1d",
+    "start": 1653
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L80-L81": {
+    "digest": "926e3e3bd3f190b76c0a13e256a9cc73e352955bcf5b26ac485c7af0ffd3f534",
+    "start": 2579
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Simple.lean#L37-L39": {
+    "declaration": "IsSimpleGroup",
+    "digest": "87a0da19f24b1db39f2b6361632747ed461f4ef8d91721d748b983e977dfb9fd",
+    "start": 723
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Subgroup/Simple.lean#L69-L70": {
+    "digest": "4d2f0e147f63c10e2fec1f09a05cec01e476f44b6e33562721633a42414f2440",
+    "start": 1946
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/JordanHolder.lean#L266-L269": {
+    "digest": "f90fd3f54bcda60df82f15e7147512585c671f8ea0945f55d7b6580b60510bca",
+    "start": 11606
+  },
+  "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/JordanHolder.lean#L455-L459": {
+    "digest": "0641215b88f9e3916a7d403e520ce2e50a56a8f138307def2565929037b446f2",
+    "start": 21506
+  }
+}

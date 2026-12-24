@@ -8,6 +8,8 @@ from reading import data
 from lean_reader import source_slice
 from passages import paths
 from scope import scopes
+from folio import compile_reader
+import story_links
 spans = {
  'statement': ('TauStatement',54,56), 'unbalanced':('ctu',2458,2467), 'cyclic':('CFSG_classification',4636,4638),
  'alternating':('CFSG_classification',4639,4641),'lie':('CFSG_classification',4642,4645),
@@ -36,7 +38,7 @@ def audit_destinations(folder, fetch):
         assert lines[int(at)-1].strip()[:185] == index['signatures'][name], (name, link)
     print(len(index['locations']), 'declaration previews matched', len(files), 'pinned files.')
 
-def audit(folder, fetch):
+def audit(folder, fetch, update_positions=False):
     sources=json.loads(Path('dist/site.js').read_text().split('const sources=')[1].split(';\n',1)[0])
     assert spans.keys()==data.keys()==scopes.keys()
     pairs=0
@@ -75,6 +77,29 @@ def audit(folder, fetch):
             with urllib.request.urlopen(url,timeout=40) as r:filename.write_bytes(r.read())
         assert stored==source_slice(filename.read_text(),link),link
     print(len(extracts),'source ranges matched',len(files),'pinned files.')
+    topics, excerpts = compile_reader(sources, sources['core']['url'])
+    pinned = {url: folder/name for name, url in files.items()}
+    positions = story_links.measure_positions(topics, excerpts, pinned)
+    if update_positions:
+        story_links.POSITIONS.write_text(json.dumps(positions, indent=2, sort_keys=True) + '\n')
+    assert positions == json.loads(story_links.POSITIONS.read_text()), 'Stale Literature Links positions'
+    export = story_links.export(Path('dist').glob('*.html'), topics, excerpts, sources)
+    selections = 0
+    for line in export.splitlines():
+        obj = json.loads(line)['object'][0]
+        loc = obj['location']
+        root = story_links.ROOTS.get(obj['uri'], '')
+        module = loc['module'].replace('.', '/') + '.lean'
+        path = root + '/' + module if root else module
+        raw = pinned[f"{obj['uri']}/blob/{obj['version']}/{path}"].read_bytes()
+        if 'bytes' in loc:
+            a, b = loc['bytes']
+            assert raw[a:b].decode().replace('\r\n', '\n').replace('\r', '\n') == obj['transcription'], obj
+            selections += 1
+        else:
+            a, b = loc['lines']
+            assert 1 <= a <= b <= len(raw.splitlines()), obj
+    print(selections, 'Literature Links phrase selections matched pinned source bytes.')
     import definitions
     for stem,path in definitions.sources().items():
         filename=folder/(stem+'.lean')
@@ -87,12 +112,13 @@ def audit(folder, fetch):
 if __name__=='__main__':
     opts=argparse.ArgumentParser()
     opts.add_argument('--download',action='store_true')
+    opts.add_argument('--update-positions', action='store_true', help='refresh Literature Links byte positions')
     opts.add_argument('--destinations', action='store_true', help='also check external Lean declaration lines')
     opts.add_argument('--cache',type=Path)
     args=opts.parse_args()
     if not args.cache and not args.download:opts.error('Specify a source cache or request downloads')
     if args.cache and args.download:args.cache.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as tmp:
-        audit(args.cache or Path(tmp),args.download)
+        audit(args.cache or Path(tmp),args.download,args.update_positions)
         if args.destinations:
             audit_destinations(args.cache or Path(tmp), args.download)

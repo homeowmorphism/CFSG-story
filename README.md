@@ -33,6 +33,8 @@ The site loads a separate index of 160 local definitions and 619 external destin
 
 ### Build a reading of your own
 
+Each rebuild exports the story’s prose-to-Lean links in the [Literature Links](https://github.com/mathlib-initiative/literature-links) format. [Download the JSONL file](https://homeowmorphism.com/CFSG-story/literature-links.jsonl) or [inspect the records here](dist/literature-links.jsonl). Each record pairs a passage with the source a reader can open. A link records an editorial choice. Its mathematical meaning still calls for human review.
+
 CFSG-story is the demo for the [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit). To try authoring, the toolkit includes two proofs from this story. In its [example source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json), the entry `"prime order": "p.Prime"` connects the phrase to the hypothesis. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks.
 
 ## Four ways to meet a simple group

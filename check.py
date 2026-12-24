@@ -2,7 +2,8 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import json, re
+import hashlib, json, re
+import story_links
 directory=Path('dist')
 sources=json.loads((directory/'site.js').read_text().split('const sources=')[1].split(';\n',1)[0])
 ids={}
@@ -83,6 +84,19 @@ code=json.loads(js.split('const extracts=')[1].split(';\n',1)[0])
 cache=json.loads(Path('extracts.json').read_text())
 assert code=={u:cache[u] for u in code}
 assert set(claims)==set(reader),set(claims)^set(reader)
+exported = (directory / 'literature-links.jsonl').read_bytes()
+assert exported == story_links.export(ids, reader, code, sources), 'Rebuild the Literature Links file'
+rows = exported.splitlines()
+assert len(rows) == len(set(rows)), 'Duplicate Literature Links annotations'
+objects = [json.loads(line) for line in rows]
+for page in ids:
+    raw = page.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    expected = raw.count(b'data-word=') + raw.count(b'data-pair=') // 2
+    targets = [r['object'][0] for r in objects if r['subject'][0]['sha256'] == digest]
+    assert len(targets) == raw.count(b'data-lean=') + expected, page
+    assert sum('bytes' in obj['location'] for obj in targets) == expected, page
+print(len(rows), 'Literature Links annotations cover all passages and highlighted phrases.')
 used=set()
 for k,entry in reader.items():
     assert len(entry['sections'])>=1
