@@ -12,28 +12,22 @@ function cycleNotation(images){
 function makeA5(){
  const turn=s=>s.slice(1)+s[0],cross=s=>s[1]+s[0]+s[3]+s[2]+s[4],back=s=>s[4]+s.slice(0,4)
  const adj=s=>[turn(s),cross(s),back(s)]
- let all=['12345'],point={},level={}
- for(let i=0;i<5;i++){
-  let t=i*2*Math.PI/5
-  point[all[i]]=[Math.sin(t),-Math.cos(t)]
+ const all=['12345'],point={},level={'12345':0}
+ for(let i=1;i<5;i++){
+  all.push(turn(all[i-1]))
   level[all[i]]=0
-  if(i<4)all.push(turn(all[i]))
  }
- for(let s of all)for(let j of adj(s))if(!point[j]){
-  all.push(j);point[j]=[0,0];level[j]=level[s]+1
+ // Breadth-first order around the outer pentagon gives eight concentric rings.
+ // Each middle ring has a pair of vertices in each of the five sectors.
+ for(const s of all)for(const j of adj(s))if(!Object.hasOwn(level,j)){
+  all.push(j);level[j]=level[s]+1
  }
- // Tutte embedding with the identity pentagon on the boundary.
- for(let k=0;k<250;k++)for(let s of all.slice(5)){
-  const n=adj(s)
-  point[s]=[0,1].map(i=>n.reduce((a,j)=>a+point[j][i],0)/3)
- }
- // Separate adjacent labels while preserving the planar embedding and fivefold symmetry.
- const radii=[191,159,131,111,90,67,49,23]
- const offset=[0,0,19,9,24,13,36,36]
- for(let s of all){
-  const [x,y]=point[s],angle=Math.atan2(x,-y)*180/Math.PI
-  const sector=72*Math.round(angle/72),j=level[s]
-  const t=(sector+Math.sign(angle-sector)*offset[j])*Math.PI/180
+ const radii=[191,159,131,111,90,67,49,23],offset=[0,0,19,9,24,13,36,36]
+ const counts=radii.map(()=>0)
+ for(const s of all){
+  const j=level[s],k=counts[j]++,pair=j>=2&&j<=5
+  const degrees=72*(pair?Math.floor(k/2):k)+(pair&&k%2?1:-1)*offset[j]
+  const t=degrees*Math.PI/180
   point[s]=[Math.sin(t)*radii[j],-Math.cos(t)*radii[j]]
  }
  const labels=Object.fromEntries(all.map(s=>[s,cycleNotation(s)]))

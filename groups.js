@@ -61,7 +61,52 @@ if(mode==='alternating'){
  const enlarge=root.querySelector('.enlarge'),drawing=svg.parentNode
  let path=['12345'],zoomed=false,compact=false
  const name=s=>s==='12345'?'e · Identity':labels[s]
- const colors=s=>path.at(-1)===s?red:path.includes(s)?'#f5d5be':cream
+ const vertices=new Map(),edges=new Map(),visits=new Map(),steps=new Map()
+ const edgeKey=(a,b)=>a<b?a+b:b+a
+ const widthOfEdge=()=>compact?1.45:1.8
+ function count(map,key,d){
+  const n=(map.get(key)||0)+d
+  if(n)map.set(key,n)
+  else map.delete(key)
+ }
+ function markVertex(s){
+  const v=vertices.get(s),current=s===path.at(-1)
+  v.group.setAttribute('tabindex',current?'0':'-1')
+  v.group.setAttribute('aria-pressed',String(current))
+  v.shape.setAttribute('stroke',current?red:ink)
+  v.shape.setAttribute('fill',current?red:visits.has(s)?'#f5d5be':cream)
+  v.shape.setAttribute('stroke-width',compact?(current?2.2:1.8):(current?2:1.3))
+  if(compact)v.shape.setAttribute('r',current?10:7.2)
+  if(v.label)v.label.setAttribute('fill',current?'white':ink)
+ }
+ function markEdge(key){
+  const {line,arrow,dashed}=edges.get(key),hit=steps.has(key)
+  const color=hit?red:dashed?'#584024':ink
+  line.setAttribute('stroke',color)
+  line.setAttribute('stroke-width',hit?3.5:widthOfEdge())
+  if(arrow)arrow.setAttribute('fill',color)
+ }
+ function resetPath(s){
+  const touched=[...visits.keys()],used=[...steps.keys()]
+  visits.clear();steps.clear()
+  visits.set(s,1);path=[s]
+  for(const old of touched)markVertex(old)
+  for(const key of used)markEdge(key)
+  markVertex(s)
+  announce()
+ }
+ function step(move){
+  const a=path.at(-1)
+  if(!move&&path.length<2)return
+  const b=move?move(a):path.at(-2),key=edgeKey(a,b)
+  if(move)path.push(b)
+  else path.pop()
+  count(visits,move?b:a,move?1:-1)
+  count(steps,key,move?1:-1)
+  markVertex(a);markVertex(b);markEdge(key)
+  announce()
+ }
+ visits.set('12345',1)
  const format=s=>labels[s].replaceAll(' ','\u200a')
  function center(){
   if(!zoomed)return
@@ -74,23 +119,32 @@ if(mode==='alternating'){
   enlarge.setAttribute('aria-pressed',zoomed)
   enlarge.textContent=zoomed?'Fit graph':compact?'All 60 labels':'Enlarge'
   drawing.classList.toggle('zoom',zoomed)
-  draw()
+  renderGraph()
  }
  enlarge.onclick=()=>{zoomed=!zoomed;refresh()}
- new ResizeObserver(()=>{
-  if(!zoomed&&compact!==(drawing.clientWidth<620))refresh()
+ // The viewBox changes the drawing height. Defer that write until after
+ // the browser finishes delivering layout notifications for this frame.
+ let pendingResize=0
+ new ResizeObserver(([entry])=>{
+  if(zoomed||pendingResize||compact===(Math.round(entry.contentRect.width)<620))return
+  pendingResize=requestAnimationFrame(()=>{
+   pendingResize=0
+   if(!zoomed&&compact!==(drawing.clientWidth<620))refresh()
+  })
  }).observe(drawing)
- draw=()=>{
-  const current=path.at(-1),coords=compact?point:layout
+ function renderGraph(){
+  const coords=compact?point:layout
+  vertices.clear();edges.clear()
   svg.setAttribute('viewBox',compact?'-208 -213 416 390':'-483 -352 966 648')
   let pic=''
-  const traversed=(s,t)=>path.some((x,i)=>i&&((x===s&&path[i-1]===t)||(x===t&&path[i-1]===s)))
+  const segments=[]
   for(const s of all)for(const t of [turn(s),cross(s)]){
     const dashed=t===cross(s)
     if(dashed&&t<s)continue
-    const hit=traversed(s,t),color=hit?red:dashed?'#584024':ink
+    segments.push([edgeKey(s,t),dashed])
+    const color=dashed?'#584024':ink
     const [x,y]=coords[s],[u,v]=coords[t],dx=u-x,dy=v-y
-    const line=edge(coords[s],coords[t],color,hit?3.5:compact?1.45:1.8)
+    const line=edge(coords[s],coords[t],color,widthOfEdge())
     pic+=dashed?line.replace('<path ','<path stroke-dasharray="'+(compact?'3 2':'5 3')+'" '):line
     if(!dashed){
      // Center the arrow between the outlines, even for labels of unequal width.
@@ -102,28 +156,43 @@ if(mode==='alternating'){
     }
   }
   for(const s of all){
-   const here=current===s,[x,y]=coords[s],stroke=here?red:ink
-   const box=width(s),fill=here?'white':ink
-   pic+='<g class="permutation" role="button" tabindex="'+(here?0:-1)+'" aria-label="'+name(s)+'" aria-pressed="'+here+'" data-perm="'+s+'"><title>'+name(s)+'</title>'
+   const [x,y]=coords[s],stroke=ink
+   const box=width(s),fill=ink
+   pic+='<g class="permutation" role="button" tabindex="-1" aria-label="'+name(s)+'" aria-pressed="false" data-perm="'+s+'"><title>'+name(s)+'</title>'
    if(compact){
-    pic+=circle(coords[s],13,'transparent','none')+circle(coords[s],here?10:7.2,colors(s),stroke,here?2.2:1.8)
+    pic+=circle(coords[s],13,'transparent','none')+circle(coords[s],7.2,cream,stroke,1.8)
     if(s==='12345')pic+='<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" fill="'+fill+'">e</text>'
    }else{
-    pic+='<rect x="'+(x-box/2)+'" y="'+(y-11)+'" width="'+box+'" height="22" rx="11" fill="'+colors(s)+'" stroke="'+stroke+'" stroke-width="'+(here?2:1.3)+'"/><text x="'+x+'" y="'+(y+5.1)+'" fill="'+fill+'" text-anchor="middle">'+format(s)+'</text>'
+    pic+='<rect x="'+(x-box/2)+'" y="'+(y-11)+'" width="'+box+'" height="22" rx="11" fill="'+cream+'" stroke="'+stroke+'" stroke-width="1.3"/><text x="'+x+'" y="'+(y+5.1)+'" fill="'+fill+'" text-anchor="middle">'+format(s)+'</text>'
    }
    pic+='</g>'
   }
   svg.setAttribute('aria-label','Cayley graph of A₅. Arrow keys inspect permutations. Enter starts a walk at that vertex.')
   svg.innerHTML=pic
-  const previous=path.at(-2)
+  let line=svg.firstElementChild
+  for(const [key,dashed] of segments){
+   const arrow=dashed?null:line.nextElementSibling
+   edges.set(key,{line,arrow,dashed})
+   line=(arrow||line).nextElementSibling
+  }
+  for(const group of svg.querySelectorAll('[data-perm]')){
+   const shape=group.querySelector(compact?'circle:last-of-type':'rect')
+   vertices.set(group.dataset.perm,{group,shape,label:group.querySelector('text')})
+  }
+  for(const s of visits.keys())markVertex(s)
+  for(const key of steps.keys())markEdge(key)
+  announce()
+ }
+ function announce(recenter=true){
+  const previous=path.at(-2),current=path.at(-1)
   if(previous){
    const move=turn(previous)===current?turn:cross
    say(labels[previous]+' '+labels[move('12345')]+' = '+labels[current])
   }else say(name(current))
   el('undo').disabled=path.length<2
-  center()
+  if(recenter)center()
  }
- const jump=s=>{path=[s];draw()}
+ const jump=resetPath
  svg.onclick=e=>{const g=e.target.closest('[data-perm]');if(g)jump(g.dataset.perm)}
  svg.onkeydown=e=>{
   const s=e.target.dataset.perm
@@ -136,12 +205,12 @@ if(mode==='alternating'){
   svg.querySelector('[data-perm="'+next+'"]').focus()
   say(name(next)+' · Press Enter to start here.')
  }
- svg.onfocusout=e=>{if(e.relatedTarget&&!svg.contains(e.relatedTarget))draw()}
- el('turn').onclick=()=>{path.push(turn(path.at(-1)));draw()}
- el('cross').onclick=()=>{path.push(cross(path.at(-1)));draw()}
- el('undo').onclick=()=>{if(path.length>1)path.pop();draw()}
+ svg.onfocusout=e=>{if(e.relatedTarget&&!svg.contains(e.relatedTarget))announce(false)}
+ el('turn').onclick=()=>step(turn)
+ el('cross').onclick=()=>step(cross)
+ el('undo').onclick=()=>step(null)
  root.querySelector('.reset').onclick=()=>jump('12345')
- refresh()
+ draw=refresh
 }
 if(mode==='lie'){
  const {cycle,shear,lines}=makePlane()
