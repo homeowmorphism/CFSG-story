@@ -110,8 +110,8 @@ function declarationReader({drawer,reader,frame,view,link,buttons,phrase,section
   const source=tip.querySelector('small')
   source.hidden=!loc
   source.textContent=!loc?'':loc.owner+' · '+loc.lines+' · '+(data.external
-   ?(data.local?'Binder on GitHub ↗':'Definition on GitHub ↗')
-   :(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl')+' + click for GitHub')
+   ?'Opens GitHub in a new tab ↗'
+   :'Opens here · '+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl')+'-click for GitHub')
   tip.style.maxHeight=height+'px'
   tip.style.width=width+'px'
   tip.style.left=left+'px'
@@ -216,7 +216,7 @@ function declarationReader({drawer,reader,frame,view,link,buttons,phrase,section
   el.className='lean-external'
   el.textContent=text
   el.dataset.destination=data.local?'binder':'definition'
-  el.setAttribute('aria-label',text+' · '+(data.local?'Binder':'Definition')+' on GitHub')
+  el.setAttribute('aria-label',text+' · '+(data.local?'Binder':'Definition')+' on GitHub (opens in a new tab)')
   if(data.keyword)el.classList.add('lean-keyword')
   if(data.signature)el.classList.add('lean-type')
   bindPreview(el,name,{...data,source,external:true})
@@ -405,7 +405,7 @@ function declarationReader({drawer,reader,frame,view,link,buttons,phrase,section
  }
  back.onclick=restore
  document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||get('live-lean').hasAttribute('open')||drawer.hidden||document.querySelector('dialog[open]'))return
+  if(e.key!=='Escape'||get('live-lean').hasAttribute('open')||drawer.hidden||drawer.querySelector('.margin-reference:not([hidden])')||document.querySelector('dialog[open]'))return
   if(!tip.hidden||pending){hide();e.preventDefault();e.stopImmediatePropagation()}
   else if(stack.length){restore();e.preventDefault();e.stopImmediatePropagation()}
  },true)
@@ -598,11 +598,11 @@ function suspendLive(){
  live.close?.()
  changing=false
 }
-let active=null,word=-1,origin=null,openingScroll=null
+let active=null,word=-1,origin=null,openingScroll=null,reference=null
 const openers=[...document.querySelectorAll('[data-open-lean]')]
 function updateOpeners(){
  for(const button of openers){
-  const opened=button.bound===active
+  const opened=!reference&&button.bound===active
   button.setAttribute('aria-expanded',String(opened))
   button.querySelector('span').textContent=opened?'Close Lean':'View in Lean'
  }
@@ -660,26 +660,85 @@ function section(item,at){
  frame.scrollTop=0
  for(const [n,b] of Array.from(buttons.children).entries())b.setAttribute('aria-pressed',String(n===at))
 }
+// Keep the clicked line in view when the margin takes space from the article.
+function reveal(trigger,targetY,start,focus,toggle=null){
+ const wasOpen=!drawer.hidden
+ drawer.hidden=false
+ drawer.inert=false
+ document.body.classList.add('with-lean')
+ const bounds=drawer.getBoundingClientRect()
+ const limit=bounds.left<4?bounds.top:innerHeight
+ const pos=trigger.getBoundingClientRect()
+ const bottom=bounds.left<4&&toggle?Math.max(pos.bottom,toggle.getBoundingClientRect().bottom):pos.bottom
+ const desired=Math.max(12,Math.min(targetY,limit-(bottom-pos.top)-12))
+ if(start<3&&pos.bottom<=limit-12&&bounds.left>4)window.scrollTo({top:0,behavior:'instant'})
+ else if(window.scrollY>1||bottom>limit-12||pos.top<0)window.scrollBy({top:pos.top-desired,behavior:'instant'})
+ if(!wasOpen)openingScroll={start,end:window.scrollY}
+ focus.focus({preventScroll:true})
+}
+// An article can lend its own reference view to the margin. Leave the mounted
+// Lean view, its definition stack and any live editor untouched underneath.
+const leanLabel=drawer.getAttribute('aria-label')
+const resizeLabel=handle.getAttribute('aria-label')
+function leaveReference(){
+ if(!reference)return
+ reference.trigger.setAttribute('aria-expanded','false')
+ reference.note.hidden=true
+ reference=null
+ drawer.setAttribute('aria-label',leanLabel)
+ handle.setAttribute('aria-label',resizeLabel)
+ if(active)active.setAttribute('aria-expanded','true')
+ updateOpeners()
+}
+function backFromReference(){
+ if(!active){close();return}
+ leaveReference()
+ closer.focus({preventScroll:true})
+}
+drawer.showReference=(trigger,note)=>{
+ if(reference?.trigger===trigger){backFromReference();return}
+ const top=trigger.getBoundingClientRect().top,start=window.scrollY
+ browser.hide()
+ reference?.trigger.setAttribute('aria-expanded','false')
+ if(reference&&reference.note!==note)reference.note.hidden=true
+ reference={trigger,note}
+ trigger.setAttribute('aria-expanded','true')
+ active?.setAttribute('aria-expanded','false')
+ updateOpeners()
+ const back=note.querySelector('[data-back-lean]'),exit=note.querySelector('[data-close-margin]')
+ back.hidden=!active
+ back.onclick=backFromReference
+ exit.onclick=()=>close()
+ drawer.setAttribute('aria-label',trigger.getAttribute('aria-label')||'Reference')
+ handle.setAttribute('aria-label','Resize reference panel')
+ note.hidden=false
+ note.scrollTop=0
+ reveal(trigger,top,start,exit)
+}
 function close(returnFocus=true){
- if(!active)return
+ if(!active&&!reference)return
+ const src=reference?.trigger||active,focus=reference?.trigger||origin||active
+ leaveReference()
  suspendLive()
- const src=active, top=src.getBoundingClientRect().top,atTop=window.scrollY<3
+ const top=src.getBoundingClientRect().top,atTop=window.scrollY<3
  const reset=openingScroll&&Math.abs(window.scrollY-openingScroll.end)<2
- src.setAttribute('aria-expanded','false')
- src.querySelectorAll('.linked').forEach(e=>e.classList.remove('linked'))
+ active?.setAttribute('aria-expanded','false')
+ active?.querySelectorAll('.linked').forEach(e=>e.classList.remove('linked'))
  active=null
  updateOpeners()
  browser.hide()
  drawer.inert=true
  drawer.hidden=true
  document.body.classList.remove('with-lean')
- if(returnFocus)(origin||src).focus({preventScroll:true})
+ if(returnFocus)focus.focus({preventScroll:true})
  origin=null
  if(reset)window.scrollTo({top:openingScroll.start,behavior:'instant'})
  else if(atTop)window.scrollTo({top:0,behavior:'instant'})
  else if(top>=0&&top<innerHeight)window.scrollBy({top:src.getBoundingClientRect().top-top,behavior:'instant'})
 }
 function display(trigger,index=-1,from=trigger){
+ if(reference&&trigger===active&&index<0){backFromReference();return}
+ leaveReference()
  if(active===trigger&&index<0){close();return}
  const item=folios[trigger.dataset.lean]
  if(!item)return
@@ -691,8 +750,7 @@ function display(trigger,index=-1,from=trigger){
   reader.scrollTop=0
   return
  }
- const targetY=trigger.getBoundingClientRect().top,atTop=window.scrollY<3
- const start=window.scrollY,wasOpen=Boolean(active)
+ const targetY=trigger.getBoundingClientRect().top,start=window.scrollY
  active?.setAttribute('aria-expanded','false')
  active?.querySelectorAll('.linked').forEach(e=>e.classList.remove('linked'))
  active=trigger
@@ -711,21 +769,9 @@ function display(trigger,index=-1,from=trigger){
    buttons.append(b)
  })
  section(item,page)
- drawer.hidden=false
- drawer.inert=false
- document.body.classList.add('with-lean')
  loadSourceIndex()
  reader.scrollTop=0
- const bounds=drawer.getBoundingClientRect()
- const limit=bounds.left<4?bounds.top:innerHeight
- const pos=trigger.getBoundingClientRect()
- const toggle=openers.find(b=>b.bound===trigger)
- const bottom=bounds.left<4&&toggle?Math.max(pos.bottom,toggle.getBoundingClientRect().bottom):pos.bottom
- const desired=Math.max(12,Math.min(targetY,limit-(bottom-pos.top)-12))
- if(atTop&&pos.bottom<=limit-12&&bounds.left>4)window.scrollTo({top:0,behavior:'instant'})
- else if(window.scrollY>1||bottom>limit-12||pos.top<0)window.scrollBy({top:pos.top-desired,behavior:'instant'})
- openingScroll=wasOpen?null:{start,end:window.scrollY}
- closer.focus({preventScroll:true})
+ reveal(trigger,targetY,start,closer,openers.find(b=>b.bound===trigger))
 }
 function keyPhrase(el){
  return active===el?-1:folios[el.dataset.lean]?.defaultWord??Number(el.querySelector('.ink-link [data-word]')?.dataset.word??-1)
@@ -748,19 +794,24 @@ const requested=new URLSearchParams(location.search).get('lean')
 if(requested)window.addEventListener('load',()=>requestAnimationFrame(()=>{
  const scope=document.getElementById(location.hash.slice(1))||document
  const target=[...scope.querySelectorAll('[data-lean]')].find(el=>el.dataset.lean===requested)
- if(active||!target||!target.getClientRects().length)return
+ if(active||reference||!target||!target.getClientRects().length)return
  target.scrollIntoView({block:'center',behavior:'instant'})
  display(target,keyPhrase(target),target)
 }),{once:true})
 window.addEventListener('hashchange',()=>{
- if(active&&(!active.getClientRects().length))close(false)
+ const source=reference?.trigger||active
+ if(source&&!source.getClientRects().length)close(false)
 })
 closer.onclick=()=>close()
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&active&&!document.querySelector('dialog[open]')){e.preventDefault();if(live.hasAttribute('open'))live.close();else close()}
+ if(e.key!=='Escape'||(!active&&!reference)||document.querySelector('dialog[open]'))return
+ e.preventDefault()
+ if(reference)backFromReference()
+ else if(live.hasAttribute('open'))live.close()
+ else close()
 })
 document.addEventListener('click',e=>{
- if(active&&e.target.closest('a[href^="#"]'))close(false)
+ if((active||reference)&&e.target.closest('a[href^="#"]'))close(false)
 })
 })()
 
