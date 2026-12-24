@@ -84,3 +84,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 The repository includes a [snapshot of the reader](lean_reader/). A normal static rebuild needs Python 3.10+ and the JavaScript tests use Node 18+. The [development guide](DEVELOPMENT.md) covers rebuilding, refreshing the Lean checks and exporting the website. Related repositories may require GitHub access. The site builds from this checkout alone.
+
+## License
+
+The original software in CFSG-story is licensed under the [Apache License, Version 2.0](LICENSE). This includes the site generator, reader, interactive graphics code and tests.
+
+The software license excludes the prose, annotations, illustrations, photographs and screenshots, including content embedded in source files. Third-party code, quoted Lean excerpts, manuscripts and fonts retain their own terms. See the [credits and source notices](https://homeowmorphism.com/CFSG-story/references.html#license) or open [the offline references](dist/references.html#license).

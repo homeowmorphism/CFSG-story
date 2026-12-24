@@ -51,6 +51,8 @@ for file in directory.glob('*.html'):
     if file.stem=='index': assert 'wielding the old and the new.' in description
     assert content.index('src="lean-live.js?v=') < content.index('src="margin.js?v=')
 assert {f.stem for f in ids}=={'index','history','map','references'}
+assert 'license' in ids[directory/'references.html']
+assert (directory/'assets/Lean-license.txt').read_bytes() == Path('LICENSE').read_bytes()
 redirects=(directory/'_redirects').read_text().splitlines()
 assert len(redirects)==16
 for rule in redirects:

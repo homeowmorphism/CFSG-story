@@ -363,7 +363,10 @@ refs+='''<p><b>What happens on hover.</b> During the build, <a href="https://git
 <p>All four portrait files come from Wikimedia Commons, whose records mark them as public domain. The exhibition crops them for display. Each name links to the file history and rights record.</p>'''
 for img,(name,info,path) in images.items():
     refs+=f'<article id="img-{img}" class="credit"><img src="assets/{img}.jpg" alt="" loading="lazy"><div><a href="https://commons.wikimedia.org/wiki/File:{path}">{name}</a>. {info}</div></article>'
-refs+='''<p>The EB Garamond Project Authors and Adobe provide the two typefaces under the SIL Open Font License, <a href="assets/EB-Garamond-license.txt">EB Garamond</a> and <a href="assets/Source-Sans-license.txt">Source Sans 3</a>.</p><h2 id="edition">About this edition</h2>
+refs+='''<p>The EB Garamond Project Authors and Adobe provide the two typefaces under the SIL Open Font License, <a href="assets/EB-Garamond-license.txt">EB Garamond</a> and <a href="assets/Source-Sans-license.txt">Source Sans 3</a>.</p>
+<h2 id="license">Software license</h2>
+<p>The original code for <a href="https://github.com/homeowmorphism/CFSG-story">CFSG-story</a> and the <a href="https://github.com/homeowmorphism/lean-reader-toolkit">Lean Reader Toolkit</a> is available under the <a href="assets/Lean-license.txt">Apache License, Version 2.0</a>. This covers the software that draws the figures and displays the proofs. The prose, annotations and illustrations are outside the software license. Quoted Lean code, images, manuscripts and fonts retain their own terms.</p>
+<h2 id="edition">About this edition</h2>
 <p><i>CFSG-story</i> is an independent educational website prepared with OpenAI Codex. Edition of 24 December 2026. It is a selective historical account and a guide to the proof. Its purpose is to let readers trace individual claims to primary documents, mathematical expositions and formal statements.</p>
 <p>To cite a passage, use the page title, <i>CFSG-story</i>, the edition date and the page or section URL. For a theorem or historical observation, cite the linked work and the indicated page or theorem number directly.</p></div>'''
 layout('references','Bibliography and credits',refs,'<script defer src="map.js"></script>')
