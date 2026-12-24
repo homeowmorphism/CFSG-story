@@ -95,6 +95,7 @@ from sync_reader import verify as verify_reader
 verify_reader()
 from proofs.names import with_destinations
 with_destinations(definitions)
+assert list(definitions["overrides"]) == sorted(definitions["overrides"])
 assert {'Fact','Irreducible','Monoid'} <= definitions['locations'].keys()
 assert json.JSONDecoder().raw_decode(js.split('const declarations=')[1])[0]=={'symbols':{},'aliases':{}}
 assert definitions==json.JSONDecoder().raw_decode((directory/'source-index.js').read_text().split('definitions=',1)[1])[0]

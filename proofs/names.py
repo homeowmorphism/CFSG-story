@@ -116,7 +116,8 @@ def with_destinations(index):
     files = {url.split('#')[0] for url in read('project')}
     files.update(entry['source'].split('#')[0] for entry in index['symbols'].values())
     overrides = {}
-    for file in files:
+    # Keep the generated asset hash stable across Python processes.
+    for file in sorted(files):
         specific = {}
         if file.endswith('/Algebra/Group/Subgroup/Defs.lean'):
             specific.update(carrier='Subsemigroup.carrier', conj_mem='Subgroup.Normal.conj_mem')
