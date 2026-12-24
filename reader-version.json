@@ -2,17 +2,17 @@
   "dist/permutations.js": "47af9456d514f5748959370517a7344629517f30dbdcd317d56fc6cd190a8bb3",
   "lean_reader/Locations.lean": "4c03456100f57b013711017c581512446f3aee89c77b8622d79e30d237d6fd42",
   "lean_reader/Read.lean": "8b7637dc7654bb7e23561eeba0438ec885f3b0e215998500018d871f6631612b",
-  "lean_reader/__init__.py": "f15d014b14dee924a7809f872cd9f2d80c942f84ff92f763aca737f25b0806c1",
-  "lean_reader/browse.js": "a74d09fb6e4dd8cef5e81f18931334674c9c18c41089d755f76c3e0c4616409d",
+  "lean_reader/__init__.py": "cc3a2b69f519c9a11bb85d286626beb457a35b691157248845da15815db56ada",
+  "lean_reader/browse.js": "e14cc74332e6c9d3780447e497b28a783cbdcfa5a63422578547a770d28a0b51",
   "lean_reader/checks.py": "bbe4332f29f381ac4c91ba0ae04e7df284a42cdae9ca5b3a2bcd97dbc5b300b3",
   "lean_reader/index.py": "e4514d5fe14a306d2c0fc15e94809f8edfa5d655fb87a208ab3ee5c101d17e03",
   "lean_reader/links.py": "0ca9403d5dcfbbf4661da18eda14f64c3a65c2b021ae6536bccc81ceb3426fbe",
   "lean_reader/literature.py": "3f7f6b08141518e4c6c1b615fd1bc027c996b5ec97f3d9ef310b84f62c18fada",
   "lean_reader/live/lean-live.js": "0f2016b1c696c223156c81b5c1a78d541350566a124e4a47f0ed52ec50563acd",
   "lean_reader/locations.py": "445bfba758afbecda24850c5e6ea9f2820c54c6edb53806f7e480efdf5a1e185",
-  "lean_reader/markup.py": "2e2ec2a2ac72a055ebaf69e9ae6e8832af085998394e7536dcf8744d2ba8a533",
+  "lean_reader/markup.py": "3648ed04498ec3e1867f3ae4a2ca332c1dac888b44a4e691ba5e5bc42a8f08b6",
   "lean_reader/notes.py": "61309f43f0196dbe3924a62423aaf79852346687de4d8c157317bba0b0637198",
   "lean_reader/parallel.js": "85ae6ef5246a51077e1488234f0f574da873bdec2e0cd4f3477e1733e9e5d1dd",
-  "lean_reader/reader.css": "c2ca08d74028611a82dcc2045a6bc5f489dbfc0b13608bb3f4377290b61ce94b",
-  "lean_reader/reader.js": "8b571c7c31463e9506037ea15f456bf92c52a308fa15ffc0a9e5dee700b9f174"
+  "lean_reader/reader.css": "e93cbf18a1de24e4a47d306f0c1eb9fde78281664c34d7c769942a2b2c49b80f",
+  "lean_reader/reader.js": "fba7db35f42677bb5a1a78d6cd7d091265b2d85b13264a21578269feb486ca5d"
 }

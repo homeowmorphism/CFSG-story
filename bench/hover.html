@@ -56,12 +56,9 @@ async function measure(folder,width){
   const rw=[...d.querySelectorAll('#lean-text .lean-keyword')].find(el=>el.textContent==='rw')
   enter(rw)
   await until(()=>heading.textContent==='rw')
-  check(tip.querySelector('small').textContent.includes('Opens GitHub in a new tab'),'External preview lacks new-tab notice')
-  check(rw.getAttribute('aria-label').includes('new tab'),'External accessible name')
-  if(win.matchMedia('(any-pointer:fine) and (forced-colors:none)').matches){
-   const cursor=win.getComputedStyle(rw).cursor
-   check(cursor.includes('data:image/svg+xml')&&cursor.endsWith('pointer'),'External cursor or fallback missing')
-  }
+  check(tip.querySelector('small').textContent.includes('Preview here'),'Preview should stay in this panel')
+  check(rw.getAttribute('aria-controls')==='lean-inspect','Missing preview region')
+  check(win.getComputedStyle(rw).cursor==='pointer','Unmodified click should stay in the reader')
   leave(rw)
   enter(tip)
   await frameTick()
@@ -69,6 +66,20 @@ async function measure(folder,width){
   leave(tip)
   await until(()=>tip.hidden)
   const prime=$('a[data-symbol="Nat.Prime"]')
+  const inspect=$('#lean-inspect')
+  rw.click()
+  check(!inspect.hidden&&inspect.querySelector('a').href===rw.href&&inspect.querySelector('code').textContent,'Missing inline preview or declaration')
+  check(rw.getAttribute('aria-expanded')==='true'&&inspect.querySelector('a').target==='_blank','Direct source access')
+  if(win.matchMedia('(any-pointer:fine) and (forced-colors:none)').matches){
+   const arrow=el=>win.getComputedStyle(el).cursor.includes('data:image/svg+xml')
+   check(arrow(inspect.querySelector('a')),'Missing GitHub cursor')
+   d.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Control',ctrlKey:true}))
+   check(arrow(rw)&&arrow(prime),'Modifier cursor')
+   d.dispatchEvent(new win.KeyboardEvent('keyup',{key:'Control'}))
+   check(!arrow(rw)&&!arrow(prime),'Stuck modifier cursor')
+  }
+  d.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape'}))
+  check(inspect.hidden&&d.activeElement===rw,'Closing the preview should return focus')
   check(win.getComputedStyle(prime).cursor==='pointer','Local link must keep its hand cursor')
   prime.focus()
   if(!prime.matches(':focus-visible'))prime.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Tab',bubbles:true}))

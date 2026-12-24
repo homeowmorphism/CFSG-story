@@ -12,7 +12,12 @@ function node(tag=''){
 }
 const document={getElementById:node,createTextNode:t=>({textContent:t}),createElement:node,addEventListener(){}}
 const window=node()
-const context=vm.createContext({document,window,declarations:index})
+// Capture the same per-token preview records that the hover handler reads.
+const previews=new WeakMap()
+class PreviewMap extends WeakMap{
+ set(el,record){previews.set(el,record);return super.set(el,record)}
+}
+const context=vm.createContext({document,window,declarations:index,WeakMap:PreviewMap})
 const make=vm.runInContext(read('lean_reader/browse.js')+'\n;declarationReader',context)
 let current
 const reader=make({reader:node(),frame:node(),currentPassage:()=>current})
@@ -32,6 +37,11 @@ function verify(url,body,record,breaks=[],collect=true){
  }
  assert.equal(nodes.map(x=>x.textContent).join(''),body)
  for(const n of nodes){
+  if(n.tag==='a'||n.tag==='span'){
+   const data=previews.get(n)?.data
+   assert(data&&(data.signature||data.code||data.hint)?.trim(),'Empty preview for '+n.textContent+' in '+url)
+   assert(!/^Declared on line/.test(data.signature||''),'Missing binder excerpt for '+n.textContent)
+  }
   if(n.tag!=='a'){
    if(collect&&/^(?=.*[\p{L}])[.\p{L}_][\p{L}\p{M}\p{N}_'.]*$/u.test(n.textContent)){inert.add(n.textContent)}
    continue

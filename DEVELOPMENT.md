@@ -89,7 +89,7 @@ For the 41 independently checked excerpts, `atlas.py` checks that the saved fing
 
 ## Definition navigation
 
-Hover or focus a name to preview it. Follow definitions as far as the local index extends and use **Back** to retrace them. Ctrl-click or ⌘-click an indexed name to go directly to GitHub. Other names link to a pinned declaration or the line that introduces a local variable. The source link beneath the code always opens the passage itself.
+Hover or focus a name to preview it. Click or tap to follow indexed definitions and use **Back** to retrace them. At the edge of the index, a click keeps the available preview open below the code. Ctrl-click or ⌘-click a linked name to go directly to the pinned declaration or the line that introduces a local variable on GitHub. The source link beneath the code always opens the passage itself.
 
 - `proofs/locations.py` uses Lean’s module and declaration ranges from `lean_reader/Locations.lean` to generate `proofs/locations.json` and `proofs/signatures.json`. Regenerate both after changing the index or pinned libraries. This edition has 352 generated targets from Lean 4.36.0 and Mathlib at the commit above.
 - `proofs/project.json` adds pinned declarations, constructors and fields. The combined table covers 619 names. `proofs/names.py` handles contextual spellings. `proofs/binders.py` records variables introduced before the excerpt. Checked passages use SubVerso’s local variable identities. Other passages use the reviewed mappings and syntax of the surrounding lines. Those mappings need review whenever a passage changes, especially if a name is reused in a new scope.

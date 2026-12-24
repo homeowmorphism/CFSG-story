@@ -20,6 +20,10 @@ BINDINGS = {
 }
 
 def scopes():
+    import json
+    from pathlib import Path
     from definitions import sources
     paths = sources()
-    return {paths[stem]:[list(row) for row in rows] for stem,rows in BINDINGS.items()}
+    lines = json.loads(Path(__file__).with_name('binder-lines.json').read_text())
+    return {paths[stem]:[[start, at, names, lines[stem][str(at)]] for start, at, names in rows]
+            for stem, rows in BINDINGS.items()}

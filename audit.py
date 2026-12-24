@@ -115,6 +115,14 @@ def audit(folder, fetch, update_positions=False):
     index=definitions.build(folder)
     assert index==json.loads(Path('definitions.json').read_text())
     print(len(index['symbols']),"source destinations checked against pinned files.")
+    from proofs.binders import scopes as binder_scopes
+    binders=binder_scopes()
+    for stem,path in definitions.sources().items():
+        if path not in binders:continue
+        text=(folder/(stem+'.lean')).read_text().splitlines()
+        for _,at,names,line in binders[path]:
+            assert text[at-1].strip()==line,(stem,at,names)
+    print(sum(map(len,binders.values())),"binder previews matched their pinned lines.")
 if __name__=='__main__':
     opts=argparse.ArgumentParser()
     opts.add_argument('--download',action='store_true')
