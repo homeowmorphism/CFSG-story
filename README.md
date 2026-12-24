@@ -25,17 +25,25 @@ In the cyclic example, choose **prime order**. Axiom’s proof opens beside the 
 
 ![Links from prose to a Lean proof, build-time checks, definition lookup and the optional online editor.](docs/architecture.svg)
 
-Authors choose the phrases and review their meaning. Lean 4.36.0 checked 41 of the 88 displayed excerpts in recorded Mathlib contexts. [SubVerso](https://github.com/leanprover/subverso) supplied names and types. The remaining 47 are labeled **Source excerpt**. The article draws on the published classification proof. Its own checks cover only the selected examples.
+CFSG-story uses the [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit) to publish four static HTML chapters. Serving the story requires no Lean server.
 
-The site loads a separate index of 160 local definitions and 619 external destinations. For a checked example, **Edit in Live Lean** sends the displayed proof and setup to the online editor. Choose **Source** to return. The editor’s Mathlib version can differ from the one used for the saved check.
+| Component | How the story uses it |
+| --- | --- |
+| [Annotation generator](lean_reader/literature.py) | Converts the author’s phrase selections into [Literature Links](https://github.com/mathlib-initiative/literature-links) records. For example, **prime order** points to the bytes spelling `p.Prime` in a pinned Lean source file. |
+| [Literature Links compiler](lean_reader/links.py) | Resolves 118 records at build time to connect 73 passages, 42 highlighted phrases and three phrase pairs in the Galois reading to their Lean counterparts. |
+| [SubVerso integration](lean_reader/Read.lean) | Supplies names and types for offline previews on hover or keyboard focus. Lean 4.36.0 checked 41 of the 88 displayed excerpts in their recorded Mathlib contexts. The other 47 carry the label **Source excerpt**. |
+| [Declaration browser](lean_reader/browse.js) | Lets readers follow 160 local definitions in the margin and retrace their steps with **Back**. The index also provides 619 external destinations at pinned GitHub revisions. |
+| [Live Lean integration](lean_reader/live/lean-live.js) | **Edit in Live Lean** sends a supported proof and its setup to the embedded [online editor](https://live.lean-lang.org/). **Source** returns to the saved code. The editor’s Mathlib version can differ from the one used for the saved check. |
+
+The Lean checks cover selected examples. Authors review whether the English accurately describes the formal statements.
 
 [How the pieces fit](DEVELOPMENT.md#how-the-pieces-fit) · [Reusable reader and SubVerso tools](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/ARCHITECTURE.md) · [Accuracy and credit review](Accuracy-and-credit-audit.md)
 
 ### Build a reading of your own
 
-The story uses [Literature Links](https://github.com/mathlib-initiative/literature-links) under the hood. At build time, its 118 records tell the reader which Lean passage or expression to open for each selection. [Download the JSONL file](https://homeowmorphism.com/CFSG-story/literature-links.jsonl), [inspect the records here](dist/literature-links.jsonl) or [try a plain HTML article with your own links](https://github.com/homeowmorphism/lean-reader-toolkit#bring-your-own-literature-links). The mathematical correspondence still calls for human review.
+The toolkit includes two proofs from this story. Its [example source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json) connects a phrase to a hypothesis with `"prime order": "p.Prime"`. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks, or [start with plain HTML and your own Literature Links records](https://github.com/homeowmorphism/lean-reader-toolkit#bring-your-own-literature-links).
 
-CFSG-story is the demo for the [Lean Reader Toolkit](https://github.com/homeowmorphism/lean-reader-toolkit). To try authoring, the toolkit includes two proofs from this story. In its [example source](https://github.com/homeowmorphism/lean-reader-toolkit/blob/main/example/article.json), the entry `"prime order": "p.Prime"` connects the phrase to the hypothesis. [Change a sentence and rebuild](https://github.com/homeowmorphism/lean-reader-toolkit#make-one-edit) using Python and the saved checks.
+[Download the story’s annotations](https://homeowmorphism.com/CFSG-story/literature-links.jsonl) · [Browse the JSONL file](dist/literature-links.jsonl) · [Rebuild from the records](DEVELOPMENT.md#export-literature-links)
 
 ## Four ways to meet a simple group
 
